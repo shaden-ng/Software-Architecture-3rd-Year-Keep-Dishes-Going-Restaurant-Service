@@ -1,36 +1,47 @@
 package be.kdg.sa.restaurantservice.domain;
 
-import java.util.Date;
-import java.util.Map;
+import jakarta.persistence.*;
 
+@Entity
 public class Restaurant {
-    private String restaurantId; // keycloak Id
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String name;
-    private String street;
-    private String number;
-    private String postcode;
-    private String city;
-    private String country;
-    private String contactEmail;
-    private Map<String, String> openingHours;
-    private String logo;
-    private boolean status;
 
-    private RestaurantType restaurantType;
+    @OneToOne
+    @JoinColumn(name = "owner_id", unique = true, nullable = false)
+    private Owner owner;
 
-    public Restaurant(String restaurantId, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, boolean status, RestaurantType restaurantType) {
-        this.restaurantId = restaurantId;
+    public Restaurant() {}
+    public Restaurant(String name) {
         this.name = name;
-        this.street = street;
-        this.number = number;
-        this.postcode = postcode;
-        this.city = city;
-        this.country = country;
-        this.contactEmail = contactEmail;
-        this.openingHours = openingHours;
-        this.logo = logo;
-        this.status = status;
-        this.restaurantType = restaurantType;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Owner getOwner() {
+        return owner;
+    }
+
+    public void setOwner(Owner owner) {
+        this.owner = owner;
+        if (owner.getRestaurant() != this) {
+            owner.setRestaurant(this);
+        }
     }
 }
+
 
