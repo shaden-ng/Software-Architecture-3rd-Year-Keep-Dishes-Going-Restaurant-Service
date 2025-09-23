@@ -1,4 +1,4 @@
-package com.example.restaurantservice;
+package be.kdg.sa.restaurantservice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,0 +1,29 @@
+### ADD NEW RESTAURANT
+POST http://localhost:8080/api/restaurants
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Pasta Palace",
+  "street": "Main Street",
+  "number": "42",
+  "postcode": "12345",
+  "city": "Springfield",
+  "country": "USA",
+  "contactEmail": "info@pastapalace.com",
+  "openingHours": {
+    "monday": "9:00-17:00",
+    "tuesday": "9:00-17:00"
+  },
+  "logo": "logo.png",
+  "type": "CAFE"
+}
+
+
+### GET ALL RESTAURANTS
+GET http://localhost:8080/api/restaurants
+Accept: application/json
+
+### GET 1 RESTAURANT
+GET http://localhost:8080/api/restaurants/68ddf4c3-c972-45c9-8977-6ebb7e3b8164
+Accept: application/json

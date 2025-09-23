@@ -1,4 +1,4 @@
-package com.example.restaurantservice;
+package be.kdg.sa.restaurantservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
