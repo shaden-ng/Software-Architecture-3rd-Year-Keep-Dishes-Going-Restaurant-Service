@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.Controllers;
+package be.kdg.sa.restaurantservice.api;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

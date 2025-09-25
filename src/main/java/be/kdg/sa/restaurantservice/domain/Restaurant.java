@@ -1,47 +1,57 @@
 package be.kdg.sa.restaurantservice.domain;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import org.jmolecules.ddd.annotation.AggregateRoot;
 
-@Entity
+import java.util.Map;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@AggregateRoot
+@Getter
 public class Restaurant {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private RestaurantId id;
 
     private String name;
+    private String street;
+    private String number;
+    private String postcode;
+    private String city;
+    private String country;
+    private String contactEmail;
 
-    @OneToOne
-    @JoinColumn(name = "owner_id", unique = true, nullable = false)
+    @ElementCollection
+    private Map<String, String> openingHours;
+
+    private String logo;
+    private boolean approved;
+
+    @OneToOne(mappedBy = "restaurant", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private Owner owner;
 
-    public Restaurant() {}
-    public Restaurant(String name) {
-        this.name = name;
-    }
+    @Enumerated(EnumType.STRING)
+    private RestaurantType type;
 
-    public Long getId() {
+    public RestaurantId getId() {
         return id;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Owner getOwner() {
-        return owner;
-    }
-
-    public void setOwner(Owner owner) {
+    public void addOwner(Owner owner) {
         this.owner = owner;
         if (owner.getRestaurant() != this) {
             owner.setRestaurant(this);
         }
     }
+
+    public void setOwner(Owner owner) {
+        this.owner = owner;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 }
-
-
