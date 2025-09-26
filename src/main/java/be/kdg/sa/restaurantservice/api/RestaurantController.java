@@ -25,11 +25,12 @@ public class RestaurantController {
 
     @PostMapping()
     public ResponseEntity<RestaurantDto> addRestaurant(@RequestBody AddRestaurantDto dto) {
-        final Restaurant restaurant = restaurantService.addRestaurant(OWNER_ID, dto.name, dto.street, dto.number, dto.postcode, dto.city, dto.country, dto.contactEmail, dto.openingHours, dto.logo, dto.type);
+        final Restaurant restaurant = restaurantService.AddRestaurant(OWNER_ID, dto.name, dto.street, dto.number, dto.postcode, dto.city, dto.country, dto.contactEmail, dto.openingHours, dto.logo, dto.type);
 
         final RestaurantDto restaurantDto = RestaurantDto.from(restaurant);
         return ResponseEntity.ok(restaurantDto);
     }
+
     public record AddRestaurantDto(String name, String street, String number, String postcode, String city,
                                    String country, String contactEmail, Map<String, String> openingHours, String logo,
                                    RestaurantType type) {

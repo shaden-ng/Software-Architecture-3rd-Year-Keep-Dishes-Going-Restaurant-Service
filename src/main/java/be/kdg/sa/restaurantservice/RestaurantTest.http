@@ -1,25 +1,49 @@
-POST http://localhost:8080/restaurants
+### ADD NEW RESTAURANT
+POST http://localhost:8080/api/restaurants
 Content-Type: application/json
+Accept: application/json
 
 {
-  "name": "Alice's Diner"
-
+  "name": "Pasta Palace",
+  "street": "Main Street",
+  "number": "42",
+  "postcode": "12345",
+  "city": "Springfield",
+  "country": "USA",
+  "contactEmail": "info@pastapalace.com",
+  "openingHours": {
+    "monday": "9:00-17:00",
+    "tuesday": "9:00-17:00"
+  },
+  "logo": "logo.png",
+  "type": "CAFE"
 }
 
-###
+
+### GET ALL RESTAURANTS
+GET http://localhost:8080/api/restaurants
+Accept: application/json
+
+### GET 1 RESTAURANT
+GET http://localhost:8080/api/restaurants/68ddf4c3-c972-45c9-8977-6ebb7e3b8164
+Accept: application/json
+
+
+
+### ADD NEW OWNER
 POST http://localhost:8080/owners
 Content-Type: application/json
+Accept: application/json
 
 {
-  "name": "Alice"
+  "name": "Alice",
+  "email": "alice.Deheer@gmail.com"
+
 }
 
 ###
 
-POST http://localhost:8080/api/restaurants/assign/
+POST http://localhost:8080/api/restaurants/assign/af25fbfb-4bb8-48f7-b7f9-87a7b9ce294e/d0c4f583-4bc4-4955-8c92-140d9434ae48
 
 Content-Type: application/json
 
-{
-  "name": "Alice's Diner"
-}

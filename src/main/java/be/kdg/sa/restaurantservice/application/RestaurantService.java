@@ -18,23 +18,16 @@ public class RestaurantService {
         this.ownerRepository = ownerRepository;
     }
 
-    public Restaurant addRestaurant(OwnerId ownerId, String name, String street, String number, String postcode, String city, String country, String contactEmail,
-            Map<String, String> openingHours,
-            String logo,
-            RestaurantType type) {
-
-        Owner owner = ownerRepository.GetOwner(ownerId);
-        if (owner == null) {
-            throw new IllegalArgumentException("Owner with id " + ownerId + " not found");
-        }
-
+    public Restaurant AddRestaurant(OwnerId ownerId, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
         RestaurantId id = new RestaurantId(UUID.randomUUID());
-        Restaurant restaurant = new Restaurant(id, name, street, number, postcode, city, country, contactEmail, openingHours, logo, false, owner, type
-        );
-
+//        OwnerId ownerId = new OwnerId(UUID.randomUUID());
+        Owner owner = new Owner(ownerId,"todo owner test" ,  contactEmail);
+        //TODO typeof restaurant
+        Restaurant restaurant = new Restaurant(id, name, street, number, postcode, city, country, contactEmail, openingHours, logo, false, owner, type);
         restaurantRepository.AddRestaurant(restaurant);
         return restaurant;
     }
+
 
     public Restaurant assignRestaurantToOwner(OwnerId ownerId, RestaurantId restaurantId) {
         Owner owner = ownerRepository.GetOwner(ownerId);
