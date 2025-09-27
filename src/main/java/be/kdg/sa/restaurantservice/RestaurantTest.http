@@ -27,3 +27,23 @@ Accept: application/json
 ### GET 1 RESTAURANT
 GET http://localhost:8080/api/restaurants/0414f3aa-3528-4a44-a2df-15baec0bd87e
 Accept: application/json
+
+
+
+### ADD NEW OWNER
+POST http://localhost:8080/api/owners
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com"
+}
+
+
+###
+
+POST http://localhost:8080/api/restaurants/assign/af25fbfb-4bb8-48f7-b7f9-87a7b9ce294e/d0c4f583-4bc4-4955-8c92-140d9434ae48
+
+Content-Type: application/json
+

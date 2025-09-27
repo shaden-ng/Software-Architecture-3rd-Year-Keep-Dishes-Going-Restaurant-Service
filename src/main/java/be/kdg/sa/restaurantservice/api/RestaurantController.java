@@ -9,6 +9,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
+import java.util.Collection;
+import java.util.Map;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/restaurants")
@@ -32,7 +35,26 @@ public class RestaurantController {
     public record AddRestaurantDto(String name, String street, String number, String postcode, String city,
                                    String country, String contactEmail, Map<String, String> openingHours, String logo,
                                    RestaurantType type) {
+
     }
+
+
+   /* @PostMapping("/assign/{ownerId}/{restaurantId}")
+    public ResponseEntity<String> assignRestaurantToOwner(
+            @PathVariable UUID ownerId,
+            @PathVariable UUID restaurantId) {
+
+        restaurantService.assignRestaurantToOwner(
+                new OwnerId(ownerId),
+                new RestaurantId(restaurantId)
+        );
+
+        return ResponseEntity.ok("Restaurant assigned successfully");
+    }*/
+
+
+
+
 
     @GetMapping()
     public Collection<RestaurantDto> GetAllRestaurantsWithOpeningHours() {
