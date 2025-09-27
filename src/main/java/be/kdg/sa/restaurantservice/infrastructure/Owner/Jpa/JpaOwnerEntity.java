@@ -1,0 +1,35 @@
+package be.kdg.sa.restaurantservice.infrastructure.Owner.Jpa;
+
+
+import be.kdg.sa.restaurantservice.domain.Owner;
+import be.kdg.sa.restaurantservice.domain.OwnerId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+import java.util.UUID;
+
+@Entity
+@Table(name = "owners")
+public class JpaOwnerEntity {
+    @Id
+    private UUID id;
+    private String name;
+    private String email;
+
+    protected JpaOwnerEntity() {}
+
+    private JpaOwnerEntity(UUID id, String name, String email) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+    }
+
+    public static JpaOwnerEntity fromDomain(Owner owner) {
+        return new JpaOwnerEntity(owner.getId().id(), owner.getName(), owner.getEmail());
+    }
+
+    public Owner toDomain() {
+        return new Owner(new OwnerId(id), name, email);
+    }
+}
