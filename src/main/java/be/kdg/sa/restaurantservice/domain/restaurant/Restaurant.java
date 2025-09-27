@@ -1,5 +1,6 @@
-package be.kdg.sa.restaurantservice.domain;
+package be.kdg.sa.restaurantservice.domain.restaurant;
 
+import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import lombok.*;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 
@@ -10,6 +11,7 @@ import java.util.Map;
 @Getter
 public class Restaurant {
     private RestaurantId id; // keycloak Id
+    private OwnerId ownerId;
     private String name;
     private String street;
     private String number;
@@ -20,11 +22,6 @@ public class Restaurant {
     private Map<String, String> openingHours;
     private String logo;
     private boolean status;
-
     private RestaurantType type;
-    private Owner owner;
 
-    public void AddOwner(final OwnerId ownerid, String name, String email){
-        owner = new Owner(ownerid, name, email);
-    }
 }

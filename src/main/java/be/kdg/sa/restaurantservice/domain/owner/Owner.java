@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.domain;
+package be.kdg.sa.restaurantservice.domain.owner;
 
 
 import org.jmolecules.ddd.annotation.Entity;

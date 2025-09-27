@@ -25,5 +25,5 @@ GET http://localhost:8080/api/restaurants
 Accept: application/json
 
 ### GET 1 RESTAURANT
-GET http://localhost:8080/api/restaurants/68ddf4c3-c972-45c9-8977-6ebb7e3b8164
+GET http://localhost:8080/api/restaurants/0414f3aa-3528-4a44-a2df-15baec0bd87e
 Accept: application/json
