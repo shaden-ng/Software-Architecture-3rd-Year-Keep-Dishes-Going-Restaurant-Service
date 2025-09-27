@@ -6,8 +6,8 @@ import org.springframework.util.Assert;
 import java.util.UUID;
 
 @ValueObject
-public record RestaurantId(UUID value) {
+public record RestaurantId(UUID id) {
     public RestaurantId {
-        Assert.notNull(value, "value must not be null");
+        Assert.notNull(id, "value must not be null");
     }
 }

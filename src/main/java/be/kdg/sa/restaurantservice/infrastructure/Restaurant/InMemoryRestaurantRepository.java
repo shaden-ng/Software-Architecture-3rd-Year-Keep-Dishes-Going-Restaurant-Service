@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.infrastructure;
+package be.kdg.sa.restaurantservice.infrastructure.Restaurant;
 
 import be.kdg.sa.restaurantservice.domain.Restaurant;
 import be.kdg.sa.restaurantservice.domain.RestaurantId;

@@ -4,10 +4,9 @@ import java.util.Collection;
 import java.util.Optional;
 
 public interface OwnerRepository {
-    Owner AddOwner(Owner owner);
+    void save(Owner owner);
 
-    Collection<Owner> GetAllOwners();
+    Collection<Owner> getAllOwners();
 
-    Owner GetOwner(OwnerId id);
+    Owner getOwner(OwnerId id);
 }
-

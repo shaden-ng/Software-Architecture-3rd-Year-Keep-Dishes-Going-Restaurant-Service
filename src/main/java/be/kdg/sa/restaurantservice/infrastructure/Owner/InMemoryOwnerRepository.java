@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.infrastructure;
+package be.kdg.sa.restaurantservice.infrastructure.Owner;
 
 import be.kdg.sa.restaurantservice.domain.*;
 import org.springframework.stereotype.Repository;
@@ -10,19 +10,17 @@ public class InMemoryOwnerRepository implements OwnerRepository {
     private final Map<OwnerId, Owner> owners = new HashMap<>();
 
     @Override
-    public Owner AddOwner(Owner owner) {
+    public void save(Owner owner) {
         owners.put(owner.getId(), owner);
-        return owner;
     }
 
     @Override
-    public Collection<Owner> GetAllOwners() {
+    public Collection<Owner> getAllOwners() {
         return owners.values();
     }
 
     @Override
-    public Owner GetOwner(OwnerId id) {
+    public Owner getOwner(OwnerId id) {
         return owners.get(id);
     }
-
 }

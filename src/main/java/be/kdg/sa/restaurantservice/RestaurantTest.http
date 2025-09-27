@@ -31,15 +31,15 @@ Accept: application/json
 
 
 ### ADD NEW OWNER
-POST http://localhost:8080/owners
+POST http://localhost:8080/api/owners
 Content-Type: application/json
 Accept: application/json
 
 {
-  "name": "Alice",
-  "email": "alice.Deheer@gmail.com"
-
+  "name": "John Doe",
+  "email": "john@example.com"
 }
+
 
 ###
 

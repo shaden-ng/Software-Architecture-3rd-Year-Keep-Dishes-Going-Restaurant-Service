@@ -38,7 +38,7 @@ public class RestaurantController {
     }
 
 
-    @PostMapping("/assign/{ownerId}/{restaurantId}")
+   /* @PostMapping("/assign/{ownerId}/{restaurantId}")
     public ResponseEntity<String> assignRestaurantToOwner(
             @PathVariable UUID ownerId,
             @PathVariable UUID restaurantId) {
@@ -49,7 +49,7 @@ public class RestaurantController {
         );
 
         return ResponseEntity.ok("Restaurant assigned successfully");
-    }
+    }*/
 
 
 
