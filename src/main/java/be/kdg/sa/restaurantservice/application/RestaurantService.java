@@ -12,13 +12,11 @@ import java.util.UUID;
 
 @Service
 public class RestaurantService {
-    private final OwnerRepository inMemoryOwners;
     private final OwnerRepository dbOwners;
     private final RestaurantRepository restaurantRepository;
 
 
-    public RestaurantService(@Qualifier("inMemoryOwnerRepository") final OwnerRepository inMemoryOwners, @Qualifier("dbOwnerRepository") final OwnerRepository dbOwners, RestaurantRepository restaurantRepository) {
-        this.inMemoryOwners = inMemoryOwners;
+    public RestaurantService(OwnerRepository dbOwners,RestaurantRepository restaurantRepository) {
         this.dbOwners = dbOwners;
         this.restaurantRepository = restaurantRepository;
     }
