@@ -5,6 +5,7 @@ import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.UUID;
 
 @Service
@@ -23,4 +24,11 @@ public class OwnerService {
         return owner;
     }
 
+    public Collection<Owner> GetAllOwners() {
+        return dbOwners.getAllOwners();
+    }
+
+    public Owner getOwner(OwnerId ownerId) {
+        return dbOwners.getOwner(ownerId);
+    }
 }

@@ -1,6 +1,8 @@
 package be.kdg.sa.restaurantservice.api;
 
+import be.kdg.sa.restaurantservice.application.OwnerService;
 import be.kdg.sa.restaurantservice.application.RestaurantService;
+import be.kdg.sa.restaurantservice.domain.owner.Owner;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
@@ -16,23 +18,25 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/restaurants")
 public class RestaurantController {
-    private static final OwnerId OWNER_ID = new OwnerId(UUID.randomUUID());
-
+    private final OwnerService ownerService;
     private final RestaurantService restaurantService;
 
-    public RestaurantController(final RestaurantService restaurantService) {
+    public RestaurantController(final OwnerService ownerService, final RestaurantService restaurantService) {
+        this.ownerService = ownerService;
         this.restaurantService = restaurantService;
     }
 
     @PostMapping()
     public ResponseEntity<RestaurantDto> addRestaurant(@RequestBody AddRestaurantDto dto) {
-        final Restaurant restaurant = restaurantService.AddRestaurant(OWNER_ID, dto.name, dto.street, dto.number, dto.postcode, dto.city, dto.country, dto.contactEmail, dto.openingHours, dto.logo, dto.type);
+        final OwnerId ownerid = new OwnerId(dto.ownerId);
+        final Owner owner = ownerService.getOwner(ownerid);
+        final Restaurant restaurant = restaurantService.AddRestaurant(owner, dto.name, dto.street, dto.number, dto.postcode, dto.city, dto.country, dto.contactEmail, dto.openingHours, dto.logo, dto.type);
 
         final RestaurantDto restaurantDto = RestaurantDto.fromDomain(restaurant);
         return ResponseEntity.ok(restaurantDto);
     }
 
-    public record AddRestaurantDto(String name, String street, String number, String postcode, String city,
+    public record AddRestaurantDto(UUID ownerId, String name, String street, String number, String postcode, String city,
                                    String country, String contactEmail, Map<String, String> openingHours, String logo,
                                    RestaurantType type) {
 

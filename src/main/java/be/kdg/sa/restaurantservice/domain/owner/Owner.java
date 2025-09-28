@@ -7,23 +7,19 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.jmolecules.ddd.annotation.Entity;
-import org.jmolecules.ddd.annotation.Identity;
 
 
 @Entity
 @Getter
 @Setter
 public class Owner {
-
-    @Identity
+    @Id
     private OwnerId id;
-
     private String name;
     private String email;
 
     @OneToOne(mappedBy = "owner", cascade = CascadeType.ALL, optional = false)
     private Restaurant restaurant;
-
 
     public void assignRestaurant(Restaurant restaurant) {
         if (this.restaurant != null) {

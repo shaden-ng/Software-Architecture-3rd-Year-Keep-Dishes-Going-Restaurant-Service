@@ -1,22 +1,54 @@
-INSERT INTO restaurants (id, owner_id, name, street, number, postcode, city, country, contact_email, logo, status, type)
-VALUES ('68ddf4c3-c972-45c9-8977-6ebb7e3b8164', '00000000-0000-0000-0000-000000000000', 'Pasta Palace', 'Main Street',
-        '42', '12345', 'Springfield', 'USA', 'info@pastapalace.com', 'logo.png', TRUE, 'CAFE');
+INSERT INTO owners (id, name, email)
+VALUES ('74ddf4c3-0000-1111-2222-333333333333', 'Shaden Ng', 'shaden@gmail.com');
+INSERT INTO owners (id, name, email)
+VALUES ('00000000-0000-0000-0000-000000000000', 'John Doe', 'john.doe@example.com');
+INSERT INTO owners (id, name, email)
+VALUES ('11111111-1111-1111-1111-111111111111', 'Alice Pasta', 'alice@pastapalace.com');
+INSERT INTO owners (id, name, email)
+VALUES ('22222222-2222-2222-2222-222222222222', 'Bob Burger', 'bob@burgerbarn.com');
+INSERT INTO owners (id, name, email)
+VALUES ('33333333-3333-3333-3333-333333333333', 'Charlie Sushi', 'charlie@sushicentral.com');
+INSERT INTO owners (id, name, email)
+VALUES ('44444444-4444-4444-4444-444444444444', 'Diana Taco', 'diana@tacotown.com');
+INSERT INTO owners (id, name, email)
+VALUES ('55555555-5555-5555-5555-555555555555', 'Ethan Pizza', 'ethan@pizzaplanet.com');
 
-INSERT INTO restaurants (id, owner_id, name, street, number, postcode, city, country, contact_email, logo, status, type)
-VALUES ('11111111-1111-1111-1111-111111111111', '00000000-0000-0000-0000-000000000000', 'Pasta Palace', 'Main Street',
-        '42', '12345', 'Springfield', 'USA', 'info@pastapalace.com', 'logo1.png', TRUE, 'FINE_DINING'),
-       ('22222222-2222-2222-2222-222222222222', '00000000-0000-0000-0000-000000000000', 'Burger Barn', 'Broadway', '10',
-        '67890', 'Shelbyville', 'USA', 'contact@burgerbarn.com', 'logo2.png', TRUE, 'FASTFOOD'),
-       ('33333333-3333-3333-3333-333333333333', '00000000-0000-0000-0000-000000000000', 'Sushi Central', 'Ocean Ave',
-        '99', '54321', 'Capital City', 'USA', 'hello@sushicentral.com', 'logo3.png', FALSE, 'FINE_DINING'),
-       ('44444444-4444-4444-4444-444444444444', '00000000-0000-0000-0000-000000000000', 'Taco Town', 'Market Street',
-        '77', '24680', 'Ogdenville', 'USA', 'info@tacotown.com', 'logo4.png', TRUE, 'SANDWICH_SHOP'),
-       ('55555555-5555-5555-5555-555555555555', '00000000-0000-0000-0000-000000000000', 'Pizza Planet', 'Galaxy Blvd',
-        '5', '13579', 'North Haverbrook', 'USA', 'order@pizzaplanet.com', 'logo5.png', TRUE, 'CAFE');
+
+INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
+                         owner_id, type)
+VALUES ('68ddf4c3-c972-45c9-8977-6ebb7e3b8164', 'Jollibee', 'Balibago', '129', '09094', 'Angeles City', 'Philippines',
+        'shaden@gmail.com', 'logo.png', TRUE, TRUE, '74ddf4c3-0000-1111-2222-333333333333', 'FASTFOOD');
+
+
+INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
+                         owner_id, type)
+VALUES ('11111111-1111-1111-1111-111111111111', 'Pasta Palace', 'Main Street', '42', '12345', 'Springfield',
+        'USA', 'info@pastapalace.com', 'logo.png', TRUE, FALSE, '00000000-0000-0000-0000-000000000000', 'CAFE');
+
+
+INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
+                         owner_id, type)
+VALUES ('22222222-2222-2222-2222-222222222222', 'Burger Barn', 'Burger Lane', '7', '23456', 'Shelbyville', 'USA',
+        'info@burgerbarn.com', 'burger.png', TRUE, TRUE, '22222222-2222-2222-2222-222222222222', 'FASTFOOD');
+INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
+                         owner_id, type)
+VALUES ('33333333-3333-3333-3333-333333333333', 'Sushi Central', 'Ocean Avenue', '88', '34567', 'Capital City', 'USA',
+        'info@sushicentral.com', 'sushi.png', TRUE, TRUE, '33333333-3333-3333-3333-333333333333', 'FINE_DINING');
+INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
+                         owner_id, type)
+VALUES ('44444444-4444-4444-4444-444444444444', 'Taco Town', 'Fiesta Street', '99', '45678', 'Ogdenville', 'USA',
+        'info@tacotown.com', 'taco.png', TRUE, FALSE, '44444444-4444-4444-4444-444444444444', 'CAFE');
+INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
+                         owner_id, type)
+VALUES ('55555555-5555-5555-5555-555555555555', 'Pizza Planet', 'Galaxy Road', '101', '56789', 'North Haverbrook',
+        'USA', 'info@pizzaplanet.com', 'pizza.png', TRUE, TRUE, '55555555-5555-5555-5555-555555555555',
+        'SANDWICH_SHOP');
 
 INSERT INTO restaurant_opening_hours (restaurant_id, day, hours)
 VALUES ('68ddf4c3-c972-45c9-8977-6ebb7e3b8164', 'monday', '9:00-17:00'),
        ('68ddf4c3-c972-45c9-8977-6ebb7e3b8164', 'tuesday', '9:00-17:00');
+
+
 
 INSERT INTO restaurant_opening_hours (restaurant_id, day, hours)
 VALUES

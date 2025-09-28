@@ -4,19 +4,20 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "name": "Pasta Palace",
-  "street": "Main Street",
-  "number": "42",
-  "postcode": "12345",
-  "city": "Springfield",
-  "country": "USA",
-  "contactEmail": "info@pastapalace.com",
+  "ownerId": "84c26c39-4811-461c-829c-83f9b5069273",
+  "name": "Mc Donalds",
+  "street": "kerkhoflei",
+  "number": "27",
+  "postcode": "5484S",
+  "city": "Antwerp",
+  "country": "BELGIUM",
+  "contactEmail": "abir@pkdg.be",
   "openingHours": {
     "monday": "9:00-17:00",
     "tuesday": "9:00-17:00"
   },
   "logo": "logo.png",
-  "type": "CAFE"
+  "type": "FASTFOOD"
 }
 
 
@@ -35,8 +36,8 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "name": "John Doe",
-  "email": "john@example.com"
+  "name": "Abir Test",
+  "email": "abir@kdg.be"
 }
 
 

@@ -15,31 +15,32 @@ import java.util.*;
 @Service
 public class RestaurantService {
     private final OwnerRepository dbOwners;
-    private final RestaurantRepository DbRestaurantRepository;
+    private final RestaurantRepository dbRestaurantRepository;
 
-    public RestaurantService(@Qualifier("dbRestaurantRepository") final RestaurantRepository dbRestaurantRepository) {
-        this.DbRestaurantRepository = dbRestaurantRepository;
+//    public RestaurantService(@Qualifier("dbRestaurantRepository") final RestaurantRepository dbRestaurantRepository) {
+//        this.DbRestaurantRepository = dbRestaurantRepository;
+//    }
 
-    public RestaurantService(OwnerRepository dbOwners,RestaurantRepository restaurantRepository) {
+    public RestaurantService(@Qualifier("dbOwnerRepository") OwnerRepository dbOwners, RestaurantRepository dbRestaurantRepository) {
         this.dbOwners = dbOwners;
-        this.restaurantRepository = restaurantRepository;
+        this.dbRestaurantRepository = dbRestaurantRepository;
     }
 
-    public Restaurant AddRestaurant(OwnerId ownerId, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
+    public Restaurant AddRestaurant(/*OwnerId ownerId,*/Owner owner, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
         RestaurantId id = new RestaurantId(UUID.randomUUID());
-        Owner owner = new Owner(ownerId, "todo owner test", contactEmail); //TODO
-        Restaurant restaurant = new Restaurant(id, ownerId, name, street, number, postcode, city, country, contactEmail, openingHours, logo, true, type/*, owner*/);
-        DbRestaurantRepository.AddRestaurant(restaurant);
+//        Owner owner = dbOwners.getOwner(ownerId);
+        Restaurant restaurant = new Restaurant(id, /*ownerId,*/ name, street, number, postcode, city, country, contactEmail, openingHours, logo, true, false, owner, type/*, owner*/);
+        dbRestaurantRepository.AddRestaurant(restaurant);
         return restaurant;
     }
 
 
     public Collection<Restaurant> GetAllRestaurantsWithOpeningHours() {
-        return DbRestaurantRepository.GetAllRestaurantsWithOpeningHours();
+        return dbRestaurantRepository.GetAllRestaurantsWithOpeningHours();
     }
 
     public Optional<Restaurant> GetRestaurant(final RestaurantId id) {
-        return DbRestaurantRepository.GetRestaurant(id);
+        return dbRestaurantRepository.GetRestaurant(id);
     }
 
 

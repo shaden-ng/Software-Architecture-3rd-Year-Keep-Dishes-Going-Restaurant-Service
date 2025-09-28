@@ -12,6 +12,7 @@ import java.util.Map;
 @AggregateRoot
 @Getter
 public class Restaurant {
+    @Id
     private RestaurantId id;
     private String name;
     private String street;
@@ -29,6 +30,7 @@ public class Restaurant {
     private boolean approved;
 
     @OneToOne
+    @Setter
     @JoinColumn(name = "owner_id")
     private Owner owner;
 
