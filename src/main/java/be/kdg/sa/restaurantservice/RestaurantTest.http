@@ -25,9 +25,8 @@ GET http://localhost:8080/api/restaurants
 Accept: application/json
 
 ### GET 1 RESTAURANT
-GET http://localhost:8080/api/restaurants/0414f3aa-3528-4a44-a2df-15baec0bd87e
+GET http://localhost:8080/api/restaurants/11111111-1111-1111-1111-111111111111
 Accept: application/json
-
 
 
 ### ADD NEW OWNER

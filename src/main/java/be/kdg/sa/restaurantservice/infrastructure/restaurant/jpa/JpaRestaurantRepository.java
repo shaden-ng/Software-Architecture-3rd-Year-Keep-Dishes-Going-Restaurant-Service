@@ -6,5 +6,4 @@ import java.util.UUID;
 
 
 public interface JpaRestaurantRepository extends JpaRepository<JpaRestaurantEntity, UUID> {
-
 }

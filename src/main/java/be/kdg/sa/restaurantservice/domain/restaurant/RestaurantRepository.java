@@ -1,6 +1,5 @@
 package be.kdg.sa.restaurantservice.domain.restaurant;
 
-
 import org.jmolecules.ddd.annotation.Repository;
 
 import java.util.Collection;

@@ -1,8 +1,8 @@
 package be.kdg.sa.restaurantservice.infrastructure.Owner.Jpa;
 
 
-import be.kdg.sa.restaurantservice.domain.Owner;
-import be.kdg.sa.restaurantservice.domain.OwnerId;
+import be.kdg.sa.restaurantservice.domain.owner.Owner;
+import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;

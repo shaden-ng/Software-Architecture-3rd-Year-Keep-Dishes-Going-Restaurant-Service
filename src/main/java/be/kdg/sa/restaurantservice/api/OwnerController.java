@@ -1,9 +1,9 @@
 package be.kdg.sa.restaurantservice.api;
 
 import be.kdg.sa.restaurantservice.application.OwnerService;
-import be.kdg.sa.restaurantservice.domain.Owner;
-import be.kdg.sa.restaurantservice.domain.OwnerId;
-import be.kdg.sa.restaurantservice.domain.OwnerRepository;
+import be.kdg.sa.restaurantservice.domain.owner.Owner;
+import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
+import be.kdg.sa.restaurantservice.domain.owner.OwnerRepository;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -15,13 +15,10 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/owners")
 public class OwnerController {
-
     private final OwnerRepository ownerRepository;
-    private final OwnerRepository dbOwners;
     private final OwnerService ownerService;
-    public OwnerController(@Qualifier("inMemoryOwnerRepository") OwnerRepository ownerRepository, @Qualifier("dbOwnerRepository") OwnerRepository dbOwners, OwnerService ownerService) {
+    public OwnerController(@Qualifier("dbOwnerRepository") OwnerRepository ownerRepository, OwnerService ownerService) {
         this.ownerRepository = ownerRepository;
-        this.dbOwners = dbOwners;
         this.ownerService = ownerService;
     }
 

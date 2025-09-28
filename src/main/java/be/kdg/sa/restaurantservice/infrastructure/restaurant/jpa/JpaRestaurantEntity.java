@@ -70,6 +70,6 @@ public class JpaRestaurantEntity {
     }
 
     public Restaurant toDomain() {
-        return new Restaurant(new RestaurantId(id), new OwnerId(ownerId), name, street, number, postcode, city, country, contactEmail,openingHours, logo, status, type);
+        return new Restaurant(new RestaurantId(id), new OwnerId(ownerId), name, street, number, postcode, city, country, contactEmail,openingHours, logo, status ,type);
     }
 }

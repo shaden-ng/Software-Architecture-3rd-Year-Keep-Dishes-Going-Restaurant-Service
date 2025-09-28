@@ -52,10 +52,6 @@ public class RestaurantController {
         return ResponseEntity.ok("Restaurant assigned successfully");
     }*/
 
-
-
-
-
     @GetMapping()
     public Collection<RestaurantDto> GetAllRestaurantsWithOpeningHours() {
         return restaurantService.GetAllRestaurantsWithOpeningHours()
