@@ -1,37 +1,45 @@
 package be.kdg.sa.restaurantservice.application;
 
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
-import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerRepository;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 public class RestaurantService {
     private final OwnerRepository dbOwners;
-    private final RestaurantRepository restaurantRepository;
+    private final RestaurantRepository dbRestaurantRepository;
 
+//    public RestaurantService(@Qualifier("dbRestaurantRepository") final RestaurantRepository dbRestaurantRepository) {
+//        this.DbRestaurantRepository = dbRestaurantRepository;
+//    }
 
-    public RestaurantService(OwnerRepository dbOwners,RestaurantRepository restaurantRepository) {
+    public RestaurantService(@Qualifier("dbOwnerRepository") OwnerRepository dbOwners, RestaurantRepository dbRestaurantRepository) {
         this.dbOwners = dbOwners;
-        this.restaurantRepository = restaurantRepository;
+        this.dbRestaurantRepository = dbRestaurantRepository;
     }
 
-    public Restaurant AddRestaurant(OwnerId ownerId, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
+    public Restaurant AddRestaurant(/*OwnerId ownerId,*/Owner owner, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
         RestaurantId id = new RestaurantId(UUID.randomUUID());
-//        OwnerId ownerId = new OwnerId(UUID.randomUUID());
-        Owner owner = new Owner(ownerId,"todo owner test" ,  contactEmail);
-        //TODO typeof restaurant
-        Restaurant restaurant = new Restaurant(id, name, street, number, postcode, city, country, contactEmail, openingHours, logo, false, owner, type);
-        restaurantRepository.AddRestaurant(restaurant);
+//        Owner owner = dbOwners.getOwner(ownerId);
+        Restaurant restaurant = new Restaurant(id, /*ownerId,*/ name, street, number, postcode, city, country, contactEmail, openingHours, logo, true, false, owner, type/*, owner*/);
+        dbRestaurantRepository.AddRestaurant(restaurant);
         return restaurant;
+    }
+
+
+    public Collection<Restaurant> GetAllRestaurantsWithOpeningHours() {
+        return dbRestaurantRepository.GetAllRestaurantsWithOpeningHours();
+    }
+
+    public Optional<Restaurant> GetRestaurant(final RestaurantId id) {
+        return dbRestaurantRepository.GetRestaurant(id);
     }
 
 
@@ -55,13 +63,4 @@ public class RestaurantService {
         ownerRepository.save(owner);
         return restaurant;
     }*/
-
-
-    public Collection<Restaurant> GetAllRestaurants() {
-        return restaurantRepository.GetAllRestaurants();
-    }
-
-    public Restaurant GetRestaurant(RestaurantId id) {
-        return restaurantRepository.GetRestaurant(id);
-    }
 }
