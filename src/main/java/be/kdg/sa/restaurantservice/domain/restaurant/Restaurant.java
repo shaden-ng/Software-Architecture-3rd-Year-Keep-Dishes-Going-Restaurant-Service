@@ -1,7 +1,6 @@
 package be.kdg.sa.restaurantservice.domain.restaurant;
 
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
-import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import jakarta.persistence.*;
 import lombok.*;
 import org.jmolecules.ddd.annotation.AggregateRoot;

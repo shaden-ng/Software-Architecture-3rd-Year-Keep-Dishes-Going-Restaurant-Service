@@ -3,6 +3,7 @@ package be.kdg.sa.restaurantservice.application;
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerRepository;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -12,8 +13,7 @@ import java.util.UUID;
 public class OwnerService {
     private final OwnerRepository dbOwners;
 
-
-    public OwnerService(final OwnerRepository dbOwners) {
+    public OwnerService(@Qualifier("dbOwnerRepository") final OwnerRepository dbOwners) {
         this.dbOwners = dbOwners;
     }
 

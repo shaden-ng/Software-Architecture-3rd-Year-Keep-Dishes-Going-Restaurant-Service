@@ -1,13 +1,10 @@
 package be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa;
 
-import be.kdg.sa.restaurantservice.domain.owner.Owner;
-import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
 import be.kdg.sa.restaurantservice.infrastructure.owner.jpa.JpaOwnerEntity;
 import jakarta.persistence.*;
-import lombok.Setter;
 
 import java.util.Map;
 import java.util.UUID;

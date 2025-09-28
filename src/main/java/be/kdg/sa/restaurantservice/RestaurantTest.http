@@ -4,7 +4,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "ownerId": "84c26c39-4811-461c-829c-83f9b5069273",
+  "ownerId": "d78b868c-561d-42b5-8d69-3075099df6e9",
   "name": "Mc Donalds",
   "street": "kerkhoflei",
   "number": "27",
