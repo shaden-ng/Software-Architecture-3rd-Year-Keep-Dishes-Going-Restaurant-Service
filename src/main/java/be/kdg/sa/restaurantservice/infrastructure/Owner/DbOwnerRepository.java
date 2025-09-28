@@ -3,8 +3,8 @@ package be.kdg.sa.restaurantservice.infrastructure.Owner;
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerRepository;
-import be.kdg.sa.restaurantservice.infrastructure.Owner.Jpa.JpaOwnerEntity;
-import be.kdg.sa.restaurantservice.infrastructure.Owner.Jpa.JpaOwnerRepository;
+import be.kdg.sa.restaurantservice.infrastructure.Owner.jpa.JpaOwnerEntity;
+import be.kdg.sa.restaurantservice.infrastructure.Owner.jpa.JpaOwnerRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.Collection;

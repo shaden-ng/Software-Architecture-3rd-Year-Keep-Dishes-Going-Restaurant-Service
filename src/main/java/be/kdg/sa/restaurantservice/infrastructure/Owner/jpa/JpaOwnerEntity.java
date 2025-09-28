@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.infrastructure.Owner.Jpa;
+package be.kdg.sa.restaurantservice.infrastructure.Owner.jpa;
 
 
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
