@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.jmolecules.ddd.annotation.AggregateRoot;
+import org.jmolecules.ddd.annotation.Identity;
 
 import java.util.Map;
 
@@ -13,7 +14,7 @@ import java.util.Map;
 @AggregateRoot
 @Getter
 public class Restaurant {
-
+    @Identity
     private RestaurantId id;
 
     private String name;
@@ -30,7 +31,8 @@ public class Restaurant {
     private String logo;
     private boolean approved;
 
-    @OneToOne(mappedBy = "restaurant", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToOne
+    @JoinColumn(name = "owner_id")
     private Owner owner;
 
     @Enumerated(EnumType.STRING)

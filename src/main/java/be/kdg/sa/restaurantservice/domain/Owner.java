@@ -1,26 +1,23 @@
 package be.kdg.sa.restaurantservice.domain;
-import jakarta.persistence.*;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.OneToOne;
+import lombok.Getter;
+import lombok.Setter;
+import org.jmolecules.ddd.annotation.Entity;
+import org.jmolecules.ddd.annotation.Identity;
+
+
+@Entity
+@Getter
+@Setter
 public class Owner {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Identity
     private OwnerId id;
 
     private String name;
     private String email;
-
-    public OwnerId getId() {
-        return id;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setId(OwnerId id) {
-        this.id = id;
-    }
 
     @OneToOne(mappedBy = "owner", cascade = CascadeType.ALL, optional = false)
     private Restaurant restaurant;
@@ -41,20 +38,6 @@ public class Owner {
     }
     public Owner(String name) {
         this.name = name;
-    }
-
-
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Restaurant getRestaurant() {
-        return restaurant;
     }
 
     public void setRestaurant(Restaurant restaurant) {
