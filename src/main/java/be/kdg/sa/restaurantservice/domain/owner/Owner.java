@@ -21,13 +21,6 @@ public class Owner {
     @OneToOne(mappedBy = "owner", cascade = CascadeType.ALL, optional = false)
     private Restaurant restaurant;
 
-    public void assignRestaurant(Restaurant restaurant) {
-        if (this.restaurant != null) {
-            throw new IllegalStateException("Owner already has a restaurant assigned");
-        }
-        this.restaurant = restaurant;
-    }
-
     public Owner() {}
 
     public Owner(OwnerId id, String name, String email) {
@@ -35,11 +28,11 @@ public class Owner {
         this.name = name;
         this.email = email;
     }
-    public Owner(String name) {
-        this.name = name;
-    }
 
     public void setRestaurant(Restaurant restaurant) {
+        if (this.restaurant != null) {
+            throw new IllegalStateException("Owner already has a restaurant assigned");
+        }
         this.restaurant = restaurant;
         if (restaurant.getOwner() != this) {
             restaurant.setOwner(this);

@@ -16,9 +16,6 @@ public class RestaurantService {
     private final OwnerRepository dbOwners;
     private final RestaurantRepository dbRestaurantRepository;
 
-//    public RestaurantService(@Qualifier("dbRestaurantRepository") final RestaurantRepository dbRestaurantRepository) {
-//        this.DbRestaurantRepository = dbRestaurantRepository;
-//    }
 
     public RestaurantService(@Qualifier("dbOwnerRepository") OwnerRepository dbOwners, RestaurantRepository dbRestaurantRepository) {
         this.dbOwners = dbOwners;
@@ -42,25 +39,4 @@ public class RestaurantService {
         return dbRestaurantRepository.GetRestaurant(id);
     }
 
-
-    /*public Restaurant assignRestaurantToOwner(OwnerId ownerId, RestaurantId restaurantId) {
-        Owner owner = ownerRepository.getOwner(ownerId);
-        if (owner == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Owner with id " + ownerId.value() + " not found");
-        }
-
-        if (owner.getRestaurant() != null) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Owner already has a restaurant assigned");
-        }
-
-        Restaurant restaurant = restaurantRepository.getRestaurant(restaurantId);
-        if (restaurant == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurant with id " + restaurantId.value() + " not found");
-        }
-
-        owner.assignRestaurant(restaurant);
-
-        ownerRepository.save(owner);
-        return restaurant;
-    }*/
 }
