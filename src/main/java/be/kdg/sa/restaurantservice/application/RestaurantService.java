@@ -14,10 +14,15 @@ import java.util.*;
 
 @Service
 public class RestaurantService {
+    private final OwnerRepository dbOwners;
     private final RestaurantRepository DbRestaurantRepository;
 
     public RestaurantService(@Qualifier("dbRestaurantRepository") final RestaurantRepository dbRestaurantRepository) {
         this.DbRestaurantRepository = dbRestaurantRepository;
+
+    public RestaurantService(OwnerRepository dbOwners,RestaurantRepository restaurantRepository) {
+        this.dbOwners = dbOwners;
+        this.restaurantRepository = restaurantRepository;
     }
 
     public Restaurant AddRestaurant(OwnerId ownerId, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
@@ -48,8 +53,6 @@ public class RestaurantService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Owner already has a restaurant assigned");
         }
 
-    public Optional<Restaurant> GetRestaurant(final RestaurantId id) {
-        return DbRestaurantRepository.GetRestaurant(id);
         Restaurant restaurant = restaurantRepository.getRestaurant(restaurantId);
         if (restaurant == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurant with id " + restaurantId.value() + " not found");

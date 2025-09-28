@@ -13,8 +13,6 @@ import java.util.Map;
 @Getter
 public class Restaurant {
     private RestaurantId id;
-    private OwnerId ownerId;
-    @Setter
     private String name;
     private String street;
     private String number;
@@ -22,21 +20,27 @@ public class Restaurant {
     private String city;
     private String country;
     private String contactEmail;
+
+    @ElementCollection
     private Map<String, String> openingHours;
+
     private String logo;
     private boolean status;
-//    @Enumerated(EnumType.STRING)
+    private boolean approved;
+
+    @OneToOne
+    @JoinColumn(name = "owner_id")
+    private Owner owner;
+
+    @Enumerated(EnumType.STRING)
     private RestaurantType type;
 
-//    @Setter
-//    @OneToOne(mappedBy = "restaurant", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-//    private Owner owner;
 
-//    public void addOwner(Owner owner) {
-//        this.owner = owner;
-//        if (owner.getRestaurant() != this) {
-//            owner.setRestaurant(this);
-//        }
-//    }
+    public void addOwner(Owner owner) {
+        this.owner = owner;
+        if (owner.getRestaurant() != this) {
+            owner.setRestaurant(this);
+        }
+    }
 
 }

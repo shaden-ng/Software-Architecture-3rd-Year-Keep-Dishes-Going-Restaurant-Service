@@ -1,30 +1,36 @@
 package be.kdg.sa.restaurantservice.domain.owner;
+
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.jmolecules.ddd.annotation.Entity;
+import org.jmolecules.ddd.annotation.Identity;
 
+
+@Entity
+@Getter
+@Setter
 public class Owner {
-    @Id
-    @Setter
-    @Getter
+
+    @Identity
     private OwnerId id;
-    @Getter
-    @Setter
+
     private String name;
-    @Getter
     private String email;
 
-    //    @Getter
-//    @OneToOne(mappedBy = "owner", cascade = CascadeType.ALL, optional = false)
-//    private Restaurant restaurant;
+    @OneToOne(mappedBy = "owner", cascade = CascadeType.ALL, optional = false)
+    private Restaurant restaurant;
 
-//    public void assignRestaurant(Restaurant restaurant) {
-//        if (this.restaurant != null) {
-//            throw new IllegalStateException("Owner already has a restaurant assigned");
-//        }
-//        this.restaurant = restaurant;
-//    }
+
+    public void assignRestaurant(Restaurant restaurant) {
+        if (this.restaurant != null) {
+            throw new IllegalStateException("Owner already has a restaurant assigned");
+        }
+        this.restaurant = restaurant;
+    }
 
     public Owner() {}
 
@@ -37,11 +43,11 @@ public class Owner {
         this.name = name;
     }
 
-//    public void setRestaurant(Restaurant restaurant) {
-//        this.restaurant = restaurant;
-//        if (restaurant.getOwner() != this) {
-//            restaurant.setOwner(this);
-//        }
-//    }
+    public void setRestaurant(Restaurant restaurant) {
+        this.restaurant = restaurant;
+        if (restaurant.getOwner() != this) {
+            restaurant.setOwner(this);
+        }
+    }
 }
 
