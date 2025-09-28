@@ -4,19 +4,20 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "name": "Pasta Palace",
-  "street": "Main Street",
-  "number": "42",
-  "postcode": "12345",
-  "city": "Springfield",
-  "country": "USA",
-  "contactEmail": "info@pastapalace.com",
+  "ownerId": "d78b868c-561d-42b5-8d69-3075099df6e9",
+  "name": "Mc Donalds",
+  "street": "kerkhoflei",
+  "number": "27",
+  "postcode": "5484S",
+  "city": "Antwerp",
+  "country": "BELGIUM",
+  "contactEmail": "abir@pkdg.be",
   "openingHours": {
     "monday": "9:00-17:00",
     "tuesday": "9:00-17:00"
   },
   "logo": "logo.png",
-  "type": "CAFE"
+  "type": "FASTFOOD"
 }
 
 
@@ -25,9 +26,8 @@ GET http://localhost:8080/api/restaurants
 Accept: application/json
 
 ### GET 1 RESTAURANT
-GET http://localhost:8080/api/restaurants/68ddf4c3-c972-45c9-8977-6ebb7e3b8164
+GET http://localhost:8080/api/restaurants/11111111-1111-1111-1111-111111111111
 Accept: application/json
-
 
 
 ### ADD NEW OWNER
@@ -36,8 +36,8 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "name": "John Doe",
-  "email": "john@example.com"
+  "name": "Abir Test",
+  "email": "abir@kdg.be"
 }
 
 
