@@ -1,7 +1,8 @@
 package be.kdg.sa.restaurantservice.application;
 
-import be.kdg.sa.restaurantservice.domain.*;
-import org.springframework.beans.factory.annotation.Qualifier;
+import be.kdg.sa.restaurantservice.domain.owner.Owner;
+import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
+import be.kdg.sa.restaurantservice.domain.owner.OwnerRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;

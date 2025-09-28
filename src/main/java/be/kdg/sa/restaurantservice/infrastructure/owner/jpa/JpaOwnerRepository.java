@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.infrastructure.Owner.Jpa;
+package be.kdg.sa.restaurantservice.infrastructure.owner.jpa;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

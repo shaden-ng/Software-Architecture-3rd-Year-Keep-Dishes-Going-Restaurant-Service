@@ -1,5 +1,6 @@
-package be.kdg.sa.restaurantservice.domain;
+package be.kdg.sa.restaurantservice.domain.owner;
 
+import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.OneToOne;
 import lombok.Getter;

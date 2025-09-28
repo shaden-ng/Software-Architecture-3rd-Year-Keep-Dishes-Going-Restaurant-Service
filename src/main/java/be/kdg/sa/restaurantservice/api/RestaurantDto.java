@@ -1,8 +1,8 @@
 package be.kdg.sa.restaurantservice.api;
 
-import be.kdg.sa.restaurantservice.domain.Restaurant;
-import be.kdg.sa.restaurantservice.domain.RestaurantId;
-import be.kdg.sa.restaurantservice.domain.RestaurantType;
+import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
+import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
+import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
 
 import java.util.Map;
 

@@ -1,7 +1,6 @@
-package be.kdg.sa.restaurantservice.domain;
+package be.kdg.sa.restaurantservice.domain.owner;
 
 import java.util.Collection;
-import java.util.Optional;
 
 public interface OwnerRepository {
     void save(Owner owner);

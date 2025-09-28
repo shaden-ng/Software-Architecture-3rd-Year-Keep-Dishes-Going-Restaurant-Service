@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.domain;
+package be.kdg.sa.restaurantservice.domain.restaurant;
 
 import org.jmolecules.ddd.annotation.ValueObject;
 import org.springframework.util.Assert;
