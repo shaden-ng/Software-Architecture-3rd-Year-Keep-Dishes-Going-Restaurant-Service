@@ -43,19 +43,6 @@ public class RestaurantController {
     }
 
 
-   /* @PostMapping("/assign/{ownerId}/{restaurantId}")
-    public ResponseEntity<String> assignRestaurantToOwner(
-            @PathVariable UUID ownerId,
-            @PathVariable UUID restaurantId) {
-
-        restaurantService.assignRestaurantToOwner(
-                new OwnerId(ownerId),
-                new RestaurantId(restaurantId)
-        );
-
-        return ResponseEntity.ok("Restaurant assigned successfully");
-    }*/
-
     @GetMapping()
     public Collection<RestaurantDto> GetAllRestaurantsWithOpeningHours() {
         return restaurantService.GetAllRestaurantsWithOpeningHours()

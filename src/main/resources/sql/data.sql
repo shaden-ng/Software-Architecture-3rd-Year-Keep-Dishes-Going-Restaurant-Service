@@ -78,3 +78,7 @@ VALUES
 ('55555555-5555-5555-5555-555555555555', 'wednesday', '11:00-23:00'),
 ('55555555-5555-5555-5555-555555555555', 'friday', '11:00-01:00'),
 ('55555555-5555-5555-5555-555555555555', 'sunday', '12:00-22:00');
+
+--- dishes
+INSERT INTO dishes_draft (id, name, description, price, preparation_time, category, tag)
+VALUES ('77777777-7777-7777-7777-777777777777','Grilled Salmon','Fresh salmon fillet with lemon butter sauce',18.75,20,'MAINDISH','CLASSIC');
