@@ -61,5 +61,19 @@ Accept: application/json
   "email": "abir@kdg.be"
 }
 
+### ADD DRAFT DISH
+POST http://localhost:8080/api/dishes/drafts
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Pasta Carbonara",
+  "description": "Romige pasta met spek",
+  "price": 12.50,
+  "preparationTime": 15,
+  "porties": 1,
+  "category": "HOOFDGERECHT",
+  "tag": "PITTIG"
+}
 
 

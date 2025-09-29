@@ -13,10 +13,8 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/owners")
 public class OwnerController {
-//    private final OwnerRepository ownerRepository;
     private final OwnerService ownerService;
-    public OwnerController(/*@Qualifier("dbOwnerRepository") OwnerRepository ownerRepository, */OwnerService ownerService) {
-//        this.ownerRepository = ownerRepository;
+    public OwnerController(OwnerService ownerService) {
         this.ownerService = ownerService;
     }
 
@@ -28,13 +26,11 @@ public class OwnerController {
 
     @GetMapping
     public Collection<Owner> getAllOwners() {
-//        return ownerRepository.getAllOwners();
         return ownerService.GetAllOwners();
     }
 
     @GetMapping("/{id}")
     public Owner getOwner(@PathVariable UUID id) {
-//        Owner owner = ownerRepository.getOwner(new OwnerId(id));
         Owner owner = ownerService.getOwner(new OwnerId(id));
         if (owner == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Owner not found with id: " + id);
