@@ -1,0 +1,33 @@
+package be.kdg.sa.restaurantservice.infrastructure.dish;
+
+import be.kdg.sa.restaurantservice.domain.dish.Dish;
+import be.kdg.sa.restaurantservice.domain.dish.DishRepository;
+import be.kdg.sa.restaurantservice.infrastructure.dish.jpa.JpaDishEntity;
+import be.kdg.sa.restaurantservice.infrastructure.dish.jpa.JpaDishRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class DbDishRepository implements DishRepository {
+
+    private final JpaDishRepository jpaDishRepository;
+
+    public DbDishRepository(JpaDishRepository jpadishRepository) {
+        this.jpaDishRepository = jpadishRepository;
+    }
+
+    @Override
+    public Dish AddDish(Dish dish) {
+
+        //Domain object Restaurant -> convert to database representation
+        JpaDishEntity jpadishEntity = JpaDishEntity.fromDomain(dish);
+
+        //save to database
+        this.jpaDishRepository.save(jpadishEntity);
+
+        //return restaurant
+        return dish;
+    }
+}
+
+
+
