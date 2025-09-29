@@ -77,7 +77,7 @@ Accept: application/json
 }
 
 ### ADD DRAFT TO DISH
-POST http://localhost:8080/api/dishes/drafts/06e166e0-a181-4935-85f9-92a2e03a0db4/publish
+POST http://localhost:8080/api/dishes/drafts/77777777-7777-7777-7777-777777777777/publish
 Content-Type: application/json
 Accept: application/json
 
