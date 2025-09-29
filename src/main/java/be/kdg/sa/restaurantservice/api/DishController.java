@@ -6,7 +6,6 @@ import be.kdg.sa.restaurantservice.domain.dish.Dish;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
-import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

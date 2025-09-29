@@ -3,11 +3,8 @@ package be.kdg.sa.restaurantservice.infrastructure.dishDraft;
 import be.kdg.sa.restaurantservice.domain.dish.DishDraftRepository;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
-import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.infrastructure.dishDraft.jpa.JpaDishDraftEntity;
 import be.kdg.sa.restaurantservice.infrastructure.dishDraft.jpa.JpaDishDraftRepository;
-import be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa.JpaRestaurantEntity;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;

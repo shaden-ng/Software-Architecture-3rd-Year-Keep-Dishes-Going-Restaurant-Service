@@ -4,7 +4,6 @@ import be.kdg.sa.restaurantservice.domain.dish.*;
 import be.kdg.sa.restaurantservice.domain.dish.DishDraftRepository;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
