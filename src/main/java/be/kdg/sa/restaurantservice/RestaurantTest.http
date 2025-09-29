@@ -26,7 +26,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "ownerId": "f21afaeb-0c33-477c-91a9-bf7defac25c1",
+  "ownerId": "b62e9aa4-c394-47c9-882d-3a680566ccf1",
   "name": "KFC",
   "street": "Ruggeveldlaan",
   "number": "27",
@@ -68,12 +68,27 @@ Accept: application/json
 
 {
   "name": "Pasta Carbonara",
-  "description": "Romige pasta met spek",
+  "description": "Creamy pasta with bacon",
   "price": 12.50,
   "preparationTime": 15,
   "porties": 1,
-  "category": "HOOFDGERECHT",
-  "tag": "PITTIG"
+  "category": "MAINDISH",
+  "tag": "SPICY"
 }
 
+### ADD DRAFT TO DISH
+POST http://localhost:8080/api/dishes/drafts/06e166e0-a181-4935-85f9-92a2e03a0db4/publish
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Pasta Carbonara",
+  "description": "Creamy pasta with bacon",
+  "price": 12.50,
+  "preparationTime": 15,
+  "category": "MAINDISH",
+  "tag": "SPICY",
+  "availability": true,
+  "publishedTime": "2025-09-29T14:35:12"
+}
 
