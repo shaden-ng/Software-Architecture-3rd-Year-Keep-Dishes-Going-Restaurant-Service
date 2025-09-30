@@ -24,6 +24,7 @@ public class Restaurant {
     @ElementCollection
     private Map<String, String> openingHours;
 
+
     private String logo;
     private boolean status;
     private boolean approved;
