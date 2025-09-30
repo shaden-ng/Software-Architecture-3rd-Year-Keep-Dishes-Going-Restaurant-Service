@@ -24,7 +24,7 @@ public class OwnerService {
         return owner;
     }
 
-    public Collection<Owner> GetAllOwners() {
+    public Collection<Owner> getAllOwners() {
         return dbOwners.getAllOwners();
     }
 

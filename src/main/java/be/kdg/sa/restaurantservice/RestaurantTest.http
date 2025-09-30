@@ -92,3 +92,10 @@ Accept: application/json
   "publishedTime": "2025-09-29T14:35:12"
 }
 
+### Update Restaurant Status
+PATCH http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000005
+Content-Type: application/json
+
+{
+  "isOpen": true
+}
