@@ -39,6 +39,7 @@ public class JpaRestaurantEntity {
     @Column(name = "hours")
     private Map<String, String> openingHours;
 
+    @Column(nullable = false)
     private String logo;
     private boolean status;
     private boolean approved;
