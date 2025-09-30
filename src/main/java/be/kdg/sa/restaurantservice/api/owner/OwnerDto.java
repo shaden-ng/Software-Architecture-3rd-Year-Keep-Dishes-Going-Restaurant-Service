@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.api;
+package be.kdg.sa.restaurantservice.api.owner;
 
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
 

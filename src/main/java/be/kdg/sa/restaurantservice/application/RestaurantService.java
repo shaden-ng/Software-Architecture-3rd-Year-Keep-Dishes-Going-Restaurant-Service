@@ -22,21 +22,23 @@ public class RestaurantService {
         this.dbRestaurantRepository = dbRestaurantRepository;
     }
 
-    public Restaurant AddRestaurant(/*OwnerId ownerId,*/Owner owner, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
+    public Restaurant addRestaurant(Owner owner, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
         RestaurantId id = new RestaurantId(UUID.randomUUID());
-//        Owner owner = dbOwners.getOwner(ownerId);
-        Restaurant restaurant = new Restaurant(id, /*ownerId,*/ name, street, number, postcode, city, country, contactEmail, openingHours, logo, true, false, owner, type/*, owner*/);
-        dbRestaurantRepository.AddRestaurant(restaurant);
+        Restaurant restaurant = new Restaurant(id, name, street, number, postcode, city, country, contactEmail, openingHours, logo, true, false, owner, type);
+        dbRestaurantRepository.addRestaurant(restaurant);
         return restaurant;
     }
 
 
-    public Collection<Restaurant> GetAllRestaurantsWithOpeningHours() {
-        return dbRestaurantRepository.GetAllRestaurantsWithOpeningHours();
+    public Collection<Restaurant> getAllRestaurantsWithOpeningHours() {
+        return dbRestaurantRepository.getAllRestaurantsWithOpeningHours();
     }
 
-    public Optional<Restaurant> GetRestaurant(final RestaurantId id) {
-        return dbRestaurantRepository.GetRestaurant(id);
+    public Optional<Restaurant> getRestaurant(final RestaurantId id) {
+        return dbRestaurantRepository.getRestaurant(id);
     }
 
+    public Restaurant updateOpenStatusNow(final RestaurantId restaurantId, boolean isOpenStatus) {
+       return dbRestaurantRepository.updateOpenStatusNow(restaurantId, isOpenStatus);
+    }
 }

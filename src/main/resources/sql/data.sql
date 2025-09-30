@@ -1,3 +1,7 @@
+/*
+ Owners
+ */
+
 INSERT INTO owners (id, name, email)
 VALUES ('74ddf4c3-0000-1111-2222-333333333333', 'Shaden Ng', 'shaden@gmail.com');
 INSERT INTO owners (id, name, email)
@@ -14,35 +18,38 @@ INSERT INTO owners (id, name, email)
 VALUES ('55555555-5555-5555-5555-555555555555', 'Ethan Pizza', 'ethan@pizzaplanet.com');
 
 
+/*
+ Restaurants
+ */
 INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
-                         owner_id, type)
+                         owner_id, type, is_open)
 VALUES ('68ddf4c3-c972-45c9-8977-6ebb7e3b8164', 'Jollibee', 'Balibago', '129', '09094', 'Angeles City', 'Philippines',
-        'shaden@gmail.com', 'logo.png', TRUE, TRUE, '74ddf4c3-0000-1111-2222-333333333333', 'FASTFOOD');
+        'shaden@gmail.com', 'logo.png', TRUE, TRUE, '74ddf4c3-0000-1111-2222-333333333333', 'FASTFOOD', FALSE);
 
 
 INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
-                         owner_id, type)
-VALUES ('11111111-1111-1111-1111-111111111111', 'Pasta Palace', 'Main Street', '42', '12345', 'Springfield',
-        'USA', 'info@pastapalace.com', 'logo.png', TRUE, FALSE, '00000000-0000-0000-0000-000000000000', 'CAFE');
+                         owner_id, type, is_open)
+VALUES ('a1111111-0000-0000-0000-000000000001', 'Pasta Palace', 'Main Street', '42', '12345', 'Springfield',
+        'USA', 'info@pastapalace.com', 'logo.png', TRUE, FALSE, '00000000-0000-0000-0000-000000000000', 'CAFE', TRUE);
 
 
 INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
-                         owner_id, type)
-VALUES ('22222222-2222-2222-2222-222222222222', 'Burger Barn', 'Burger Lane', '7', '23456', 'Shelbyville', 'USA',
-        'info@burgerbarn.com', 'burger.png', TRUE, TRUE, '22222222-2222-2222-2222-222222222222', 'FASTFOOD');
+                         owner_id, type, is_open)
+VALUES ('a1111111-0000-0000-0000-000000000002', 'Burger Barn', 'Burger Lane', '7', '23456', 'Shelbyville', 'USA',
+        'info@burgerbarn.com', 'burger.png', TRUE, TRUE, '22222222-2222-2222-2222-222222222222', 'FASTFOOD', TRUE);
 INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
-                         owner_id, type)
-VALUES ('33333333-3333-3333-3333-333333333333', 'Sushi Central', 'Ocean Avenue', '88', '34567', 'Capital City', 'USA',
-        'info@sushicentral.com', 'sushi.png', TRUE, TRUE, '33333333-3333-3333-3333-333333333333', 'FINE_DINING');
+                         owner_id, type, is_open)
+VALUES ('a1111111-0000-0000-0000-000000000003', 'Sushi Central', 'Ocean Avenue', '88', '34567', 'Capital City', 'USA',
+        'info@sushicentral.com', 'sushi.png', TRUE, TRUE, '33333333-3333-3333-3333-333333333333', 'FINE_DINING', TRUE);
 INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
-                         owner_id, type)
-VALUES ('44444444-4444-4444-4444-444444444444', 'Taco Town', 'Fiesta Street', '99', '45678', 'Ogdenville', 'USA',
-        'info@tacotown.com', 'taco.png', TRUE, FALSE, '44444444-4444-4444-4444-444444444444', 'CAFE');
+                         owner_id, type, is_open)
+VALUES ('a1111111-0000-0000-0000-000000000004', 'Taco Town', 'Fiesta Street', '99', '45678', 'Ogdenville', 'USA',
+        'info@tacotown.com', 'taco.png', TRUE, FALSE, '44444444-4444-4444-4444-444444444444', 'CAFE', FALSE);
 INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
-                         owner_id, type)
-VALUES ('55555555-5555-5555-5555-555555555555', 'Pizza Planet', 'Galaxy Road', '101', '56789', 'North Haverbrook',
+                         owner_id, type, is_open)
+VALUES ('a1111111-0000-0000-0000-000000000005', 'Pizza Planet', 'Galaxy Road', '101', '56789', 'North Haverbrook',
         'USA', 'info@pizzaplanet.com', 'pizza.png', TRUE, TRUE, '55555555-5555-5555-5555-555555555555',
-        'SANDWICH_SHOP');
+        'SANDWICH_SHOP', TRUE);
 
 INSERT INTO restaurant_opening_hours (restaurant_id, day, hours)
 VALUES ('68ddf4c3-c972-45c9-8977-6ebb7e3b8164', 'monday', '9:00-17:00'),
@@ -53,32 +60,32 @@ VALUES ('68ddf4c3-c972-45c9-8977-6ebb7e3b8164', 'monday', '9:00-17:00'),
 INSERT INTO restaurant_opening_hours (restaurant_id, day, hours)
 VALUES
 -- Pasta Palace
-('11111111-1111-1111-1111-111111111111', 'monday', '09:00-17:00'),
-('11111111-1111-1111-1111-111111111111', 'tuesday', '09:00-17:00'),
-('11111111-1111-1111-1111-111111111111', 'friday', '10:00-20:00'),
+('a1111111-0000-0000-0000-000000000001', 'monday', '09:00-17:00'),
+('a1111111-0000-0000-0000-000000000001', 'tuesday', '09:00-17:00'),
+('a1111111-0000-0000-0000-000000000001', 'friday', '10:00-20:00'),
 
 -- Burger Barn
-('22222222-2222-2222-2222-222222222222', 'monday', '11:00-22:00'),
-('22222222-2222-2222-2222-222222222222', 'wednesday', '11:00-22:00'),
-('22222222-2222-2222-2222-222222222222', 'saturday', '12:00-23:00'),
+('a1111111-0000-0000-0000-000000000002', 'monday', '11:00-22:00'),
+('a1111111-0000-0000-0000-000000000002', 'wednesday', '11:00-22:00'),
+('a1111111-0000-0000-0000-000000000002', 'saturday', '12:00-23:00'),
 
 -- Sushi Central
-('33333333-3333-3333-3333-333333333333', 'tuesday', '17:00-23:00'),
-('33333333-3333-3333-3333-333333333333', 'thursday', '17:00-23:00'),
-('33333333-3333-3333-3333-333333333333', 'sunday', '12:00-21:00'),
+('a1111111-0000-0000-0000-000000000003', 'tuesday', '17:00-23:00'),
+('a1111111-0000-0000-0000-000000000003', 'thursday', '17:00-23:00'),
+('a1111111-0000-0000-0000-000000000003', 'sunday', '12:00-21:00'),
 
 -- Taco Town
-('44444444-4444-4444-4444-444444444444', 'monday', '10:00-21:00'),
-('44444444-4444-4444-4444-444444444444', 'tuesday', '10:00-21:00'),
-('44444444-4444-4444-4444-444444444444', 'friday', '10:00-23:00'),
-('44444444-4444-4444-4444-444444444444', 'saturday', '12:00-23:59'),
+('a1111111-0000-0000-0000-000000000004', 'monday', '10:00-21:00'),
+('a1111111-0000-0000-0000-000000000004', 'tuesday', '10:00-21:00'),
+('a1111111-0000-0000-0000-000000000004', 'friday', '10:00-23:00'),
+('a1111111-0000-0000-0000-000000000004', 'saturday', '12:00-23:59'),
 
 -- Pizza Planet
-('55555555-5555-5555-5555-555555555555', 'monday', '11:00-23:00'),
-('55555555-5555-5555-5555-555555555555', 'wednesday', '11:00-23:00'),
-('55555555-5555-5555-5555-555555555555', 'friday', '11:00-01:00'),
-('55555555-5555-5555-5555-555555555555', 'sunday', '12:00-22:00');
+('a1111111-0000-0000-0000-000000000005', 'monday', '11:00-23:00'),
+('a1111111-0000-0000-0000-000000000005', 'wednesday', '11:00-23:00'),
+('a1111111-0000-0000-0000-000000000005', 'friday', '11:00-01:00'),
+('a1111111-0000-0000-0000-000000000005', 'sunday', '12:00-22:00');
 
 --- dishes
 INSERT INTO dishes_draft (id, name, description, price, preparation_time, category, tag)
-VALUES ('77777777-7777-7777-7777-777777777777','Grilled Salmon','Fresh salmon fillet with lemon butter sauce',18.75,20,'MAINDISH','CLASSIC');
+VALUES ('b1111111-0000-0000-0000-000000000001','Grilled Salmon','Fresh salmon fillet with lemon butter sauce',18.75,20,'MAINDISH','CLASSIC');

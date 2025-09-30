@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.api;
+package be.kdg.sa.restaurantservice.api.owner;
 
 import be.kdg.sa.restaurantservice.application.OwnerService;
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
@@ -10,7 +10,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Collection;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/owners")
@@ -29,7 +28,7 @@ public ResponseEntity<OwnerDto> addOwner(@RequestBody AddOwnerDto dto) {
 
     @GetMapping
     public ResponseEntity<Collection<OwnerDto>> getAllOwners() {
-        var owners = ownerService.GetAllOwners()
+        var owners = ownerService.getAllOwners()
                 .stream()
                 .map(OwnerDto::fromDomain)
                 .toList();

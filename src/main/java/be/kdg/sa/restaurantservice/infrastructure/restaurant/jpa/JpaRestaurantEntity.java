@@ -5,6 +5,7 @@ import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
 import be.kdg.sa.restaurantservice.infrastructure.owner.jpa.JpaOwnerEntity;
 import jakarta.persistence.*;
+import lombok.Setter;
 
 import java.util.Map;
 import java.util.UUID;
@@ -51,12 +52,15 @@ public class JpaRestaurantEntity {
     @Enumerated(value = EnumType.STRING)
     private RestaurantType type;
 
+    @Setter
+    private boolean isOpen;
+
+
     protected JpaRestaurantEntity() {
     } // needed for JPA
 
-    public JpaRestaurantEntity(UUID id/*, UUID ownerId*/, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, boolean status, boolean approved, JpaOwnerEntity owner, RestaurantType type) {
+    public JpaRestaurantEntity(UUID id, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, boolean status, boolean approved, JpaOwnerEntity owner, RestaurantType type, boolean isOpen) {
         this.id = id;
-//        this.ownerId = ownerId;
         this.name = name;
         this.street = street;
         this.number = number;
@@ -70,13 +74,14 @@ public class JpaRestaurantEntity {
         this.approved = approved;
         this.owner = owner;
         this.type = type;
+        this.isOpen = isOpen;
     }
 
     public static JpaRestaurantEntity fromDomain(Restaurant restaurant) {
-        return new JpaRestaurantEntity(restaurant.getId().id(),/* restaurant.getOwner().getId().id(),*/ restaurant.getName(), restaurant.getStreet(), restaurant.getNumber(), restaurant.getPostcode(), restaurant.getCity(), restaurant.getCountry(), restaurant.getContactEmail(), restaurant.getOpeningHours(), restaurant.getLogo(), restaurant.isStatus(), restaurant.isApproved(), JpaOwnerEntity.fromDomain(restaurant.getOwner()), restaurant.getType());
+        return new JpaRestaurantEntity(restaurant.getId().id(), restaurant.getName(), restaurant.getStreet(), restaurant.getNumber(), restaurant.getPostcode(), restaurant.getCity(), restaurant.getCountry(), restaurant.getContactEmail(), restaurant.getOpeningHours(), restaurant.getLogo(), restaurant.isStatus(), restaurant.isApproved(), JpaOwnerEntity.fromDomain(restaurant.getOwner()), restaurant.getType(), restaurant.isOpenNow());
     }
 
     public Restaurant toDomain() {
-        return new Restaurant(new RestaurantId(id), /*new OwnerId(ownerId),*/ name, street, number, postcode, city, country, contactEmail, openingHours, logo, status, approved, owner.toDomain(), type);
+        return new Restaurant(new RestaurantId(id), name, street, number, postcode, city, country, contactEmail, openingHours, logo, status, approved, owner.toDomain(), type, isOpen);
     }
 }

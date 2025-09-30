@@ -7,9 +7,11 @@ import java.util.Optional;
 
 @Repository
 public interface RestaurantRepository {
-    Restaurant AddRestaurant(Restaurant restaurant);
+    Restaurant addRestaurant(Restaurant restaurant);
 
-    Collection<Restaurant> GetAllRestaurantsWithOpeningHours();
+    Collection<Restaurant> getAllRestaurantsWithOpeningHours();
 
-    Optional<Restaurant> GetRestaurant(RestaurantId id);
+    Optional<Restaurant> getRestaurant(RestaurantId id);
+
+    Restaurant updateOpenStatusNow(RestaurantId restaurantId, boolean isOpenStatus);
 }
