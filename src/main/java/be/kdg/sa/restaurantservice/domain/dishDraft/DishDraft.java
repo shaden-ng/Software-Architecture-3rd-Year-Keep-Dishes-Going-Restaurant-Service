@@ -1,7 +1,6 @@
 package be.kdg.sa.restaurantservice.domain.dishDraft;
 
 import be.kdg.sa.restaurantservice.domain.dish.Category;
-import be.kdg.sa.restaurantservice.domain.dish.DishAvailability;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
