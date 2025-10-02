@@ -1,12 +1,8 @@
 package be.kdg.sa.restaurantservice.domain.owner;
 
-import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
 import org.jmolecules.ddd.annotation.Entity;
 
 

@@ -31,15 +31,15 @@ public class DishDraft {
     @Setter
     private LocalDateTime lastUpdated;
 
-    public DishDraft(DishDraftId id, String name, String description, double price, Integer preparationTime, Category category, Tag tag, DishAvailability availability, LocalDateTime madeTime, LocalDateTime lastUpdated) {
-        this.id = id;
-        this.name = name;
-        this.description = description;
-        this.price = price;
-        this.preparationTime = preparationTime;
-        this.category = category;
-        this.tag = tag;
-        this.madeTime = madeTime;
-        this.lastUpdated = lastUpdated;
-    }
+//    public DishDraft(DishDraftId id, String name, String description, double price, Integer preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated) {
+//        this.id = id;
+//        this.name = name;
+//        this.description = description;
+//        this.price = price;
+//        this.preparationTime = preparationTime;
+//        this.category = category;
+//        this.tag = tag;
+//        this.madeTime = madeTime;
+//        this.lastUpdated = lastUpdated;
+//    }
 }

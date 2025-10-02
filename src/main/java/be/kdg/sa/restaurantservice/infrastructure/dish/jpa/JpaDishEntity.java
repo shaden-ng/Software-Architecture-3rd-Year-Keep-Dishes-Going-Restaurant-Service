@@ -43,6 +43,4 @@ public class JpaDishEntity {
     public Dish toDomain() {
         return new Dish(new DishId(id), name, description, price, preparationTime, category, tag, availability, publishedTime);
     }
-
-
 }
