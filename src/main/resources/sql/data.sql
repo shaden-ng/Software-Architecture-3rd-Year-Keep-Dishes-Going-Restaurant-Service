@@ -22,34 +22,34 @@ VALUES ('55555555-5555-5555-5555-555555555555', 'Ethan Pizza', 'ethan@pizzaplane
  Restaurants
  */
 INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
-                         owner_id, type, is_open)
+                         owner_id, type)
 VALUES ('68ddf4c3-c972-45c9-8977-6ebb7e3b8164', 'Jollibee', 'Balibago', '129', '09094', 'Angeles City', 'Philippines',
-        'shaden@gmail.com', 'logo.png', TRUE, TRUE, '74ddf4c3-0000-1111-2222-333333333333', 'FASTFOOD', FALSE);
+        'shaden@gmail.com', 'logo.png', TRUE, TRUE, '74ddf4c3-0000-1111-2222-333333333333', 'FASTFOOD');
 
 
 INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
-                         owner_id, type, is_open)
+                         owner_id, type)
 VALUES ('a1111111-0000-0000-0000-000000000001', 'Pasta Palace', 'Main Street', '42', '12345', 'Springfield',
-        'USA', 'info@pastapalace.com', 'logo.png', TRUE, FALSE, '00000000-0000-0000-0000-000000000000', 'CAFE', TRUE);
+        'USA', 'info@pastapalace.com', 'logo.png', TRUE, FALSE, '00000000-0000-0000-0000-000000000000', 'CAFE');
 
 
 INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
-                         owner_id, type, is_open)
+                         owner_id, type)
 VALUES ('a1111111-0000-0000-0000-000000000002', 'Burger Barn', 'Burger Lane', '7', '23456', 'Shelbyville', 'USA',
-        'info@burgerbarn.com', 'burger.png', TRUE, TRUE, '22222222-2222-2222-2222-222222222222', 'FASTFOOD', TRUE);
+        'info@burgerbarn.com', 'burger.png', TRUE, TRUE, '22222222-2222-2222-2222-222222222222', 'FASTFOOD');
 INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
-                         owner_id, type, is_open)
+                         owner_id, type)
 VALUES ('a1111111-0000-0000-0000-000000000003', 'Sushi Central', 'Ocean Avenue', '88', '34567', 'Capital City', 'USA',
-        'info@sushicentral.com', 'sushi.png', TRUE, TRUE, '33333333-3333-3333-3333-333333333333', 'FINE_DINING', TRUE);
+        'info@sushicentral.com', 'sushi.png', TRUE, TRUE, '33333333-3333-3333-3333-333333333333', 'FINE_DINING');
 INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
-                         owner_id, type, is_open)
+                         owner_id, type)
 VALUES ('a1111111-0000-0000-0000-000000000004', 'Taco Town', 'Fiesta Street', '99', '45678', 'Ogdenville', 'USA',
-        'info@tacotown.com', 'taco.png', TRUE, FALSE, '44444444-4444-4444-4444-444444444444', 'CAFE', FALSE);
+        'info@tacotown.com', 'taco.png', TRUE, FALSE, '44444444-4444-4444-4444-444444444444', 'CAFE');
 INSERT INTO restaurants (id, name, street, number, postcode, city, country, contact_email, logo, status, approved,
-                         owner_id, type, is_open)
+                         owner_id, type)
 VALUES ('a1111111-0000-0000-0000-000000000005', 'Pizza Planet', 'Galaxy Road', '101', '56789', 'North Haverbrook',
         'USA', 'info@pizzaplanet.com', 'pizza.png', TRUE, TRUE, '55555555-5555-5555-5555-555555555555',
-        'SANDWICH_SHOP', TRUE);
+        'SANDWICH_SHOP');
 
 INSERT INTO restaurant_opening_hours (restaurant_id, day, hours)
 VALUES ('68ddf4c3-c972-45c9-8977-6ebb7e3b8164', 'monday', '9:00-17:00'),
@@ -87,5 +87,6 @@ VALUES
 ('a1111111-0000-0000-0000-000000000005', 'sunday', '12:00-22:00');
 
 --- dishes
-INSERT INTO dishes_draft (id, name, description, price, preparation_time, category, tag)
-VALUES ('b1111111-0000-0000-0000-000000000001','Grilled Salmon','Fresh salmon fillet with lemon butter sauce',18.75,20,'MAINDISH','CLASSIC');
+INSERT INTO dishes_draft (id, name, description, price, preparation_time, category, tag, made_time, last_updated)
+VALUES ('b1111111-0000-0000-0000-000000000001', 'Grilled Salmon', 'Fresh salmon fillet with lemon butter sauce', 18.75,
+        20, 'MAINDISH', 'CLASSIC', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

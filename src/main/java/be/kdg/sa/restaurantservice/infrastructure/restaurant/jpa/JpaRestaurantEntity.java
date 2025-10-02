@@ -52,14 +52,10 @@ public class JpaRestaurantEntity {
     @Enumerated(value = EnumType.STRING)
     private RestaurantType type;
 
-    @Setter
-    private boolean isOpen;
-
-
     protected JpaRestaurantEntity() {
     } // needed for JPA
 
-    public JpaRestaurantEntity(UUID id, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, boolean status, boolean approved, JpaOwnerEntity owner, RestaurantType type, boolean isOpen) {
+    public JpaRestaurantEntity(UUID id, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, boolean status, boolean approved, JpaOwnerEntity owner, RestaurantType type) {
         this.id = id;
         this.name = name;
         this.street = street;
@@ -74,14 +70,13 @@ public class JpaRestaurantEntity {
         this.approved = approved;
         this.owner = owner;
         this.type = type;
-        this.isOpen = isOpen;
     }
 
     public static JpaRestaurantEntity fromDomain(Restaurant restaurant) {
-        return new JpaRestaurantEntity(restaurant.getId().id(), restaurant.getName(), restaurant.getStreet(), restaurant.getNumber(), restaurant.getPostcode(), restaurant.getCity(), restaurant.getCountry(), restaurant.getContactEmail(), restaurant.getOpeningHours(), restaurant.getLogo(), restaurant.isStatus(), restaurant.isApproved(), JpaOwnerEntity.fromDomain(restaurant.getOwner()), restaurant.getType(), restaurant.isOpenNow());
+        return new JpaRestaurantEntity(restaurant.getId().id(), restaurant.getName(), restaurant.getStreet(), restaurant.getNumber(), restaurant.getPostcode(), restaurant.getCity(), restaurant.getCountry(), restaurant.getContactEmail(), restaurant.getOpeningHours(), restaurant.getLogo(), restaurant.isStatus(), restaurant.isApproved(), JpaOwnerEntity.fromDomain(restaurant.getOwner()), restaurant.getType());
     }
 
     public Restaurant toDomain() {
-        return new Restaurant(new RestaurantId(id), name, street, number, postcode, city, country, contactEmail, openingHours, logo, status, approved, owner.toDomain(), type, isOpen);
+        return new Restaurant(new RestaurantId(id), name, street, number, postcode, city, country, contactEmail, openingHours, logo, status, approved, owner.toDomain(), type);
     }
 }

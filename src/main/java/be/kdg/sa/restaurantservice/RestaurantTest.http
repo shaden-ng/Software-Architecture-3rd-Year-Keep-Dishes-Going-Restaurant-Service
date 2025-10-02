@@ -1,10 +1,11 @@
+# TODO REPLACE 500 ERROR WITH 400 (NOT FOUND)
 ### ADD NEW RESTAURANT
 POST http://localhost:8080/api/restaurants
 Content-Type: application/json
 Accept: application/json
 
 {
-  "ownerId": "f21afaeb-0c33-477c-91a9-bf7defac25c1",
+  "ownerId": "c97f3994-e38c-4bcf-99b9-f5a62747a25f",
   "name": "Mc Donalds",
   "street": "kerkhoflei",
   "number": "27",
@@ -47,11 +48,11 @@ GET http://localhost:8080/api/restaurants
 Accept: application/json
 
 ### GET 1 RESTAURANT
-GET http://localhost:8080/api/restaurants/11111111-1111-1111-1111-111111111111
+GET http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000002
 Accept: application/json
 
-
 ### ADD NEW OWNER
+# TODO OWNER VALIDATION
 POST http://localhost:8080/api/owners
 Content-Type: application/json
 Accept: application/json
@@ -61,7 +62,11 @@ Accept: application/json
   "email": "abir@kdg.be"
 }
 
-### ADD DRAFT DISH
+### GET 1 OWNER
+GET http://localhost:8080/api/owners/11111111-1111-1111-1111-111111111111
+Accept: application/json
+
+### ADD DISHDRAFT
 POST http://localhost:8080/api/dishes/drafts
 Content-Type: application/json
 Accept: application/json
@@ -77,7 +82,7 @@ Accept: application/json
 }
 
 ### ADD DRAFT TO DISH
-POST http://localhost:8080/api/dishes/drafts/77777777-7777-7777-7777-777777777777/publish
+POST http://localhost:8080/api/dishes/drafts/27806821-ba57-45cc-a3e3-1ce6e846a9dc/publish
 Content-Type: application/json
 Accept: application/json
 
@@ -88,14 +93,14 @@ Accept: application/json
   "preparationTime": 15,
   "category": "MAINDISH",
   "tag": "SPICY",
-  "availability": true,
+  "availability": "AVAILABLE",
   "publishedTime": "2025-09-29T14:35:12"
 }
 
 ### Update Restaurant Status
-PATCH http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000005
+PATCH http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000001
 Content-Type: application/json
 
 {
-  "isOpen": true
+  "status": true
 }

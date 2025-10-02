@@ -19,10 +19,10 @@ repositories {
 }
 
 dependencies {
-	implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
 	implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation("org.springframework.boot:spring-boot-starter-actuator") //todo check if needed
     developmentOnly("org.springframework.boot:spring-boot-devtools")
 	annotationProcessor("org.projectlombok:lombok")
 	compileOnly("org.projectlombok:lombok")
@@ -30,7 +30,7 @@ dependencies {
     runtimeOnly("org.postgresql:postgresql")
     implementation("org.jmolecules:jmolecules-ddd:1.8.0")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-	runtimeOnly ("com.h2database:h2")
+//	runtimeOnly ("com.h2database:h2") //todo check if needed
 }
 
 tasks.withType<Test> {

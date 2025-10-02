@@ -14,7 +14,6 @@ public class DishDraftDto {
     public Integer preparationTime;
     public Category category;
     public Tag tag;
-    public String status;
     public LocalDateTime madeTime;
     public LocalDateTime lastUpdated;
 
@@ -27,7 +26,6 @@ public class DishDraftDto {
         dto.preparationTime = draft.getPreparationTime();
         dto.category = draft.getCategory();
         dto.tag = draft.getTag();
-        dto.status = draft.getStatus();
         dto.madeTime = draft.getMadeTime();
         dto.lastUpdated = draft.getLastUpdated();
         return dto;

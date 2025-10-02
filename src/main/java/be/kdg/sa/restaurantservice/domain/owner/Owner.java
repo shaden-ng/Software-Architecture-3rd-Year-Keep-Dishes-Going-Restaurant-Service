@@ -4,39 +4,25 @@ import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import org.jmolecules.ddd.annotation.Entity;
 
 
 @Entity
+@AllArgsConstructor
 @Getter
-@Setter
 public class Owner {
     @Id
     private OwnerId id;
     private String name;
     private String email;
 
-    @OneToOne(mappedBy = "owner", cascade = CascadeType.ALL, optional = false)
-    private Restaurant restaurant;
-
-    public Owner() {}
-
-    public Owner(OwnerId id, String name, String email) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-    }
-
-    public void setRestaurant(Restaurant restaurant) {
-        if (this.restaurant != null) {
-            throw new IllegalStateException("Owner already has a restaurant assigned");
-        }
-        this.restaurant = restaurant;
-        if (restaurant.getOwner() != this) {
-            restaurant.setOwner(this);
-        }
-    }
+//    public Owner(OwnerId id, String name, String email) {
+//        this.id = id;
+//        this.name = name;
+//        this.email = email;
+//    }
 }
 

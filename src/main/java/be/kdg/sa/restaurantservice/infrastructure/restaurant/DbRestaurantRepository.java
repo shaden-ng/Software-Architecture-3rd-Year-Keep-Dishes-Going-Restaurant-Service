@@ -28,7 +28,7 @@ public class DbRestaurantRepository implements RestaurantRepository {
         JpaRestaurantEntity jpaRestaurantEntity = JpaRestaurantEntity.fromDomain(restaurant);
 
         //save to database
-        this.jpaRestaurantRepository.save(jpaRestaurantEntity);
+        jpaRestaurantRepository.save(jpaRestaurantEntity);
 
         //return restaurant
         return restaurant;
@@ -49,12 +49,9 @@ public class DbRestaurantRepository implements RestaurantRepository {
     }
 
     @Override
-    @Modifying
-    @Transactional
-    public Restaurant updateOpenStatusNow(RestaurantId restaurantId, boolean isOpenStatus){
-        JpaRestaurantEntity restaurant = jpaRestaurantRepository.getReferenceById(restaurantId.id());
-        restaurant.setOpen(isOpenStatus);
-        restaurant = jpaRestaurantRepository.save(restaurant);
-        return restaurant.toDomain();
+    public Restaurant save(Restaurant restaurant) {
+        JpaRestaurantEntity entity = JpaRestaurantEntity.fromDomain(restaurant);
+        JpaRestaurantEntity saved = jpaRestaurantRepository.save(entity);
+        return saved.toDomain();
     }
 }

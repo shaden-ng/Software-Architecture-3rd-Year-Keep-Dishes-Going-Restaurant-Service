@@ -13,5 +13,5 @@ public interface RestaurantRepository {
 
     Optional<Restaurant> getRestaurant(RestaurantId id);
 
-    Restaurant updateOpenStatusNow(RestaurantId restaurantId, boolean isOpenStatus);
+    Restaurant save(Restaurant restaurant);
 }
