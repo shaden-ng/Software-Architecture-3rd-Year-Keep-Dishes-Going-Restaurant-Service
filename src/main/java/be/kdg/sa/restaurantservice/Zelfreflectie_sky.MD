@@ -1,0 +1,87 @@
+# V1
+
+## Pre-coaching
+
+### Geschatte progressie: 20%
+
+#### Status
+> _Waar sta je globaal? Wat loopt er minder goed? Hoe verloopt de samenwerking? Wie heeft er globaal welke delen van de applicatie uitgewerkt? (details progress kunnen we bekijken op het issue board)_
+
+Installatie duurde het langst. Nu dat we de installatie, databank en structuur van ons project achter de rug hebben, kunnen we vol op focussen op de issues. We werken ook goed samen. Qua taakverdeling gaat het ook goed en elkaar helpen waar nodig. We kennen gitlab ook goed dus daar hebben we ook geen problemen.
+
+
+
+#### User Stories
+> _(Enkel voor user stories die speciale aandacht vergen)_
+
+Er zijn op dit moment nog geen user stories die speciale aandacht vergen.
+
+#### Quality
+> _Acties (refactoring,...) die nog gepland staan om de kwaliteit van je project te verhogen (maak hiervoor issue(s) aan!): [issue nummer]: toelichting_
+
+Er zijn op dit moment nog geen geplande acties voor kwaliteitsverbetering.
+
+#### Vragen
+> _Eventuele vragen voor je coach_
+
+
+## Post-coaching
+
+### Feedback
+
+
+
+
+
+
+
+
+# V2
+
+## Pre-coaching
+
+### Geschatte progressie: 55%
+
+#### Status
+> _Waar sta je globaal? Wat loopt er minder goed? Hoe verloopt de samenwerking? Wie heeft er globaal welke delen van de applicatie uitgewerkt? (details progress kunnen we bekijken op het issue board)_
+
+#### User Stories
+> _(Enkel voor user stories die speciale aandacht vergen)_
+
+Er zijn op dit moment nog geen user stories die speciale aandacht vergen.
+
+#### Quality
+> _Acties (refactoring,...) die nog gepland staan om de kwaliteit van je project te verhogen (maak hiervoor issue(s) aan!): [issue nummer]: toelichting_
+
+Er zijn op dit moment nog geen geplande acties voor kwaliteitsverbetering.
+
+#### Vragen
+> _Eventuele vragen voor je coach_
+
+## Post-coaching
+
+### Feedback
+
+
+
+# V3
+
+## Pre-examen
+
+### Geschatte progressie: 85%
+
+#### Status
+> _Waar sta je globaal? Wat loopt er minder goed? Hoe verloopt de samenwerking? Wie heeft er globaal welke delen van de applicatie uitgewerkt? (details progress kunnen we bekijken op het issue board)_
+
+#### User Stories
+> _(Enkel voor user stories die speciale aandacht vergen)_
+
+Er zijn op dit geen user stories die speciale aandacht vergen.
+
+#### Quality
+> _Acties (refactoring,...) die nog gepland staan om de kwaliteit van je project te verhogen (maak hiervoor issue(s) aan!): [issue nummer]: toelichting_
+
+Er zijn op dit moment geen geplande acties voor kwaliteitsverbetering.
+
+#### Vragen
+> _Eventuele vragen voor je coach_
