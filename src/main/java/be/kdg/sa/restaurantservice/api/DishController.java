@@ -24,26 +24,27 @@ public class DishController {
     @PostMapping("/drafts")
     public ResponseEntity<DishDraftDto> createDraft(@RequestBody AddDishDraftDto dto) {
         DishDraft draft = dishService.addDishDraft(
-                dto.name,
-                dto.description,
-                dto.price,
-                dto.preparationTime,
-                dto.category,
-                dto.tag
+                dto.restaurantId(),
+                dto.name(),
+                dto.description(),
+                dto.price(),
+                dto.preparationTime(),
+                dto.category(),
+                dto.tag()
         );
 
         return ResponseEntity.ok(DishDraftDto.fromDomain(draft));
     }
 
-    public record AddDishDraftDto (
-            UUID dishDraftId,
+    public record AddDishDraftDto(
+            UUID restaurantId,
             String name,
-         String description,
-         double price,
-         Integer preparationTime,
-         Category category,
-         Tag tag
-    ){}
+            String description,
+            double price,
+            Integer preparationTime,
+            Category category,
+            Tag tag
+    ) {}
     @PostMapping("/drafts/{id}/publish")
     public ResponseEntity<Dish> publishDraft(@PathVariable UUID id) {
         final DishDraftId dishDraftId = new DishDraftId(id);

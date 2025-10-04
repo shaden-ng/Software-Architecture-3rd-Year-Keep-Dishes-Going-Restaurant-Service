@@ -78,11 +78,12 @@ Accept: application/json
   "preparationTime": 15,
   "porties": 1,
   "category": "MAINDISH",
-  "tag": "SPICY"
+  "tag": "SPICY",
+  "restaurantId" : "a1111111-0000-0000-0000-000000000001"
 }
 
 ### ADD DRAFT TO DISH
-POST http://localhost:8080/api/dishes/drafts/27806821-ba57-45cc-a3e3-1ce6e846a9dc/publish
+POST http://localhost:8080/api/dishes/drafts/66f48781-276a-4538-9e56-3d694162a273/publish
 Content-Type: application/json
 Accept: application/json
 

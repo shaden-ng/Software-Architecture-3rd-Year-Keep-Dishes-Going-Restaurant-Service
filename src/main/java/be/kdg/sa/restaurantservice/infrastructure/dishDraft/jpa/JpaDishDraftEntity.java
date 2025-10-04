@@ -4,6 +4,7 @@ import be.kdg.sa.restaurantservice.domain.dish.Category;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
+import be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa.JpaRestaurantEntity;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -24,10 +25,13 @@ public class JpaDishDraftEntity {
     private Tag tag;
     private LocalDateTime madeTime = LocalDateTime.now();
     private LocalDateTime lastUpdated;
-
     protected JpaDishDraftEntity() {}
 
-    public JpaDishDraftEntity(UUID id, String name, String description, double price, int preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated) {
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "restaurant_id", nullable = false)
+    private JpaRestaurantEntity restaurant;
+
+    public JpaDishDraftEntity(UUID id, String name, String description, double price, int preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated,  JpaRestaurantEntity restaurant) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -37,12 +41,13 @@ public class JpaDishDraftEntity {
         this.tag = tag;
         this.madeTime = madeTime;
         this.lastUpdated = lastUpdated;
+        this.restaurant = restaurant;
     }
 
     public static JpaDishDraftEntity fromDomain(DishDraft dishDraft) {
-        return new JpaDishDraftEntity(dishDraft.getId().id(), dishDraft.getName(), dishDraft.getDescription(), dishDraft.getPrice(), dishDraft.getPreparationTime(), dishDraft.getCategory(), dishDraft.getTag(), dishDraft.getLastUpdated(), dishDraft.getMadeTime());
+        return new JpaDishDraftEntity(dishDraft.getId().id(), dishDraft.getName(), dishDraft.getDescription(), dishDraft.getPrice(), dishDraft.getPreparationTime(), dishDraft.getCategory(), dishDraft.getTag(), dishDraft.getLastUpdated(), dishDraft.getMadeTime(), JpaRestaurantEntity.fromDomain(dishDraft.getRestaurant()));
     }
     public DishDraft toDomain() {
-        return new DishDraft(new DishDraftId(id), name, description, price, preparationTime, category, tag, madeTime, lastUpdated);
+        return new DishDraft(new DishDraftId(id), name, description, price, preparationTime, category, tag, madeTime, lastUpdated, restaurant.toDomain());
     }
 }

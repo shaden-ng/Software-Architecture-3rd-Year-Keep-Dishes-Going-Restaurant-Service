@@ -5,6 +5,7 @@ import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class DishDraftDto {
     public DishDraftId id;
@@ -16,6 +17,7 @@ public class DishDraftDto {
     public Tag tag;
     public LocalDateTime madeTime;
     public LocalDateTime lastUpdated;
+    public UUID restaurantId;
 
     public static DishDraftDto fromDomain(be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft draft) {
         DishDraftDto dto = new DishDraftDto();
@@ -28,6 +30,11 @@ public class DishDraftDto {
         dto.tag = draft.getTag();
         dto.madeTime = draft.getMadeTime();
         dto.lastUpdated = draft.getLastUpdated();
+
+        if (draft.getRestaurant() != null) {
+            dto.restaurantId = draft.getRestaurant().getId().id();
+        }
+
         return dto;
     }
 }

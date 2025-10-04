@@ -2,9 +2,8 @@ package be.kdg.sa.restaurantservice.domain.dishDraft;
 
 import be.kdg.sa.restaurantservice.domain.dish.Category;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.Id;
+import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -29,6 +28,10 @@ public class DishDraft {
     private LocalDateTime madeTime;
     @Setter
     private LocalDateTime lastUpdated;
+    @ManyToOne(optional = false)
+    @Setter
+    @JoinColumn(name = "restaurant_id", nullable = false)
+    private Restaurant restaurant;
 
 //    public DishDraft(DishDraftId id, String name, String description, double price, Integer preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated) {
 //        this.id = id;
