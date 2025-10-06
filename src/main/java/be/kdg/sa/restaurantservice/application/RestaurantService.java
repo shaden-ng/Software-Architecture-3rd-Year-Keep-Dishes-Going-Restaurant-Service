@@ -1,6 +1,8 @@
 package be.kdg.sa.restaurantservice.application;
 
 import be.kdg.sa.restaurantservice.domain.NotFoundException;
+import be.kdg.sa.restaurantservice.domain.dish.Dish;
+import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
@@ -24,15 +26,34 @@ public class RestaurantService {
         this.dbRestaurantRepository = dbRestaurantRepository;
     }
 
-    public Restaurant addRestaurant(/*Owner owner,*/UUID ownerId, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
+    public Restaurant addRestaurant(UUID ownerId, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type, List<Dish> dishes, List<DishDraft> drafts) {
         RestaurantId id = new RestaurantId(UUID.randomUUID());
         final OwnerId ownerid = new OwnerId(ownerId);
         final Owner owner = dbOwners.getOwner(ownerid);
 
-        Restaurant restaurant = new Restaurant(id, name, street, number, postcode, city, country, contactEmail, openingHours, logo, true, false, owner, type);
+        Restaurant restaurant = new Restaurant(
+                id,
+                name,
+                street,
+                number,
+                postcode,
+                city,
+                country,
+                contactEmail,
+                openingHours,
+                logo,
+                true,
+                false,
+                owner,
+                dishes != null ? dishes : new ArrayList<>(),
+                drafts != null ? drafts : new ArrayList<>(),
+                type
+
+        );
         dbRestaurantRepository.addRestaurant(restaurant);
         return restaurant;
     }
+
 
 
     public Collection<Restaurant> getAllRestaurantsWithOpeningHours() {

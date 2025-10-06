@@ -24,15 +24,11 @@ public class DishService {
         this.restaurantService = restaurantService;
     }
 
-    public DishDraft addDishDraft(UUID restaurantId, String name, String description, double price,
+    public DishDraft addDishDraft(String name, String description, double price,
                                   Integer preparationTime, Category category, Tag tag) {
         DishDraftId id = new DishDraftId(UUID.randomUUID());
-
-        Restaurant restaurant = restaurantService.getRestaurant(new RestaurantId(restaurantId))
-                .orElseThrow(() -> new NotFoundException("Restaurant not found with id: " + restaurantId));
-
         DishDraft draft = new DishDraft(id, name, description, price, preparationTime, category, tag,
-                LocalDateTime.now(), LocalDateTime.now(), restaurant);
+                LocalDateTime.now(), LocalDateTime.now());
 
         return dishDraftRepository.AddDishDraft(draft);
     }
@@ -46,7 +42,7 @@ public class DishService {
 
         Dish dish = new Dish(id, draft.getName(), draft.getDescription(), draft.getPrice(),
                 draft.getPreparationTime(), draft.getCategory(), draft.getTag(),
-                DishAvailability.AVAILABLE, LocalDateTime.now(), draft.getRestaurant());
+                DishAvailability.AVAILABLE, LocalDateTime.now());
 
         draft.setLastUpdated(LocalDateTime.now());
         dishDraftRepository.AddDishDraft(draft);

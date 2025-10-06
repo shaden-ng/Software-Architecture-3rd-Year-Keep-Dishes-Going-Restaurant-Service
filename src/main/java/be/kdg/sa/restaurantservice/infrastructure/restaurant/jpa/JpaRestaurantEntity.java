@@ -1,10 +1,17 @@
 package be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa;
 
+import be.kdg.sa.restaurantservice.domain.dish.Dish;
+import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
+import be.kdg.sa.restaurantservice.infrastructure.dish.jpa.JpaDishEntity;
+import be.kdg.sa.restaurantservice.infrastructure.dishDraft.jpa.JpaDishDraftEntity;
 import be.kdg.sa.restaurantservice.infrastructure.owner.jpa.JpaOwnerEntity;
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -50,10 +57,19 @@ public class JpaRestaurantEntity {
     @Enumerated(value = EnumType.STRING)
     private RestaurantType type;
 
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "restaurant_id")
+    private List<JpaDishEntity> dishes = new ArrayList<>();
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "restaurant_id")
+    private List<JpaDishDraftEntity> drafts = new ArrayList<>();
+
     protected JpaRestaurantEntity() {
     } // needed for JPA
 
-    public JpaRestaurantEntity(UUID id, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, boolean status, boolean approved, JpaOwnerEntity owner, RestaurantType type) {
+    public JpaRestaurantEntity(UUID id, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, boolean status, boolean approved, JpaOwnerEntity owner, RestaurantType type, List<JpaDishEntity> dishes, List<JpaDishDraftEntity> drafts) {
         this.id = id;
         this.name = name;
         this.street = street;
@@ -68,13 +84,66 @@ public class JpaRestaurantEntity {
         this.approved = approved;
         this.owner = owner;
         this.type = type;
+        this.dishes = dishes != null ? dishes : new ArrayList<>();
+        this.drafts = drafts != null ? drafts : new ArrayList<>();
     }
 
     public static JpaRestaurantEntity fromDomain(Restaurant restaurant) {
-        return new JpaRestaurantEntity(restaurant.getId().id(), restaurant.getName(), restaurant.getStreet(), restaurant.getNumber(), restaurant.getPostcode(), restaurant.getCity(), restaurant.getCountry(), restaurant.getContactEmail(), restaurant.getOpeningHours(), restaurant.getLogo(), restaurant.isStatus(), restaurant.isApproved(), JpaOwnerEntity.fromDomain(restaurant.getOwner()), restaurant.getType());
+        List<JpaDishEntity> dishEntities = restaurant.getDishes() != null
+                ? restaurant.getDishes().stream().map(JpaDishEntity::fromDomain).toList()
+                : new ArrayList<>();
+
+        List<JpaDishDraftEntity> draftEntities = restaurant.getDrafts() != null
+                ? restaurant.getDrafts().stream().map(JpaDishDraftEntity::fromDomain).toList()
+                : new ArrayList<>();
+
+        return new JpaRestaurantEntity(
+                restaurant.getId().id(),
+                restaurant.getName(),
+                restaurant.getStreet(),
+                restaurant.getNumber(),
+                restaurant.getPostcode(),
+                restaurant.getCity(),
+                restaurant.getCountry(),
+                restaurant.getContactEmail(),
+                restaurant.getOpeningHours(),
+                restaurant.getLogo(),
+                restaurant.isStatus(),
+                restaurant.isApproved(),
+                JpaOwnerEntity.fromDomain(restaurant.getOwner()),
+                restaurant.getType(),
+                dishEntities,
+                draftEntities
+        );
     }
 
     public Restaurant toDomain() {
-        return new Restaurant(new RestaurantId(id), name, street, number, postcode, city, country, contactEmail, openingHours, logo, status, approved, owner.toDomain(), type);
+        List<Dish> domainDishes = dishes != null
+                ? dishes.stream().map(JpaDishEntity::toDomain).toList()
+                : new ArrayList<>();
+
+        List<DishDraft> domainDrafts = drafts != null
+                ? drafts.stream().map(JpaDishDraftEntity::toDomain).toList()
+                : new ArrayList<>();
+
+        return new Restaurant(
+                new RestaurantId(id),
+                name,
+                street,
+                number,
+                postcode,
+                city,
+                country,
+                contactEmail,
+                openingHours,
+                logo,
+                status,
+                approved,
+                owner.toDomain(),
+                domainDishes,
+                domainDrafts,
+                    type
+        );
+
     }
 }

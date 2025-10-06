@@ -1,10 +1,14 @@
 package be.kdg.sa.restaurantservice.domain.restaurant;
 
+import be.kdg.sa.restaurantservice.domain.dish.Dish;
+import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
 import jakarta.persistence.*;
 import lombok.*;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 @AllArgsConstructor
@@ -32,8 +36,17 @@ public class Restaurant {
     @JoinColumn(name = "owner_id")
     private Owner owner;
 
+   @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "restaurant_id")
+    private List<Dish> dishes = new ArrayList<>();
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "restaurant_id")
+    private List<DishDraft> drafts = new ArrayList<>();
+
     @Enumerated(EnumType.STRING)
     private RestaurantType type;
+
 
 //    public void addOwner(Owner owner) {
 //        this.owner = owner;

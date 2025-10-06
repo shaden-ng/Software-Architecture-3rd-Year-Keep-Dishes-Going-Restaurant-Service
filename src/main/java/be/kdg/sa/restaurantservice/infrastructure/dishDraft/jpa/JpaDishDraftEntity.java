@@ -27,11 +27,8 @@ public class JpaDishDraftEntity {
     private LocalDateTime lastUpdated;
     protected JpaDishDraftEntity() {}
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "restaurant_id", nullable = false)
-    private JpaRestaurantEntity restaurant;
 
-    public JpaDishDraftEntity(UUID id, String name, String description, double price, int preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated,  JpaRestaurantEntity restaurant) {
+    public JpaDishDraftEntity(UUID id, String name, String description, double price, int preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -41,13 +38,22 @@ public class JpaDishDraftEntity {
         this.tag = tag;
         this.madeTime = madeTime;
         this.lastUpdated = lastUpdated;
-        this.restaurant = restaurant;
     }
 
     public static JpaDishDraftEntity fromDomain(DishDraft dishDraft) {
-        return new JpaDishDraftEntity(dishDraft.getId().id(), dishDraft.getName(), dishDraft.getDescription(), dishDraft.getPrice(), dishDraft.getPreparationTime(), dishDraft.getCategory(), dishDraft.getTag(), dishDraft.getLastUpdated(), dishDraft.getMadeTime(), JpaRestaurantEntity.fromDomain(dishDraft.getRestaurant()));
+        return new JpaDishDraftEntity(dishDraft.getId().id(), dishDraft.getName(), dishDraft.getDescription(), dishDraft.getPrice(), dishDraft.getPreparationTime(), dishDraft.getCategory(), dishDraft.getTag(), dishDraft.getLastUpdated(), dishDraft.getMadeTime());
     }
     public DishDraft toDomain() {
-        return new DishDraft(new DishDraftId(id), name, description, price, preparationTime, category, tag, madeTime, lastUpdated, restaurant.toDomain());
+        return new DishDraft(
+                new DishDraftId(UUID.randomUUID()),
+                name,
+                description,
+                price,
+                preparationTime,
+                category,
+                tag,
+                java.time.LocalDateTime.now(),
+                java.time.LocalDateTime.now()
+        );
     }
 }

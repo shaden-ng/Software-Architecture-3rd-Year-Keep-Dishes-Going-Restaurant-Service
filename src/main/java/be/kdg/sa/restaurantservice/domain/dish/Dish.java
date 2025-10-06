@@ -28,12 +28,4 @@ public class Dish {
     private DishAvailability availability;
     private LocalDateTime publishedTime;
 
-    @ManyToOne(optional = false)
-    @Setter
-    @JoinColumn(name = "restaurant_id", nullable = false)
-    private Restaurant restaurant;
-
-    public UUID getRestaurantId() {
-        return restaurant.getId().id();
-    }
 }

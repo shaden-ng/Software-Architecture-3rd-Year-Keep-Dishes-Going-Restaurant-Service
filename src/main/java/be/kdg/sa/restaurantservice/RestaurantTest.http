@@ -5,7 +5,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "ownerId": "c97f3994-e38c-4bcf-99b9-f5a62747a25f",
+  "ownerId": "2a9510e9-5646-4ce1-b260-95a8eea8c3d4",
   "name": "Mc Donalds",
   "street": "kerkhoflei",
   "number": "27",
@@ -18,8 +18,22 @@ Accept: application/json
     "tuesday": "9:00-17:00"
   },
   "logo": "logo.png",
-  "type": "FASTFOOD"
+  "type": "FASTFOOD",
+  "dishes": [
+    {
+      "id": "11111111-2222-3333-4444-555555555555",
+      "name": "Big Mac",
+      "description": "Classic burger with double beef patty, lettuce, cheese, pickles, and special sauce.",
+      "price": 8.99,
+      "preparationTime": 10,
+      "category": "MAINDISH",
+      "tag": "CLASSIC",
+      "availability": "AVAILABLE",
+      "publishedTime": "2025-10-06T12:00:00"
+    }
+  ]
 }
+
 
 ### ADD NEW RESTAURANT AGAIN (SHOULD FAIL)
 POST http://localhost:8080/api/restaurants
@@ -78,8 +92,7 @@ Accept: application/json
   "preparationTime": 15,
   "porties": 1,
   "category": "MAINDISH",
-  "tag": "SPICY",
-  "restaurantId" : "a1111111-0000-0000-0000-000000000001"
+  "tag": "SPICY"
 }
 
 ### ADD DRAFT TO DISH

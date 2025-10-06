@@ -24,7 +24,6 @@ public class DishController {
     @PostMapping("/drafts")
     public ResponseEntity<DishDraftDto> createDraft(@RequestBody AddDishDraftDto dto) {
         DishDraft draft = dishService.addDishDraft(
-                dto.restaurantId(),
                 dto.name(),
                 dto.description(),
                 dto.price(),

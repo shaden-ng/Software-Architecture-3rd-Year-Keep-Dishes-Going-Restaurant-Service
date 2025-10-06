@@ -28,15 +28,12 @@ public class JpaDishEntity {
     private DishAvailability availability;
 
     private LocalDateTime publishedTime;
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "restaurant_id", nullable = false)
-    private JpaRestaurantEntity restaurant;
 
 
     protected JpaDishEntity() {}
 
     public JpaDishEntity(UUID id, String name, String description, double price, Integer preparationTime,
-                         Category category, Tag tag, DishAvailability availability, LocalDateTime publishedTime, JpaRestaurantEntity restaurant) {
+                         Category category, Tag tag, DishAvailability availability, LocalDateTime publishedTime) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -46,7 +43,6 @@ public class JpaDishEntity {
         this.tag = tag;
         this.availability = availability;
         this.publishedTime = publishedTime;
-        this.restaurant= restaurant;
     }
 
 
@@ -60,9 +56,7 @@ public class JpaDishEntity {
                 dish.getCategory(),
                 dish.getTag(),
                 dish.getAvailability(),
-                dish.getPublishedTime(),
-                JpaRestaurantEntity.fromDomain(dish.getRestaurant())
-        );
+                dish.getPublishedTime());
     }
 
 
@@ -76,9 +70,7 @@ public class JpaDishEntity {
                 category,
                 tag,
                 availability,
-                publishedTime,
-                restaurant.toDomain()
-        );
+                publishedTime);
     }
 
 }
