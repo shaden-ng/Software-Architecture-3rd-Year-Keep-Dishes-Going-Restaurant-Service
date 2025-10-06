@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.domain.restaurant;
 
+import be.kdg.sa.restaurantservice.domain.PriceCriteriaContext;
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
 import jakarta.persistence.*;
 import lombok.*;
@@ -34,6 +35,12 @@ public class Restaurant {
 
     @Enumerated(EnumType.STRING)
     private RestaurantType type;
+    @Setter
+    private String priceCategory;
+
+    public void calculatePriceCategory(PriceCriteriaContext priceCriteriaContext, double averagePrice) {
+        this.priceCategory = priceCriteriaContext.calculatePriceCategory(averagePrice);
+    }
 
 //    public void addOwner(Owner owner) {
 //        this.owner = owner;

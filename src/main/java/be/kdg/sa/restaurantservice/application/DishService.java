@@ -10,6 +10,7 @@ import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -52,5 +53,9 @@ public class DishService {
         dishDraftRepository.AddDishDraft(draft);
 
         return dishRepository.AddDish(dish);
+    }
+
+    public List<Dish> getDishesByRestaurantId(RestaurantId restaurantId){
+        return dishRepository.getDishesByRestaurantId(restaurantId);
     }
 }

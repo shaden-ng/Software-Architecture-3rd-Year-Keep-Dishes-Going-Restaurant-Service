@@ -49,6 +49,7 @@ public class JpaRestaurantEntity {
 
     @Enumerated(value = EnumType.STRING)
     private RestaurantType type;
+    private String priceCategory;
 
     protected JpaRestaurantEntity() {
     } // needed for JPA
@@ -75,6 +76,6 @@ public class JpaRestaurantEntity {
     }
 
     public Restaurant toDomain() {
-        return new Restaurant(new RestaurantId(id), name, street, number, postcode, city, country, contactEmail, openingHours, logo, status, approved, owner.toDomain(), type);
+        return new Restaurant(new RestaurantId(id), name, street, number, postcode, city, country, contactEmail, openingHours, logo, status, approved, owner.toDomain(), type, priceCategory);
     }
 }
