@@ -28,10 +28,6 @@ public class DishDraft {
     private LocalDateTime madeTime;
     @Setter
     private LocalDateTime lastUpdated;
-    @ManyToOne(optional = false)
-    @Setter
-    @JoinColumn(name = "restaurant_id", nullable = false)
-    private Restaurant restaurant;
 
 //    public DishDraft(DishDraftId id, String name, String description, double price, Integer preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated) {
 //        this.id = id;

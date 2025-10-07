@@ -87,6 +87,8 @@ VALUES
 ('a1111111-0000-0000-0000-000000000005', 'sunday', '12:00-22:00');
 
 --- dishes
-INSERT INTO dishes_draft (id, name, description, price, preparation_time, category, tag, made_time, last_updated, restaurant_id)
-VALUES ('b1111111-0000-0000-0000-000000000001', 'Grilled Salmon', 'Fresh salmon fillet with lemon butter sauce', 18.75,
-        20, 'MAINDISH', 'CLASSIC', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000001');
+INSERT INTO dishes_draft
+(id, name, description, price, preparation_time, category, tag, made_time, last_updated)
+VALUES
+    ('b1111111-0000-0000-0000-000000000001', 'Grilled Salmon', 'Fresh salmon fillet with lemon butter sauce', 18.75, 20, 'MAINDISH', 'CLASSIC', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('c1111111-0000-0000-0000-000000000002', 'Another Dish', 'Description here', 12.50, 15, 'MAINDISH', 'VEGAN', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
