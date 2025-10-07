@@ -6,10 +6,10 @@ import be.kdg.sa.restaurantservice.domain.dish.Dish;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @RestController
@@ -41,7 +41,7 @@ public class DishController {
             UUID restaurantId,
             String name,
             String description,
-            double price,
+            BigDecimal price,
             Integer preparationTime,
             Category category,
             Tag tag

@@ -2,8 +2,6 @@ package be.kdg.sa.restaurantservice.api.restaurant;
 
 import be.kdg.sa.restaurantservice.api.DishDraftDto;
 import be.kdg.sa.restaurantservice.api.DishDto;
-import be.kdg.sa.restaurantservice.domain.dish.Dish;
-import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
 

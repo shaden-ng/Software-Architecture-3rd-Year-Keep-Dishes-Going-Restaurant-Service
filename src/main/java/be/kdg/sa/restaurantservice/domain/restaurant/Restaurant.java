@@ -2,7 +2,6 @@ package be.kdg.sa.restaurantservice.domain.restaurant;
 
 import be.kdg.sa.restaurantservice.domain.dish.Dish;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
-import be.kdg.sa.restaurantservice.domain.PriceCriteriaContext;
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
 import jakarta.persistence.*;
 import lombok.*;
@@ -71,14 +70,4 @@ public class Restaurant {
         this.dishes = new ArrayList<>();
         this.priceCategory = "Unknown";
     }
-
-    public String calculatePriceCategory(PriceCriteriaContext priceCriteriaContext) {
-        double averagePrice = dishes.stream()
-                .mapToDouble(Dish::getPrice)
-                .average()
-                .orElse(0.0);
-
-        return priceCriteriaContext.calculatePriceCategory(averagePrice);
-    }
-
 }

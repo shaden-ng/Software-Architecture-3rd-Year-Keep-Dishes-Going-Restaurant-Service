@@ -1,11 +1,10 @@
 package be.kdg.sa.restaurantservice.infrastructure.dish.jpa;
 
 import be.kdg.sa.restaurantservice.domain.dish.*;
-import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
-import be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa.JpaRestaurantEntity;
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -14,11 +13,10 @@ import java.util.UUID;
 public class JpaDishEntity {
     @Id
     private UUID id;
-//    @Column()
     private UUID restaurantId;
     private String name;
     private String description;
-    private double price;
+    private BigDecimal price;
     private Integer preparationTime;
 
     @Enumerated(EnumType.STRING)
@@ -35,7 +33,7 @@ public class JpaDishEntity {
     protected JpaDishEntity() {
     }
 
-    public JpaDishEntity(UUID id, UUID restaurantId, String name, String description, double price, Integer preparationTime,
+    public JpaDishEntity(UUID id, UUID restaurantId, String name, String description, BigDecimal price, Integer preparationTime,
                          Category category, Tag tag, DishAvailability availability, LocalDateTime publishedTime) {
         this.id = id;
         this.restaurantId = restaurantId;

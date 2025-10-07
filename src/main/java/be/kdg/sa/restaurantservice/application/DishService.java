@@ -1,7 +1,7 @@
 package be.kdg.sa.restaurantservice.application;
 
 import be.kdg.sa.restaurantservice.domain.NotFoundException;
-import be.kdg.sa.restaurantservice.domain.PriceCriteriaContext;
+import be.kdg.sa.restaurantservice.domain.restaurant.priceCategory.PriceCriteriaContext;
 import be.kdg.sa.restaurantservice.domain.dish.*;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftRepository;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
@@ -11,6 +11,8 @@ import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -30,7 +32,7 @@ public class DishService {
         this.priceCriteriaContext = priceCriteriaContext;
     }
 
-    public DishDraft addDishDraft(UUID restaurantId, String name, String description, double price,
+    public DishDraft addDishDraft(UUID restaurantId, String name, String description, BigDecimal price,
                                   Integer preparationTime, Category category, Tag tag) {
         RestaurantId rId = new RestaurantId(restaurantId);
         DishDraftId id = new DishDraftId(UUID.randomUUID());
@@ -63,10 +65,17 @@ public class DishService {
         Restaurant restaurant = restaurantService.getRestaurant(restaurantId);
         List<Dish> dishes = dishRepository.getDishesByRestaurantId(restaurantId);
 
-        double averagePrice = dishes.stream()
-                .mapToDouble(Dish::getPrice)
-                .average()
-                .orElse(0.0);
+//        double averagePrice = dishes.stream()
+//                .mapToDouble(d -> d.getPrice().doubleValue())
+//                .average()
+//                .orElse(0.0d);
+
+        BigDecimal total = BigDecimal.ZERO;
+        for (Dish dish : dishes) {
+            total = total.add(dish.getPrice());
+        }
+
+        BigDecimal averagePrice = dishes.isEmpty() ? BigDecimal.ZERO : total.divide(BigDecimal.valueOf(dishes.size()), RoundingMode.HALF_UP);
 
         String category = priceCriteriaContext.calculatePriceCategory(averagePrice);
         restaurant.setPriceCategory(category);

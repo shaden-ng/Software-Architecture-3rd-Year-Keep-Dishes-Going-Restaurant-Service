@@ -4,10 +4,12 @@ import be.kdg.sa.restaurantservice.domain.dish.Category;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 
+import java.math.BigDecimal;
+
 public record DishDraftDto(
         String name,
         String description,
-        double price,
+        BigDecimal price,
         Integer preparationTime,
         Category category,
         Tag tag

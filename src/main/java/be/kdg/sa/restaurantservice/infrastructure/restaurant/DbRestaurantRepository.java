@@ -9,7 +9,6 @@ import be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa.JpaRestaurantRe
 import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
-import java.util.Optional;
 
 @Repository
 public class DbRestaurantRepository implements RestaurantRepository {

@@ -32,7 +32,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "ownerId": "645d7c8c-7bb3-4f0a-b948-02374e1b2fc7",
+  "ownerId": "5506dc3a-059e-4406-ae10-c575c5b2f8ec",
   "name": "Mc Donalds",
   "street": "Kerkhoflei",
   "number": "27",
@@ -79,8 +79,8 @@ Accept: application/json
 GET http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000005
 Accept: application/json
 
-### ADD DISHDRAFT
-POST http://localhost:8080/api/dishes/drafts/58c0c0f0-63d5-4792-9ad8-ef0c7355035d
+### ADD DRAFT DISH
+POST http://localhost:8080/api/dishes/drafts/81eda83b-fc43-4c5f-928b-da10f35726aa
 Content-Type: application/json
 Accept: application/json
 
@@ -94,25 +94,8 @@ Accept: application/json
   "tag": "SPICY"
 }
 
-### ADD DISHDRAFT
-POST http://localhost:8080/api/dishes/drafts/58c0c0f0-63d5-4792-9ad8-ef0c7355035d
-Content-Type: application/json
-Accept: application/json
-
-{
-  "name": "ssfsfs sfsffsf",
-  "description": "fffffffffffffff",
-  "price": 10000.50,
-  "preparationTime": 15,
-  "porties": 1,
-  "category": "MAINDISH",
-  "tag": "SPICY"
-}
-
-
-
-### ADD DRAFT TO DISH
-POST http://localhost:8080/api/dishes/drafts/5396876e-065f-4167-8868-0ea0af05fdc5/publish
+### PUBLISH DRAFT DISH
+POST http://localhost:8080/api/dishes/drafts/d18f3362-a5bc-47e5-87fa-db24cd86286b/publish
 Content-Type: application/json
 Accept: application/json
 
@@ -127,7 +110,7 @@ Accept: application/json
   "publishedTime": "2025-09-29T14:35:12"
 }
 
-### Update Restaurant Status
+### UPDATE RESTAURANT STATUS
 PATCH http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000001
 Content-Type: application/json
 

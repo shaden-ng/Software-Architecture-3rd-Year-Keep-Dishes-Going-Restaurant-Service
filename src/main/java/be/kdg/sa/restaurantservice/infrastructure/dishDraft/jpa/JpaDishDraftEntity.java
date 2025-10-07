@@ -7,6 +7,7 @@ import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -18,7 +19,7 @@ public class JpaDishDraftEntity {
     private UUID restaurantId;
     private String name;
     private String description;
-    private double price;
+    private BigDecimal price;
     private Integer preparationTime;
     @Enumerated(EnumType.STRING)
     private Category category;
@@ -30,7 +31,7 @@ public class JpaDishDraftEntity {
     protected JpaDishDraftEntity() {
     }
 
-    public JpaDishDraftEntity(UUID id, UUID restaurantId, String name, String description, double price, int preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated) {
+    public JpaDishDraftEntity(UUID id, UUID restaurantId, String name, String description, BigDecimal price, int preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated) {
         this.id = id;
         this.restaurantId = restaurantId;
         this.name = name;
