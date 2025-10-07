@@ -3,6 +3,7 @@ package be.kdg.sa.restaurantservice.domain.dishDraft;
 import be.kdg.sa.restaurantservice.domain.dish.Category;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
+import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -17,6 +18,7 @@ import java.time.LocalDateTime;
 public class DishDraft {
     @Id
     private DishDraftId id;
+    private RestaurantId restaurantId;
     private String name;
     private String description;
     private double price;

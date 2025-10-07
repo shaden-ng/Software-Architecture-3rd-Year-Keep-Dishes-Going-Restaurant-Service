@@ -1,5 +1,8 @@
 package be.kdg.sa.restaurantservice.domain;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class PriceCriteriaContext {
     private final DefaultPriceCriteriaStrategy strategy;
 

@@ -4,7 +4,7 @@ import be.kdg.sa.restaurantservice.domain.dish.Category;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
-import be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa.JpaRestaurantEntity;
+import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -15,6 +15,7 @@ import java.util.UUID;
 public class JpaDishDraftEntity {
     @Id
     private UUID id;
+    private UUID restaurantId;
     private String name;
     private String description;
     private double price;
@@ -25,11 +26,13 @@ public class JpaDishDraftEntity {
     private Tag tag;
     private LocalDateTime madeTime = LocalDateTime.now();
     private LocalDateTime lastUpdated;
-    protected JpaDishDraftEntity() {}
 
+    protected JpaDishDraftEntity() {
+    }
 
-    public JpaDishDraftEntity(UUID id, String name, String description, double price, int preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated) {
+    public JpaDishDraftEntity(UUID id, UUID restaurantId, String name, String description, double price, int preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated) {
         this.id = id;
+        this.restaurantId = restaurantId;
         this.name = name;
         this.description = description;
         this.price = price;
@@ -41,19 +44,21 @@ public class JpaDishDraftEntity {
     }
 
     public static JpaDishDraftEntity fromDomain(DishDraft dishDraft) {
-        return new JpaDishDraftEntity(dishDraft.getId().id(), dishDraft.getName(), dishDraft.getDescription(), dishDraft.getPrice(), dishDraft.getPreparationTime(), dishDraft.getCategory(), dishDraft.getTag(), dishDraft.getLastUpdated(), dishDraft.getMadeTime());
+        return new JpaDishDraftEntity(dishDraft.getId().id(), dishDraft.getRestaurantId().id(), dishDraft.getName(), dishDraft.getDescription(), dishDraft.getPrice(), dishDraft.getPreparationTime(), dishDraft.getCategory(), dishDraft.getTag(), dishDraft.getMadeTime(), dishDraft.getLastUpdated());
     }
+
     public DishDraft toDomain() {
         return new DishDraft(
-                new DishDraftId(UUID.randomUUID()),
+                new DishDraftId(id),
+                new RestaurantId(restaurantId),
                 name,
                 description,
                 price,
                 preparationTime,
                 category,
                 tag,
-                java.time.LocalDateTime.now(),
-                java.time.LocalDateTime.now()
+                madeTime,
+                lastUpdated
         );
     }
 }

@@ -1,5 +1,8 @@
 package be.kdg.sa.restaurantservice.domain;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class DefaultPriceCriteriaStrategy implements IPriceCriteriaStrategy {
     @Override
     public String calculatePriceCategory(double averageMenuPrice) {

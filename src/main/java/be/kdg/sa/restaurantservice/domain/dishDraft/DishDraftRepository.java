@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.domain.dish;
+package be.kdg.sa.restaurantservice.domain.dishDraft;
 
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;

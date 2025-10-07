@@ -11,7 +11,6 @@ import java.util.List;
 
 @Repository
 public class DbDishRepository implements DishRepository {
-
     private final JpaDishRepository jpaDishRepository;
 
     public DbDishRepository(JpaDishRepository jpadishRepository) {
@@ -33,7 +32,10 @@ public class DbDishRepository implements DishRepository {
 
     @Override
     public List<Dish> getDishesByRestaurantId(RestaurantId restaurantId) {
-        return jpaDishRepository.getAllByRestaurant_Id(restaurantId.id());
+        return jpaDishRepository.getAllByRestaurantId(restaurantId.id())
+                .stream()
+                .map(JpaDishEntity::toDomain)
+                .toList();
     }
 }
 

@@ -1,11 +1,13 @@
 package be.kdg.sa.restaurantservice.infrastructure.restaurant;
 
+import be.kdg.sa.restaurantservice.domain.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
 import be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa.JpaRestaurantEntity;
 import be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa.JpaRestaurantRepository;
 import org.springframework.stereotype.Repository;
+
 import java.util.Collection;
 import java.util.Optional;
 
@@ -40,9 +42,10 @@ public class DbRestaurantRepository implements RestaurantRepository {
     }
 
     @Override
-    public Optional<Restaurant> getRestaurant(RestaurantId restaurantId) {
+    public Restaurant getRestaurant(RestaurantId restaurantId) {
         return this.jpaRestaurantRepository.findById(restaurantId.id())
-                .map(JpaRestaurantEntity::toDomain);
+                .map(JpaRestaurantEntity::toDomain)
+                .orElseThrow(() -> new NotFoundException("Restaurant not found with id "+ restaurantId));
     }
 
     @Override

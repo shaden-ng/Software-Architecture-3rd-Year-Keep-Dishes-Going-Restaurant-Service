@@ -3,9 +3,6 @@ package be.kdg.sa.restaurantservice.api;
 import be.kdg.sa.restaurantservice.domain.dish.Category;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
-import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
-
-import java.util.UUID;
 
 public record DishDraftDto(
         String name,
@@ -15,19 +12,20 @@ public record DishDraftDto(
         Category category,
         Tag tag
 ) {
-    public DishDraft toDomain() {
-        return new DishDraft(
-                new DishDraftId(UUID.randomUUID()),
-                name,
-                description,
-                price,
-                preparationTime,
-                category,
-                tag,
-                java.time.LocalDateTime.now(),
-                java.time.LocalDateTime.now()
-        );
-    }
+//    public DishDraft toDomain() {
+//        return new DishDraft(
+//                new DishDraftId(UUID.randomUUID()),
+//                new RestaurantId()
+//                name,
+//                description,
+//                price,
+//                preparationTime,
+//                category,
+//                tag,
+//                LocalDateTime.now(),
+//                LocalDateTime.now()
+//        );
+//    }
 
     public static DishDraftDto fromDomain(DishDraft dishDraft) {
         return new DishDraftDto(

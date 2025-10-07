@@ -1,41 +1,55 @@
-# TODO REPLACE 500 ERROR WITH 400 (NOT FOUND)
+### ADD NEW OWNER
+# TODO OWNER VALIDATION
+POST http://localhost:8080/api/owners
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Abir Belhadj",
+  "email": "abir@kdg.be"
+}
+
+### GET 1 OWNER
+GET http://localhost:8080/api/owners/11111111-1111-1111-1111-111111111111
+Accept: application/json
+
+#"dishes": [
+#    {
+#      "id": "11111111-2222-3333-4444-555555555555",
+#      "name": "Big Mac",
+#      "description": "Classic burger with double beef patty, lettuce, cheese, pickles, and special sauce.",
+#      "price": 8.99,
+#      "preparationTime": 10,
+#      "category": "MAINDISH",
+#      "tag": "CLASSIC",
+#      "availability": "AVAILABLE",
+#      "publishedTime": "2025-10-06T12:00:00"
+#    }
+#  ]
 ### ADD NEW RESTAURANT
 POST http://localhost:8080/api/restaurants
 Content-Type: application/json
 Accept: application/json
 
 {
-  "ownerId": "2a9510e9-5646-4ce1-b260-95a8eea8c3d4",
+  "ownerId": "645d7c8c-7bb3-4f0a-b948-02374e1b2fc7",
   "name": "Mc Donalds",
-  "street": "kerkhoflei",
+  "street": "Kerkhoflei",
   "number": "27",
   "postcode": "5484S",
   "city": "Antwerp",
   "country": "BELGIUM",
-  "contactEmail": "abir@pkdg.be",
+  "contactEmail": "abir@kdg.be",
   "openingHours": {
     "monday": "9:00-17:00",
     "tuesday": "9:00-17:00"
   },
   "logo": "logo.png",
-  "type": "FASTFOOD",
-  "dishes": [
-    {
-      "id": "11111111-2222-3333-4444-555555555555",
-      "name": "Big Mac",
-      "description": "Classic burger with double beef patty, lettuce, cheese, pickles, and special sauce.",
-      "price": 8.99,
-      "preparationTime": 10,
-      "category": "MAINDISH",
-      "tag": "CLASSIC",
-      "availability": "AVAILABLE",
-      "publishedTime": "2025-10-06T12:00:00"
-    }
-  ]
+  "type": "FAST_FOOD"
 }
 
-
 ### ADD NEW RESTAURANT AGAIN (SHOULD FAIL)
+# TODO REPLACE 500 ERROR WITH 400 (NOT FOUND)
 POST http://localhost:8080/api/restaurants
 Content-Type: application/json
 Accept: application/json
@@ -54,7 +68,7 @@ Accept: application/json
     "tuesday": "9:00-17:00"
   },
   "logo": "logo.png",
-  "type": "FASTFOOD"
+  "type": "FAST_FOOD"
 }
 
 ### GET ALL RESTAURANTS
@@ -62,26 +76,11 @@ GET http://localhost:8080/api/restaurants
 Accept: application/json
 
 ### GET 1 RESTAURANT
-GET http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000002
-Accept: application/json
-
-### ADD NEW OWNER
-# TODO OWNER VALIDATION
-POST http://localhost:8080/api/owners
-Content-Type: application/json
-Accept: application/json
-
-{
-  "name": "Abir Test",
-  "email": "abir@kdg.be"
-}
-
-### GET 1 OWNER
-GET http://localhost:8080/api/owners/11111111-1111-1111-1111-111111111111
+GET http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000005
 Accept: application/json
 
 ### ADD DISHDRAFT
-POST http://localhost:8080/api/dishes/drafts
+POST http://localhost:8080/api/dishes/drafts/58c0c0f0-63d5-4792-9ad8-ef0c7355035d
 Content-Type: application/json
 Accept: application/json
 
@@ -95,8 +94,25 @@ Accept: application/json
   "tag": "SPICY"
 }
 
+### ADD DISHDRAFT
+POST http://localhost:8080/api/dishes/drafts/58c0c0f0-63d5-4792-9ad8-ef0c7355035d
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "ssfsfs sfsffsf",
+  "description": "fffffffffffffff",
+  "price": 10000.50,
+  "preparationTime": 15,
+  "porties": 1,
+  "category": "MAINDISH",
+  "tag": "SPICY"
+}
+
+
+
 ### ADD DRAFT TO DISH
-POST http://localhost:8080/api/dishes/drafts/66f48781-276a-4538-9e56-3d694162a273/publish
+POST http://localhost:8080/api/dishes/drafts/5396876e-065f-4167-8868-0ea0af05fdc5/publish
 Content-Type: application/json
 Accept: application/json
 
@@ -116,5 +132,5 @@ PATCH http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000001
 Content-Type: application/json
 
 {
-  "status": true
+  "status": false
 }

@@ -30,17 +30,17 @@ public record DishDto(
         );
     }
 
-    public Dish toDomain() {
-        return new Dish(
-                new DishId(id != null ? id : UUID.randomUUID()),
-                name,
-                description,
-                price,
-                preparationTime,
-                category,
-                tag,
-                availability != null ? availability : DishAvailability.AVAILABLE,
-                publishedTime != null ? publishedTime : LocalDateTime.now()
-        );
-    }
+//    public Dish toDomain() {
+//        return new Dish(
+//                new DishId(id != null ? id : UUID.randomUUID()),
+//                name,
+//                description,
+//                price,
+//                preparationTime,
+//                category,
+//                tag,
+//                availability != null ? availability : DishAvailability.AVAILABLE,
+//                publishedTime != null ? publishedTime : LocalDateTime.now()
+//        );
+//    }
 }

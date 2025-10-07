@@ -11,7 +11,7 @@ public interface RestaurantRepository {
 
     Collection<Restaurant> getAllRestaurantsWithOpeningHours();
 
-    Optional<Restaurant> getRestaurant(RestaurantId id);
+    Restaurant getRestaurant(RestaurantId id);
 
     Restaurant save(Restaurant restaurant);
 }

@@ -6,6 +6,7 @@ import be.kdg.sa.restaurantservice.domain.dish.Dish;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
+import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,9 +22,10 @@ public class DishController {
         this.dishService = dishService;
     }
 
-    @PostMapping("/drafts")
-    public ResponseEntity<DishDraftDto> createDraft(@RequestBody AddDishDraftDto dto) {
+    @PostMapping("/drafts/{restaurantId}")
+    public ResponseEntity<DishDraftDto> createDraft(@PathVariable UUID restaurantId, @RequestBody AddDishDraftDto dto) {
         DishDraft draft = dishService.addDishDraft(
+                restaurantId,
                 dto.name(),
                 dto.description(),
                 dto.price(),

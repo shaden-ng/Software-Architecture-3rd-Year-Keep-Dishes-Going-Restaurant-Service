@@ -58,19 +58,18 @@ public class JpaRestaurantEntity {
     private RestaurantType type;
     private String priceCategory;
 
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "restaurantId")
+    private List<JpaDishEntity> dishes;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "restaurant_id")
-    private List<JpaDishEntity> dishes = new ArrayList<>();
-
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "restaurant_id")
-    private List<JpaDishDraftEntity> drafts = new ArrayList<>();
+    @JoinColumn(name = "restaurantId")
+    private List<JpaDishDraftEntity> drafts;
 
     protected JpaRestaurantEntity() {
     } // needed for JPA
 
-    public JpaRestaurantEntity(UUID id, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, boolean status, boolean approved, JpaOwnerEntity owner, RestaurantType type, List<JpaDishEntity> dishes, List<JpaDishDraftEntity> drafts) {
+    public JpaRestaurantEntity(UUID id, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, boolean status, boolean approved, JpaOwnerEntity owner, RestaurantType type, String priceCategory, List<JpaDishEntity> dishes, List<JpaDishDraftEntity> drafts) {
         this.id = id;
         this.name = name;
         this.street = street;
@@ -85,8 +84,9 @@ public class JpaRestaurantEntity {
         this.approved = approved;
         this.owner = owner;
         this.type = type;
-        this.dishes = dishes != null ? dishes : new ArrayList<>();
-        this.drafts = drafts != null ? drafts : new ArrayList<>();
+        this.dishes = dishes;
+        this.drafts = drafts;
+        this.priceCategory = priceCategory;
     }
 
     public static JpaRestaurantEntity fromDomain(Restaurant restaurant) {
@@ -113,6 +113,7 @@ public class JpaRestaurantEntity {
                 restaurant.isApproved(),
                 JpaOwnerEntity.fromDomain(restaurant.getOwner()),
                 restaurant.getType(),
+                restaurant.getPriceCategory(),
                 dishEntities,
                 draftEntities
         );
@@ -141,9 +142,10 @@ public class JpaRestaurantEntity {
                 status,
                 approved,
                 owner.toDomain(),
+                type,
+                priceCategory,
                 domainDishes,
-                domainDrafts,
-                    type
+                domainDrafts
         );
 
     }

@@ -1,34 +1,41 @@
 package be.kdg.sa.restaurantservice.application;
 
 import be.kdg.sa.restaurantservice.domain.NotFoundException;
+import be.kdg.sa.restaurantservice.domain.PriceCriteriaContext;
 import be.kdg.sa.restaurantservice.domain.dish.*;
-import be.kdg.sa.restaurantservice.domain.dish.DishDraftRepository;
+import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftRepository;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
 @Service
+@Transactional
 public class DishService {
     private final DishRepository dishRepository;
     private final DishDraftRepository dishDraftRepository;
     private final RestaurantService restaurantService;
+    private final PriceCriteriaContext priceCriteriaContext;
 
-    public DishService(DishRepository dishRepository, DishDraftRepository dishDraftRepository, RestaurantService restaurantService) {
+    public DishService(DishRepository dishRepository, DishDraftRepository dishDraftRepository, RestaurantService restaurantService, PriceCriteriaContext priceCriteriaContext) {
         this.dishRepository = dishRepository;
         this.dishDraftRepository = dishDraftRepository;
         this.restaurantService = restaurantService;
+        this.priceCriteriaContext = priceCriteriaContext;
     }
 
-    public DishDraft addDishDraft(String name, String description, double price,
+    public DishDraft addDishDraft(UUID restaurantId, String name, String description, double price,
                                   Integer preparationTime, Category category, Tag tag) {
+        RestaurantId rId = new RestaurantId(restaurantId);
         DishDraftId id = new DishDraftId(UUID.randomUUID());
-        DishDraft draft = new DishDraft(id, name, description, price, preparationTime, category, tag,
+
+        DishDraft draft = new DishDraft(id, rId, name, description, price, preparationTime, category, tag,
                 LocalDateTime.now(), LocalDateTime.now());
 
         return dishDraftRepository.AddDishDraft(draft);
@@ -41,17 +48,29 @@ public class DishService {
 
         DishId id = new DishId(UUID.randomUUID());
 
-        Dish dish = new Dish(id, draft.getName(), draft.getDescription(), draft.getPrice(),
+        Dish dish = new Dish(id, draft.getRestaurantId(), draft.getName(), draft.getDescription(), draft.getPrice(),
                 draft.getPreparationTime(), draft.getCategory(), draft.getTag(),
                 DishAvailability.AVAILABLE, LocalDateTime.now());
 
         draft.setLastUpdated(LocalDateTime.now());
         dishDraftRepository.AddDishDraft(draft);
-
-        return dishRepository.AddDish(dish);
+        dishRepository.AddDish(dish);
+        updatePriceCategory(dish.getRestaurantId());
+        return dish;
     }
 
-    public List<Dish> getDishesByRestaurantId(RestaurantId restaurantId){
-        return dishRepository.getDishesByRestaurantId(restaurantId);
+    public Restaurant updatePriceCategory(final RestaurantId restaurantId) {
+        Restaurant restaurant = restaurantService.getRestaurant(restaurantId);
+        List<Dish> dishes = dishRepository.getDishesByRestaurantId(restaurantId);
+
+        double averagePrice = dishes.stream()
+                .mapToDouble(Dish::getPrice)
+                .average()
+                .orElse(0.0);
+
+        String category = priceCriteriaContext.calculatePriceCategory(averagePrice);
+        restaurant.setPriceCategory(category);
+        return restaurantService.save(restaurant);
     }
+
 }
