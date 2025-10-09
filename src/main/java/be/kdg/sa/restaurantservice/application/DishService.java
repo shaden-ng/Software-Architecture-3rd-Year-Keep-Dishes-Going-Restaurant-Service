@@ -82,4 +82,9 @@ public class DishService {
         return restaurantService.save(restaurant);
     }
 
+    public Dish updateAvailability(DishId dishId, DishAvailability dishAvailability) {
+        Dish dish = dishRepository.getDishById(dishId);
+        dish.setAvailability(dishAvailability);
+        return dishRepository.saveDish(dish);
+    }
 }

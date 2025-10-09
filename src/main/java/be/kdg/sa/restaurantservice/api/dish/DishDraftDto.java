@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.api;
+package be.kdg.sa.restaurantservice.api.dish;
 
 import be.kdg.sa.restaurantservice.domain.dish.Category;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
@@ -14,20 +14,6 @@ public record DishDraftDto(
         Category category,
         Tag tag
 ) {
-//    public DishDraft toDomain() {
-//        return new DishDraft(
-//                new DishDraftId(UUID.randomUUID()),
-//                new RestaurantId()
-//                name,
-//                description,
-//                price,
-//                preparationTime,
-//                category,
-//                tag,
-//                LocalDateTime.now(),
-//                LocalDateTime.now()
-//        );
-//    }
 
     public static DishDraftDto fromDomain(DishDraft dishDraft) {
         return new DishDraftDto(

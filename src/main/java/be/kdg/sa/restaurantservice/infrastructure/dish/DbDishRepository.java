@@ -1,6 +1,8 @@
 package be.kdg.sa.restaurantservice.infrastructure.dish;
 
+import be.kdg.sa.restaurantservice.domain.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.dish.Dish;
+import be.kdg.sa.restaurantservice.domain.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.dish.DishRepository;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.infrastructure.dish.jpa.JpaDishEntity;
@@ -36,6 +38,18 @@ public class DbDishRepository implements DishRepository {
                 .stream()
                 .map(JpaDishEntity::toDomain)
                 .toList();
+    }
+
+    @Override
+    public Dish getDishById(DishId dishId) {
+        return jpaDishRepository.findById(dishId.id())
+                .map(JpaDishEntity::toDomain)
+                .orElseThrow(() -> new NotFoundException("Dish not found with id: " + dishId));
+    }
+
+    @Override
+    public Dish saveDish(Dish dish) {
+        return jpaDishRepository.save(JpaDishEntity.fromDomain(dish)).toDomain();
     }
 }
 

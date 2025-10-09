@@ -1,4 +1,4 @@
-package be.kdg.sa.restaurantservice.api;
+package be.kdg.sa.restaurantservice.api.dish;
 
 import be.kdg.sa.restaurantservice.domain.dish.*;
 
@@ -17,7 +17,7 @@ public record DishDto(
         DishAvailability availability,
         LocalDateTime publishedTime
 ) {
-    public static DishDto fromDomain(Dish dish) {
+    public static DishDto fromDomain(final Dish dish) {
         return new DishDto(
                 dish.getId().id(),
                 dish.getName(),
@@ -30,18 +30,4 @@ public record DishDto(
                 dish.getPublishedTime()
         );
     }
-
-//    public Dish toDomain() {
-//        return new Dish(
-//                new DishId(id != null ? id : UUID.randomUUID()),
-//                name,
-//                description,
-//                price,
-//                preparationTime,
-//                category,
-//                tag,
-//                availability != null ? availability : DishAvailability.AVAILABLE,
-//                publishedTime != null ? publishedTime : LocalDateTime.now()
-//        );
-//    }
 }

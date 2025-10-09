@@ -26,6 +26,7 @@ Accept: application/json
 #      "publishedTime": "2025-10-06T12:00:00"
 #    }
 #  ]
+
 ### ADD NEW RESTAURANT
 POST http://localhost:8080/api/restaurants
 Content-Type: application/json
@@ -79,6 +80,15 @@ Accept: application/json
 GET http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000005
 Accept: application/json
 
+### UPDATE RESTAURANT STATUS
+PATCH http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000001
+Content-Type: application/json
+
+{
+  "status": false
+}
+
+
 ### ADD DRAFT DISH
 POST http://localhost:8080/api/dishes/drafts/81eda83b-fc43-4c5f-928b-da10f35726aa
 Content-Type: application/json
@@ -110,10 +120,11 @@ Accept: application/json
   "publishedTime": "2025-09-29T14:35:12"
 }
 
-### UPDATE RESTAURANT STATUS
-PATCH http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000001
+
+### UPDATE DISH AVAILABILITY
+PATCH http://localhost:8080/api/dishes/D1111111-0000-0000-0000-000000000001
 Content-Type: application/json
 
 {
-  "status": false
+  "availability": "OUT_OF_STOCK"
 }

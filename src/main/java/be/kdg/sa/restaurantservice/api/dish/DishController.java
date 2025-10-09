@@ -1,9 +1,7 @@
-package be.kdg.sa.restaurantservice.api;
+package be.kdg.sa.restaurantservice.api.dish;
 
 import be.kdg.sa.restaurantservice.application.DishService;
-import be.kdg.sa.restaurantservice.domain.dish.Category;
-import be.kdg.sa.restaurantservice.domain.dish.Dish;
-import be.kdg.sa.restaurantservice.domain.dish.Tag;
+import be.kdg.sa.restaurantservice.domain.dish.*;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
 import org.springframework.http.ResponseEntity;
@@ -51,5 +49,12 @@ public class DishController {
         final DishDraftId dishDraftId = new DishDraftId(id);
         Dish publishedDish = dishService.publishDraft(dishDraftId);
         return ResponseEntity.ok(publishedDish);
+    }
+
+    @PatchMapping("/{id}")
+    public DishDto updateOpenStatusNow(@PathVariable UUID id, @RequestBody UpdateAvailabilityDto dto) {
+        final DishId dishId = new DishId(id);
+        Dish dish = dishService.updateAvailability(dishId, dto.availability());
+        return DishDto.fromDomain(dish);
     }
 }
