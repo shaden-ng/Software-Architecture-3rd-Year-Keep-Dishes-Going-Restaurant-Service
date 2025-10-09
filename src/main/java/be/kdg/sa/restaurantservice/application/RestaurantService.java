@@ -22,6 +22,15 @@ public class RestaurantService {
         this.dbRestaurantRepository = dbRestaurantRepository;
     }
 
+    public int getUnpublishedCount(RestaurantId restaurantId) {
+        Restaurant restaurant = dbRestaurantRepository.getRestaurant(restaurantId);
+
+        int draftsCount = restaurant.getDrafts() != null ? restaurant.getDrafts().size() : 0;
+        int dishesCount = restaurant.getDishes() != null ? restaurant.getDishes().size() : 0;
+
+        return draftsCount - dishesCount;
+    }
+
     public Restaurant addRestaurant(UUID ownerId, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
         RestaurantId id = new RestaurantId(UUID.randomUUID());
         final OwnerId ownerid = new OwnerId(ownerId);
