@@ -1,6 +1,6 @@
 package be.kdg.sa.restaurantservice.infrastructure.dishDraft;
 
-import be.kdg.sa.restaurantservice.domain.dish.DishDraftRepository;
+import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftRepository;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
 import be.kdg.sa.restaurantservice.infrastructure.dishDraft.jpa.JpaDishDraftEntity;
@@ -27,7 +27,6 @@ public class DbDishDraftRepository implements DishDraftRepository {
         @Override
         public DishDraft AddDishDraft(DishDraft dishDraft) {
 
-            //Domain object Restaurant -> convert to database representation
             JpaDishDraftEntity jpaDishDraftEntity = JpaDishDraftEntity.fromDomain(dishDraft);
 
             //save to database

@@ -3,7 +3,6 @@ package be.kdg.sa.restaurantservice.domain.restaurant;
 import org.jmolecules.ddd.annotation.Repository;
 
 import java.util.Collection;
-import java.util.Optional;
 
 @Repository
 public interface RestaurantRepository {
@@ -11,7 +10,7 @@ public interface RestaurantRepository {
 
     Collection<Restaurant> getAllRestaurantsWithOpeningHours();
 
-    Optional<Restaurant> getRestaurant(RestaurantId id);
+    Restaurant getRestaurant(RestaurantId id);
 
     Restaurant save(Restaurant restaurant);
 }

@@ -36,23 +36,38 @@ public class Restaurant {
     @JoinColumn(name = "owner_id")
     private Owner owner;
 
-   @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "restaurant_id")
-    private List<Dish> dishes = new ArrayList<>();
-
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "restaurant_id")
-    private List<DishDraft> drafts = new ArrayList<>();
-
     @Enumerated(EnumType.STRING)
     private RestaurantType type;
 
+    @Setter
+    private String priceCategory;
 
-//    public void addOwner(Owner owner) {
-//        this.owner = owner;
-//        if (owner.getRestaurant() != this) {
-//            owner.setRestaurant(this);
-//        }
-//    }
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "restaurant_id")
+    private List<Dish> dishes;
 
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "restaurant_id")
+    private List<DishDraft> drafts;
+
+    // Only for adding a restaurant!
+    public Restaurant(RestaurantId id, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, boolean status, boolean approved, Owner owner, RestaurantType type) {
+        this.id = id;
+        this.name = name;
+        this.street = street;
+        this.number = number;
+        this.postcode = postcode;
+        this.city = city;
+        this.country = country;
+        this.contactEmail = contactEmail;
+        this.openingHours = openingHours;
+        this.logo = logo;
+        this.status = status;
+        this.approved = approved;
+        this.owner = owner;
+        this.type = type;
+        this.drafts = new ArrayList<>();
+        this.dishes = new ArrayList<>();
+        this.priceCategory = "Unknown";
+    }
 }

@@ -2,8 +2,6 @@ package be.kdg.sa.restaurantservice.api.restaurant;
 
 import be.kdg.sa.restaurantservice.api.DishDraftDto;
 import be.kdg.sa.restaurantservice.api.DishDto;
-import be.kdg.sa.restaurantservice.domain.dish.Dish;
-import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
 
@@ -22,6 +20,7 @@ public record RestaurantDto(
         Map<String, String> openingHours,
         String logo,
         RestaurantType type,
+        String priceCategory,
         List<DishDto> dishes,
         List<DishDraftDto> drafts
 ) {
@@ -38,6 +37,7 @@ public record RestaurantDto(
                 restaurant.getOpeningHours(),
                 restaurant.getLogo(),
                 restaurant.getType(),
+                restaurant.getPriceCategory(),
                 restaurant.getDishes().stream().map(DishDto::fromDomain).collect(Collectors.toList()),
                 restaurant.getDrafts().stream().map(DishDraftDto::fromDomain).collect(Collectors.toList())
         );

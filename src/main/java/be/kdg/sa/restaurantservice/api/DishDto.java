@@ -2,6 +2,7 @@ package be.kdg.sa.restaurantservice.api;
 
 import be.kdg.sa.restaurantservice.domain.dish.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -9,7 +10,7 @@ public record DishDto(
         UUID id,
         String name,
         String description,
-        double price,
+        BigDecimal price,
         int preparationTime,
         Category category,
         Tag tag,
@@ -30,17 +31,17 @@ public record DishDto(
         );
     }
 
-    public Dish toDomain() {
-        return new Dish(
-                new DishId(id != null ? id : UUID.randomUUID()),
-                name,
-                description,
-                price,
-                preparationTime,
-                category,
-                tag,
-                availability != null ? availability : DishAvailability.AVAILABLE,
-                publishedTime != null ? publishedTime : LocalDateTime.now()
-        );
-    }
+//    public Dish toDomain() {
+//        return new Dish(
+//                new DishId(id != null ? id : UUID.randomUUID()),
+//                name,
+//                description,
+//                price,
+//                preparationTime,
+//                category,
+//                tag,
+//                availability != null ? availability : DishAvailability.AVAILABLE,
+//                publishedTime != null ? publishedTime : LocalDateTime.now()
+//        );
+//    }
 }
