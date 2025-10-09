@@ -133,7 +133,7 @@ public class RestaurantServiceTest {
         when(restaurantRepository.getRestaurant(restaurantId)).thenReturn(restaurant);
 
         // Act
-        int result = restaurantService.getDraftsMinusDishesCount(restaurantId);
+        int result = restaurantService.getUnpublishedCount(restaurantId);
 
         // Assert
         assertEquals(1, result, "Drafts minus dishes should equal 1");
@@ -166,7 +166,7 @@ public class RestaurantServiceTest {
         when(restaurantRepository.getRestaurant(restaurantId)).thenReturn(restaurant);
 
         // Act
-        int result = restaurantService.getDraftsMinusDishesCount(restaurantId);
+        int result = restaurantService.getUnpublishedCount(restaurantId);
 
         // Assert
         assertEquals(0, result, "Drafts minus dishes should equal 0 for empty lists");
