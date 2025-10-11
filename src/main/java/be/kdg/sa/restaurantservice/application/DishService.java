@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -48,18 +47,35 @@ public class DishService {
         DishDraft draft = dishDraftRepository.GetDishDraft(draftId)
                 .orElseThrow(() -> new NotFoundException("Draft Not Found with id: " + draftId));
 
-        DishId id = new DishId(UUID.randomUUID());
+        Restaurant restaurant = restaurantService.getRestaurant(draft.getRestaurantId());
+        List<Dish> currentDishes = restaurant.getDishes();
 
-        Dish dish = new Dish(id, draft.getRestaurantId(), draft.getName(), draft.getDescription(), draft.getPrice(),
-                draft.getPreparationTime(), draft.getCategory(), draft.getTag(),
-                DishAvailability.AVAILABLE, LocalDateTime.now());
+        if (currentDishes != null && currentDishes.size() >= 10) {
+            throw new IllegalStateException("Cannot publish more than 10 dishes for this restaurant.");
+        }
+
+        DishId id = new DishId(UUID.randomUUID());
+        Dish dish = new Dish(
+                id,
+                draft.getRestaurantId(),
+                draft.getName(),
+                draft.getDescription(),
+                draft.getPrice(),
+                draft.getPreparationTime(),
+                draft.getCategory(),
+                draft.getTag(),
+                DishAvailability.AVAILABLE,
+                LocalDateTime.now()
+        );
 
         draft.setLastUpdated(LocalDateTime.now());
         dishDraftRepository.AddDishDraft(draft);
         dishRepository.AddDish(dish);
+
         updatePriceCategory(dish.getRestaurantId());
         return dish;
     }
+
 
     public Restaurant updatePriceCategory(final RestaurantId restaurantId) {
         Restaurant restaurant = restaurantService.getRestaurant(restaurantId);
@@ -75,7 +91,9 @@ public class DishService {
             total = total.add(dish.getPrice());
         }
 
-        BigDecimal averagePrice = dishes.isEmpty() ? BigDecimal.ZERO : total.divide(BigDecimal.valueOf(dishes.size()), RoundingMode.HALF_UP);
+        BigDecimal averagePrice = dishes.isEmpty()
+                ? BigDecimal.ZERO
+                : total.divide(BigDecimal.valueOf(dishes.size()), 2, BigDecimal.ROUND_HALF_UP);
 
         String category = priceCriteriaContext.calculatePriceCategory(averagePrice);
         restaurant.setPriceCategory(category);
