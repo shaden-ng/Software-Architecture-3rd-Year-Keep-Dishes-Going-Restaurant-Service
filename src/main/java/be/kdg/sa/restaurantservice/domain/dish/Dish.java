@@ -21,9 +21,7 @@ public class Dish {
     private String description;
     private BigDecimal price;
     private int preparationTime;
-    @Enumerated(EnumType.STRING)
     private Category category;
-    @Enumerated(EnumType.STRING)
     private Tag tag;
     @Setter
     private DishAvailability availability;

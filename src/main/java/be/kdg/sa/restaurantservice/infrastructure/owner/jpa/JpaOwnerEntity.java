@@ -3,10 +3,7 @@ package be.kdg.sa.restaurantservice.infrastructure.owner.jpa;
 
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.util.UUID;
 
@@ -17,7 +14,7 @@ public class JpaOwnerEntity {
     private UUID id;
     @Column(nullable = false)
     private String name;
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String email;
 
     protected JpaOwnerEntity() {}

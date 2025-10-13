@@ -31,23 +31,16 @@ public class Restaurant {
     private boolean status;
     private boolean approved;
 
-    @OneToOne
     @Setter
-    @JoinColumn(name = "owner_id")
     private Owner owner;
 
-    @Enumerated(EnumType.STRING)
     private RestaurantType type;
 
     @Setter
     private String priceCategory;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "restaurant_id")
     private List<Dish> dishes;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "restaurant_id")
     private List<DishDraft> drafts;
 
     // Only for adding a restaurant!

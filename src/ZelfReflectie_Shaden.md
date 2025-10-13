@@ -85,3 +85,5 @@ Er zijn op dit moment geen geplande acties voor kwaliteitsverbetering.
 #### Vragen
 > _Eventuele vragen voor je coach_
 
+mag @Setters op attributen?
+hoezo 2 soorten bad requests

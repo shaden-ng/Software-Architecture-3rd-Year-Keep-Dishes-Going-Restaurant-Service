@@ -23,9 +23,7 @@ public class DishDraft {
     private String description;
     private BigDecimal price;
     private Integer preparationTime;
-    @Enumerated(EnumType.STRING)
     private Category category;
-    @Enumerated(EnumType.STRING)
     private Tag tag;
     private LocalDateTime madeTime;
     @Setter

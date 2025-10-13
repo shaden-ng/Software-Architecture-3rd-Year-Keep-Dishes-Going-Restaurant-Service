@@ -8,6 +8,7 @@ import be.kdg.sa.restaurantservice.infrastructure.owner.jpa.JpaOwnerRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Repository
@@ -33,9 +34,13 @@ public class DbOwnerRepository implements OwnerRepository {
     }
 
     @Override
-    public Owner getOwner(OwnerId id) {
+    public Optional<Owner> getOwner(OwnerId id) {
         return jpaOwnerRepository.findById(id.id())
-                .map(JpaOwnerEntity::toDomain)
-                .orElse(null);
+                .map(JpaOwnerEntity::toDomain);
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return jpaOwnerRepository.existsByEmailIgnoreCase(email);
     }
 }

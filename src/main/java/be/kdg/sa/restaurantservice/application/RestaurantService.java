@@ -1,5 +1,7 @@
 package be.kdg.sa.restaurantservice.application;
 
+import be.kdg.sa.restaurantservice.domain.AlreadyExistsException;
+import be.kdg.sa.restaurantservice.domain.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
@@ -23,7 +25,7 @@ public class RestaurantService {
     }
 
     public int getUnpublishedCount(RestaurantId restaurantId) {
-        Restaurant restaurant = dbRestaurantRepository.getRestaurant(restaurantId);
+        Restaurant restaurant = getRestaurant(restaurantId);
 
         int draftsCount = restaurant.getDrafts() != null ? restaurant.getDrafts().size() : 0;
         int dishesCount = restaurant.getDishes() != null ? restaurant.getDishes().size() : 0;
@@ -31,13 +33,18 @@ public class RestaurantService {
         return draftsCount - dishesCount;
     }
 
-    public Restaurant addRestaurant(UUID ownerId, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
-        RestaurantId id = new RestaurantId(UUID.randomUUID());
-        final OwnerId ownerid = new OwnerId(ownerId);
+    public Restaurant addRestaurant(UUID id, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
+        final OwnerId ownerid = new OwnerId(id);
+
+        if (dbRestaurantRepository.existsByOwnerId(ownerid)) {
+            throw new AlreadyExistsException("Owner with id: " + id + " already owns a restaurant");
+        }
+
+        RestaurantId restaurantId = new RestaurantId(UUID.randomUUID());
         final Owner owner = dbOwners.getOwner(ownerid);
 
         Restaurant restaurant = new Restaurant(
-                id,
+                restaurantId,
                 name,
                 street,
                 number,
@@ -61,11 +68,11 @@ public class RestaurantService {
     }
 
     public Restaurant getRestaurant(final RestaurantId id) {
-        return dbRestaurantRepository.getRestaurant(id);
+        return dbRestaurantRepository.getRestaurant(id).orElseThrow(() -> new NotFoundException("Restaurant Not Found with id:" + id));
     }
 
     public Restaurant updateOpenStatusNow(final RestaurantId restaurantId, boolean status) {
-        Restaurant oldRestaurant = dbRestaurantRepository.getRestaurant(restaurantId);
+        Restaurant oldRestaurant = getRestaurant(restaurantId);
         oldRestaurant.setStatus(status);
         return dbRestaurantRepository.save(oldRestaurant);
     }

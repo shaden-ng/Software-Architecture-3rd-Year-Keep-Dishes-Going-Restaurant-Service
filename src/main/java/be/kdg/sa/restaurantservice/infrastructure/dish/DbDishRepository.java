@@ -10,6 +10,7 @@ import be.kdg.sa.restaurantservice.infrastructure.dish.jpa.JpaDishRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class DbDishRepository implements DishRepository {
@@ -41,10 +42,9 @@ public class DbDishRepository implements DishRepository {
     }
 
     @Override
-    public Dish getDishById(DishId dishId) {
+    public Optional<Dish> getDishById(DishId dishId) {
         return jpaDishRepository.findById(dishId.id())
-                .map(JpaDishEntity::toDomain)
-                .orElseThrow(() -> new NotFoundException("Dish not found with id: " + dishId));
+                .map(JpaDishEntity::toDomain);
     }
 
     @Override

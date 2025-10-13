@@ -80,28 +80,14 @@ public class DishService {
     public Restaurant updatePriceCategory(final RestaurantId restaurantId) {
         Restaurant restaurant = restaurantService.getRestaurant(restaurantId);
         List<Dish> dishes = dishRepository.getDishesByRestaurantId(restaurantId);
-
-//        double averagePrice = dishes.stream()
-//                .mapToDouble(d -> d.getPrice().doubleValue())
-//                .average()
-//                .orElse(0.0d);
-
-        BigDecimal total = BigDecimal.ZERO;
-        for (Dish dish : dishes) {
-            total = total.add(dish.getPrice());
-        }
-
-        BigDecimal averagePrice = dishes.isEmpty()
-                ? BigDecimal.ZERO
-                : total.divide(BigDecimal.valueOf(dishes.size()), 2, BigDecimal.ROUND_HALF_UP);
-
-        String category = priceCriteriaContext.calculatePriceCategory(averagePrice);
+        String category = priceCriteriaContext.calculatePriceCategory(dishes);
         restaurant.setPriceCategory(category);
         return restaurantService.save(restaurant);
     }
 
     public Dish updateAvailability(DishId dishId, DishAvailability dishAvailability) {
-        Dish dish = dishRepository.getDishById(dishId);
+
+        Dish dish = dishRepository.getDishById(dishId).orElseThrow(() -> new NotFoundException("Dish Not Found with id:" + dishId));
         dish.setAvailability(dishAvailability);
         return dishRepository.saveDish(dish);
     }

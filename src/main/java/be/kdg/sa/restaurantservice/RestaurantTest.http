@@ -1,5 +1,4 @@
 ### ADD NEW OWNER
-# TODO OWNER VALIDATION
 POST http://localhost:8080/api/owners
 Content-Type: application/json
 Accept: application/json
@@ -33,7 +32,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "ownerId": "5506dc3a-059e-4406-ae10-c575c5b2f8ec",
+  "ownerId": "b1960f15-82e5-482c-beed-96656cc65f63",
   "name": "Mc Donalds",
   "street": "Kerkhoflei",
   "number": "27",
@@ -50,7 +49,6 @@ Accept: application/json
 }
 
 ### ADD NEW RESTAURANT AGAIN (SHOULD FAIL)
-# TODO REPLACE 500 ERROR WITH 400 (NOT FOUND)
 POST http://localhost:8080/api/restaurants
 Content-Type: application/json
 Accept: application/json
@@ -90,7 +88,7 @@ Content-Type: application/json
 
 
 ### ADD DRAFT DISH
-POST http://localhost:8080/api/dishes/drafts/81eda83b-fc43-4c5f-928b-da10f35726aa
+POST http://localhost:8080/api/dishes/drafts/a1111111-0000-0000-0000-000000000005
 Content-Type: application/json
 Accept: application/json
 
@@ -105,7 +103,7 @@ Accept: application/json
 }
 
 ### PUBLISH DRAFT DISH
-POST http://localhost:8080/api/dishes/drafts/c1111111-0000-0000-0000-000000000002/publish
+POST http://localhost:8080/api/dishes/drafts/dd111111-0000-0000-0000-000000000001/publish
 Content-Type: application/json
 Accept: application/json
 
