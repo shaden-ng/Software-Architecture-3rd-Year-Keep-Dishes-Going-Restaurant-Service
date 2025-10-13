@@ -1,6 +1,5 @@
 package be.kdg.sa.restaurantservice.infrastructure.dish;
 
-import be.kdg.sa.restaurantservice.domain.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.dish.Dish;
 import be.kdg.sa.restaurantservice.domain.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.dish.DishRepository;

@@ -3,7 +3,6 @@ package be.kdg.sa.restaurantservice.domain.restaurant.priceCategory;
 import be.kdg.sa.restaurantservice.domain.dish.Dish;
 import org.springframework.stereotype.Component;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 @Component
