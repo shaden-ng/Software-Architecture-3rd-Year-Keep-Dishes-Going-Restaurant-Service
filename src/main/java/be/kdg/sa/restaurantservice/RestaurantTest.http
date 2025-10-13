@@ -105,7 +105,7 @@ Accept: application/json
 }
 
 ### PUBLISH DRAFT DISH
-POST http://localhost:8080/api/dishes/drafts/d18f3362-a5bc-47e5-87fa-db24cd86286b/publish
+POST http://localhost:8080/api/dishes/drafts/c1111111-0000-0000-0000-000000000002/publish
 Content-Type: application/json
 Accept: application/json
 
