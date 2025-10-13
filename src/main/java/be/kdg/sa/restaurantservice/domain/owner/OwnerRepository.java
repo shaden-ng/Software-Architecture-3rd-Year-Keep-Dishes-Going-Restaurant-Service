@@ -3,6 +3,7 @@ package be.kdg.sa.restaurantservice.domain.owner;
 import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
+import java.util.Optional;
 
 @Repository
 public interface OwnerRepository {
@@ -10,5 +11,7 @@ public interface OwnerRepository {
 
     Collection<Owner> getAllOwners();
 
-    Owner getOwner(OwnerId id);
+    Optional<Owner> getOwner(OwnerId id);
+
+    boolean existsByEmail(String email);
 }

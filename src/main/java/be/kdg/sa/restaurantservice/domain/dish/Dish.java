@@ -4,6 +4,7 @@ import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.Setter;
 import org.jmolecules.ddd.annotation.Entity;
 
 import java.math.BigDecimal;
@@ -20,10 +21,9 @@ public class Dish {
     private String description;
     private BigDecimal price;
     private int preparationTime;
-    @Enumerated(EnumType.STRING)
     private Category category;
-    @Enumerated(EnumType.STRING)
     private Tag tag;
+    @Setter
     private DishAvailability availability;
     private LocalDateTime publishedTime;
 }

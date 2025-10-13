@@ -90,11 +90,24 @@ VALUES
 ('a1111111-0000-0000-0000-000000000005', 'sunday', '12:00-22:00');
 
 /*
-Dishes
+Draft Dishes
  */
 INSERT INTO dishes_draft
 (id, name, description, price, preparation_time, category, tag, made_time, last_updated, restaurant_id)
-VALUES ('b1111111-0000-0000-0000-000000000001', 'Grilled Salmon', 'Fresh salmon fillet with lemon butter sauce', 18.75,
+VALUES ('dd111111-0000-0000-0000-000000000001', 'Grilled Salmon', 'Fresh salmon fillet with lemon butter sauce', 18.75,
         20, 'MAINDISH', 'CLASSIC', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000003'),
-       ('c1111111-0000-0000-0000-000000000002', 'Bbq Ribs', 'Description here', 12.50, 15, 'MAINDISH', 'VEGAN',
+       ('dd222222-0000-0000-0000-000000000002', 'Pasta Carbonara', 'White version of spaghetti bolognese', 12.50, 15,
+        'MAINDISH', 'CLASSIC',
         CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000003');
+
+/*
+Dishes
+ */
+INSERT INTO dishes
+(id, name, description, price, preparation_time, category, tag, published_time, availability, restaurant_id)
+VALUES ('D1111111-0000-0000-0000-000000000001', ' Chicken Adobo ',
+        'Traditional Filipino dish made with soy sauce and vinegar', 20.75,
+        40, 'MAINDISH', 'CLASSIC', CURRENT_TIMESTAMP, 'AVAILABLE', 'a1111111-0000-0000-0000-000000000002'),
+       ('D2222222-0000-0000-0000-000000000002', 'Bbq Ribs', 'Pork ribs covered in unique bbq sauce', 30.99, 35,
+        'MAINDISH', 'VEGAN',
+        CURRENT_TIMESTAMP, 'NOT_AVAILABLE', 'a1111111-0000-0000-0000-000000000005');

@@ -1,7 +1,9 @@
 package be.kdg.sa.restaurantservice.domain.restaurant.priceCategory;
 
-import java.math.BigDecimal;
+import be.kdg.sa.restaurantservice.domain.dish.Dish;
+
+import java.util.Collection;
 
 public interface IPriceCriteriaStrategy {
-    String calculatePriceCategory(BigDecimal averageMenuPrice);
+    String calculatePriceCategory(Collection<Dish> dishes);
 }

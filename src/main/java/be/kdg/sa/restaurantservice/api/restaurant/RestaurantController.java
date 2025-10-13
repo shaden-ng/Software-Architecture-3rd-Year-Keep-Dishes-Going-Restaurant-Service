@@ -1,7 +1,7 @@
 package be.kdg.sa.restaurantservice.api.restaurant;
 
-import be.kdg.sa.restaurantservice.api.DishDraftDto;
-import be.kdg.sa.restaurantservice.api.DishDto;
+import be.kdg.sa.restaurantservice.api.dish.DishDraftDto;
+import be.kdg.sa.restaurantservice.api.dish.DishDto;
 import be.kdg.sa.restaurantservice.application.RestaurantService;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
@@ -68,13 +68,12 @@ public class RestaurantController {
     }
 
     @GetMapping("/{id}")
-    public Restaurant getRestaurant(@PathVariable UUID id) {
-        RestaurantId restaurantId = new RestaurantId(id);
-        return restaurantService.getRestaurant(restaurantId);
+    public ResponseEntity<RestaurantDto> getRestaurant(@PathVariable UUID id) {
+        return ResponseEntity.ok(RestaurantDto.fromDomain(restaurantService.getRestaurant(new RestaurantId(id))));
     }
 
     @PatchMapping("/{id}")
-    public RestaurantDto  updateOpenStatusNow(@PathVariable UUID id, @RequestBody UpdateStatusDto updateStatusDto) {
+    public RestaurantDto updateOpenStatusNow(@PathVariable UUID id, @RequestBody UpdateStatusDto updateStatusDto) {
         RestaurantId restaurantId = new RestaurantId(id);
         Restaurant restaurant = restaurantService.updateOpenStatusNow(restaurantId, updateStatusDto.status());
         return RestaurantDto.fromDomain(restaurant);

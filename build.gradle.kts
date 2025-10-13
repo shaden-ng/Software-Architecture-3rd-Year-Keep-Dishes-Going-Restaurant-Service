@@ -29,7 +29,6 @@ dependencies {
     runtimeOnly("org.postgresql:postgresql")
     implementation("org.jmolecules:jmolecules-ddd:1.8.0")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-//	runtimeOnly ("com.h2database:h2") //todo check if needed
 }
 
 tasks.withType<Test> {
