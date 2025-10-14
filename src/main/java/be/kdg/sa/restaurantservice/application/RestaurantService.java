@@ -4,13 +4,12 @@ import be.kdg.sa.restaurantservice.domain.AlreadyExistsException;
 import be.kdg.sa.restaurantservice.domain.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
-import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
+import be.kdg.sa.restaurantservice.domain.restaurant.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.DayOfWeek;
+import java.time.LocalTime;
 import java.util.*;
 
 @Service
@@ -33,15 +32,27 @@ public class RestaurantService {
         return draftsCount - dishesCount;
     }
 
-    public Restaurant addRestaurant(UUID id, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, RestaurantType type) {
-        final OwnerId ownerid = new OwnerId(id);
+    public Restaurant addRestaurant(
+            UUID id,
+            String name,
+            String street,
+            String number,
+            String postcode,
+            String city,
+            String country,
+            String contactEmail,
+            List<OpeningHour> openingHours,
+            String logo,
+            RestaurantType type
+    ){
+        final OwnerId ownerId = new OwnerId(id);
 
-        if (dbRestaurantRepository.existsByOwnerId(ownerid)) {
+        if (dbRestaurantRepository.existsByOwnerId(ownerId)) {
             throw new AlreadyExistsException("Owner with id: " + id + " already owns a restaurant");
         }
 
         RestaurantId restaurantId = new RestaurantId(UUID.randomUUID());
-        final Owner owner = dbOwners.getOwner(ownerid);
+        final Owner owner = dbOwners.getOwner(ownerId);
 
         Restaurant restaurant = new Restaurant(
                 restaurantId,
@@ -59,9 +70,11 @@ public class RestaurantService {
                 owner,
                 type
         );
+
         dbRestaurantRepository.addRestaurant(restaurant);
         return restaurant;
     }
+
 
     public Collection<Restaurant> getAllRestaurantsWithOpeningHours() {
         return dbRestaurantRepository.getAllRestaurantsWithOpeningHours();

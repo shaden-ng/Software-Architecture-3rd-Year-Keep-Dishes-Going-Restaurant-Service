@@ -6,7 +6,6 @@ import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
 
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 public record RestaurantDto(
@@ -17,7 +16,7 @@ public record RestaurantDto(
         String city,
         String country,
         String contactEmail,
-        Map<String, String> openingHours,
+        List<OpeningHourDto> openingHours,
         String logo,
         RestaurantType type,
         String priceCategory,
@@ -26,6 +25,15 @@ public record RestaurantDto(
 ) {
 
     public static RestaurantDto fromDomain(final Restaurant restaurant) {
+        List<OpeningHourDto> openingHourDtos = restaurant.getOpeningHours()
+                .stream()
+                .map(oh -> new OpeningHourDto(
+                        oh.getDay().name(),
+                        oh.getOpen().toString(),
+                        oh.getClose().toString()
+                ))
+                .collect(Collectors.toList());
+
         return new RestaurantDto(
                 restaurant.getName(),
                 restaurant.getStreet(),
@@ -34,7 +42,7 @@ public record RestaurantDto(
                 restaurant.getCity(),
                 restaurant.getCountry(),
                 restaurant.getContactEmail(),
-                restaurant.getOpeningHours(),
+                openingHourDtos,
                 restaurant.getLogo(),
                 restaurant.getType(),
                 restaurant.getPriceCategory(),
@@ -42,4 +50,10 @@ public record RestaurantDto(
                 restaurant.getDrafts().stream().map(DishDraftDto::fromDomain).collect(Collectors.toList())
         );
     }
+
+    public record OpeningHourDto(
+            String day,
+            String open,
+            String close
+    ) {}
 }

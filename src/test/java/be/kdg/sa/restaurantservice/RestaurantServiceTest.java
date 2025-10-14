@@ -7,15 +7,14 @@ import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
 import be.kdg.sa.restaurantservice.domain.owner.Owner;
 import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
-import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantRepository;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
+import be.kdg.sa.restaurantservice.domain.restaurant.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import java.math.BigDecimal;
+import java.time.DayOfWeek;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -119,7 +118,9 @@ public class RestaurantServiceTest {
                 "Test City",
                 "Test Country",
                 "contact@test.com",
-                Map.of("Mon", "9-5"),
+                List.of(
+                        new OpeningHour(DayOfWeek.MONDAY, LocalTime.of(9, 0), LocalTime.of(17, 0))
+                ),
                 "logo.png",
                 true,
                 false,
@@ -130,7 +131,7 @@ public class RestaurantServiceTest {
         restaurant.getDrafts().addAll(drafts);
         restaurant.getDishes().addAll(dishes);
 
-        when(restaurantRepository.getRestaurant(restaurantId)).thenReturn(restaurant);
+        when(restaurantRepository.getRestaurant(restaurantId)).thenReturn(Optional.of(restaurant));
 
         // Act
         int result = restaurantService.getUnpublishedCount(restaurantId);
@@ -155,7 +156,9 @@ public class RestaurantServiceTest {
                 "Nowhere",
                 "Nowhere Land",
                 "empty@test.com",
-                Map.of(),
+                List.of(
+                        new OpeningHour(DayOfWeek.MONDAY, LocalTime.of(1, 0), LocalTime.of(17, 0))
+                ),
                 "logo.png",
                 true,
                 false,
@@ -163,7 +166,7 @@ public class RestaurantServiceTest {
                 RestaurantType.FAST_FOOD
         );
 
-        when(restaurantRepository.getRestaurant(restaurantId)).thenReturn(restaurant);
+        when(restaurantRepository.getRestaurant(restaurantId)).thenReturn(Optional.of(restaurant));
 
         // Act
         int result = restaurantService.getUnpublishedCount(restaurantId);

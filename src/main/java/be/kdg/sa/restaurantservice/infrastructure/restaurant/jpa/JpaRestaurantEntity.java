@@ -41,9 +41,7 @@ public class JpaRestaurantEntity {
             name = "restaurant_opening_hours",
             joinColumns = @JoinColumn(name = "restaurant_id")
     )
-    @MapKeyColumn(name = "day")
-    @Column(name = "hours")
-    private Map<String, String> openingHours;
+    private List<JpaOpeningHour> openingHours;
 
     @Column(nullable = false)
     private String logo;
@@ -67,9 +65,27 @@ public class JpaRestaurantEntity {
     private List<JpaDishDraftEntity> drafts;
 
     protected JpaRestaurantEntity() {
-    } // needed for JPA
+    }
 
-    public JpaRestaurantEntity(UUID id, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, boolean status, boolean approved, JpaOwnerEntity owner, RestaurantType type, String priceCategory, List<JpaDishEntity> dishes, List<JpaDishDraftEntity> drafts) {
+    public JpaRestaurantEntity(
+            UUID id,
+            String name,
+            String street,
+            String number,
+            String postcode,
+            String city,
+            String country,
+            String contactEmail,
+            List<JpaOpeningHour> openingHours,
+            String logo,
+            boolean status,
+            boolean approved,
+            JpaOwnerEntity owner,
+            RestaurantType type,
+            String priceCategory,
+            List<JpaDishEntity> dishes,
+            List<JpaDishDraftEntity> drafts
+    ) {
         this.id = id;
         this.name = name;
         this.street = street;
@@ -78,16 +94,17 @@ public class JpaRestaurantEntity {
         this.city = city;
         this.country = country;
         this.contactEmail = contactEmail;
-        this.openingHours = openingHours;
+        this.openingHours = openingHours != null ? openingHours : new ArrayList<>(); // ensure not null
         this.logo = logo;
         this.status = status;
         this.approved = approved;
         this.owner = owner;
         this.type = type;
-        this.dishes = dishes;
-        this.drafts = drafts;
+        this.dishes = dishes != null ? dishes : new ArrayList<>();
+        this.drafts = drafts != null ? drafts : new ArrayList<>();
         this.priceCategory = priceCategory;
     }
+
 
     public static JpaRestaurantEntity fromDomain(Restaurant restaurant) {
         List<JpaDishEntity> dishEntities = restaurant.getDishes() != null
@@ -96,6 +113,12 @@ public class JpaRestaurantEntity {
 
         List<JpaDishDraftEntity> draftEntities = restaurant.getDrafts() != null
                 ? restaurant.getDrafts().stream().map(JpaDishDraftEntity::fromDomain).toList()
+                : new ArrayList<>();
+
+        List<JpaOpeningHour> jpaOpeningHours = restaurant.getOpeningHours() != null
+                ? restaurant.getOpeningHours().stream()
+                .map(JpaOpeningHour::fromDomain)
+                .toList()
                 : new ArrayList<>();
 
         return new JpaRestaurantEntity(
@@ -107,7 +130,7 @@ public class JpaRestaurantEntity {
                 restaurant.getCity(),
                 restaurant.getCountry(),
                 restaurant.getContactEmail(),
-                restaurant.getOpeningHours(),
+                jpaOpeningHours,
                 restaurant.getLogo(),
                 restaurant.isStatus(),
                 restaurant.isApproved(),
@@ -128,6 +151,10 @@ public class JpaRestaurantEntity {
                 ? drafts.stream().map(JpaDishDraftEntity::toDomain).toList()
                 : new ArrayList<>();
 
+        List<be.kdg.sa.restaurantservice.domain.restaurant.OpeningHour> domainOpeningHours = openingHours != null
+                ? openingHours.stream().map(JpaOpeningHour::toDomain).toList()
+                : new ArrayList<>();
+
         return new Restaurant(
                 new RestaurantId(id),
                 name,
@@ -137,7 +164,7 @@ public class JpaRestaurantEntity {
                 city,
                 country,
                 contactEmail,
-                openingHours,
+                domainOpeningHours,
                 logo,
                 status,
                 approved,
@@ -147,6 +174,5 @@ public class JpaRestaurantEntity {
                 domainDishes,
                 domainDrafts
         );
-
     }
 }

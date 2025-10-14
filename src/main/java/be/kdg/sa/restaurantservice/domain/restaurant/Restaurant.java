@@ -25,7 +25,7 @@ public class Restaurant {
     private String country;
     private String contactEmail;
     @ElementCollection
-    private Map<String, String> openingHours;
+    private List<OpeningHour> openingHours;
     private String logo;
     @Setter
     private boolean status;
@@ -44,7 +44,7 @@ public class Restaurant {
     private List<DishDraft> drafts;
 
     // Only for adding a restaurant!
-    public Restaurant(RestaurantId id, String name, String street, String number, String postcode, String city, String country, String contactEmail, Map<String, String> openingHours, String logo, boolean status, boolean approved, Owner owner, RestaurantType type) {
+    public Restaurant(RestaurantId id, String name, String street, String number, String postcode, String city, String country, String contactEmail, List<OpeningHour> openingHours, String logo, boolean status, boolean approved, Owner owner, RestaurantType type) {
         this.id = id;
         this.name = name;
         this.street = street;
@@ -53,7 +53,7 @@ public class Restaurant {
         this.city = city;
         this.country = country;
         this.contactEmail = contactEmail;
-        this.openingHours = openingHours;
+        this.openingHours = openingHours != null ? openingHours : new ArrayList<>();
         this.logo = logo;
         this.status = status;
         this.approved = approved;
