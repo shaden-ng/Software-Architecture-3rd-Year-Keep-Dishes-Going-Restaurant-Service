@@ -1,6 +1,7 @@
 package be.kdg.sa.restaurantservice.domain.dishDraft;
 
 import be.kdg.sa.restaurantservice.domain.dish.Category;
+import be.kdg.sa.restaurantservice.domain.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
@@ -28,16 +29,9 @@ public class DishDraft {
     private LocalDateTime madeTime;
     @Setter
     private LocalDateTime lastUpdated;
+    private DishId originalDishId;
+    public void markUpdated() {
+        this.lastUpdated = LocalDateTime.now();
+    }
 
-//    public DishDraft(DishDraftId id, String name, String description, double price, Integer preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated) {
-//        this.id = id;
-//        this.name = name;
-//        this.description = description;
-//        this.price = price;
-//        this.preparationTime = preparationTime;
-//        this.category = category;
-//        this.tag = tag;
-//        this.madeTime = madeTime;
-//        this.lastUpdated = lastUpdated;
-//    }
 }

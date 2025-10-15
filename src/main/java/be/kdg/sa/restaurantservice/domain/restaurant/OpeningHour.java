@@ -4,9 +4,7 @@ import jakarta.persistence.*;
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 
-@Embeddable
 public class OpeningHour {
-    @Enumerated(EnumType.STRING)
     private DayOfWeek day;
 
     private LocalTime open;

@@ -10,7 +10,7 @@ import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
+
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 public class RestaurantServiceTest {
+
     private RestaurantRepository restaurantRepository;
     private OwnerService ownerService;
     private RestaurantService restaurantService;
@@ -42,6 +43,7 @@ public class RestaurantServiceTest {
                 "john.doe@example.com"
         );
 
+        // Create drafts
         List<DishDraft> drafts = Arrays.asList(
                 new DishDraft(
                         new DishDraftId(UUID.randomUUID()),
@@ -53,7 +55,8 @@ public class RestaurantServiceTest {
                         Category.MAINDISH,
                         Tag.VEGAN,
                         LocalDateTime.now().minusDays(1),
-                        LocalDateTime.now()
+                        LocalDateTime.now(),
+                        null
                 ),
                 new DishDraft(
                         new DishDraftId(UUID.randomUUID()),
@@ -65,7 +68,8 @@ public class RestaurantServiceTest {
                         Category.MAINDISH,
                         Tag.SPICY,
                         LocalDateTime.now().minusDays(2),
-                        LocalDateTime.now()
+                        LocalDateTime.now(),
+                        null
                 ),
                 new DishDraft(
                         new DishDraftId(UUID.randomUUID()),
@@ -77,10 +81,12 @@ public class RestaurantServiceTest {
                         Category.DESSERT,
                         Tag.CLASSIC,
                         LocalDateTime.now().minusHours(5),
-                        LocalDateTime.now()
+                        LocalDateTime.now(),
+                        null
                 )
         );
 
+        // Create dishes
         List<Dish> dishes = Arrays.asList(
                 new Dish(
                         new DishId(UUID.randomUUID()),
@@ -108,7 +114,7 @@ public class RestaurantServiceTest {
                 )
         );
 
-
+        // Create restaurant
         Restaurant restaurant = new Restaurant(
                 restaurantId,
                 "Test Restaurant",
@@ -118,9 +124,9 @@ public class RestaurantServiceTest {
                 "Test City",
                 "Test Country",
                 "contact@test.com",
-                List.of(
+                new ArrayList<>(List.of(
                         new OpeningHour(DayOfWeek.MONDAY, LocalTime.of(9, 0), LocalTime.of(17, 0))
-                ),
+                )),
                 "logo.png",
                 true,
                 false,
@@ -134,10 +140,10 @@ public class RestaurantServiceTest {
         when(restaurantRepository.getRestaurant(restaurantId)).thenReturn(Optional.of(restaurant));
 
         // Act
-        int result = restaurantService.getUnpublishedCount(restaurantId);
+        int unpublishedCount = restaurantService.getUnpublishedCount(restaurantId);
 
         // Assert
-        assertEquals(1, result, "Drafts minus dishes should equal 1");
+        assertEquals(1, unpublishedCount, "Drafts minus dishes should equal 1");
         verify(restaurantRepository, times(1)).getRestaurant(restaurantId);
     }
 
@@ -145,7 +151,7 @@ public class RestaurantServiceTest {
     void testGetDraftsMinusDishesCount_emptyLists() {
         // Arrange
         RestaurantId restaurantId = new RestaurantId(UUID.randomUUID());
-        Owner owner = new Owner(new OwnerId(UUID.randomUUID()), "John Doe", "Johndoesmail@gmail.com");
+        Owner owner = new Owner(new OwnerId(UUID.randomUUID()), "John Doe", "johndoe@mail.com");
 
         Restaurant restaurant = new Restaurant(
                 restaurantId,
@@ -156,9 +162,9 @@ public class RestaurantServiceTest {
                 "Nowhere",
                 "Nowhere Land",
                 "empty@test.com",
-                List.of(
+                new ArrayList<>(List.of(
                         new OpeningHour(DayOfWeek.MONDAY, LocalTime.of(1, 0), LocalTime.of(17, 0))
-                ),
+                )),
                 "logo.png",
                 true,
                 false,
@@ -169,10 +175,83 @@ public class RestaurantServiceTest {
         when(restaurantRepository.getRestaurant(restaurantId)).thenReturn(Optional.of(restaurant));
 
         // Act
-        int result = restaurantService.getUnpublishedCount(restaurantId);
+        int unpublishedCount = restaurantService.getUnpublishedCount(restaurantId);
 
         // Assert
-        assertEquals(0, result, "Drafts minus dishes should equal 0 for empty lists");
+        assertEquals(0, unpublishedCount, "Drafts minus dishes should equal 0 for empty lists");
+    }
+
+    @Test
+    void testPublishingDraftUpdatesExistingDish() {
+        // Arrange
+        RestaurantId restaurantId = new RestaurantId(UUID.randomUUID());
+        Owner owner = new Owner(new OwnerId(UUID.randomUUID()), "John Doe", "johndoe@mail.com");
+
+        DishId existingDishId = new DishId(UUID.randomUUID());
+        Dish existingDish = new Dish(
+                existingDishId,
+                restaurantId,
+                "Old Dish",
+                "Old Description",
+                new BigDecimal("10.00"),
+                12,
+                Category.MAINDISH,
+                Tag.CLASSIC,
+                DishAvailability.AVAILABLE,
+                LocalDateTime.now()
+        );
+
+        Restaurant restaurant = new Restaurant(
+                restaurantId,
+                "Test Restaurant",
+                "Main Street",
+                "123",
+                "1234",
+                "Test City",
+                "Test Country",
+                "contact@test.com",
+                new ArrayList<>(List.of(
+                        new OpeningHour(DayOfWeek.MONDAY, LocalTime.of(9, 0), LocalTime.of(17, 0))
+                )),
+                "logo.png",
+                true,
+                false,
+                owner,
+                RestaurantType.FAST_FOOD
+        );
+
+        restaurant.getDishes().add(existingDish);
+
+        DishDraft draft = new DishDraft(
+                new DishDraftId(UUID.randomUUID()),
+                restaurantId,
+                "Updated Dish",
+                "New Description",
+                new BigDecimal("12.50"),
+                15,
+                Category.MAINDISH,
+                Tag.SPICY,
+                LocalDateTime.now(),
+                LocalDateTime.now(),
+                existingDishId // link to existing dish
+        );
+
+        restaurant.getDrafts().add(draft);
+
+        when(restaurantRepository.getRestaurant(restaurantId)).thenReturn(Optional.of(restaurant));
+
+        // Act
+        int unpublishedCountBefore = restaurantService.getUnpublishedCount(restaurantId);
+
+        existingDish.updateFromDraft(draft);
+        draft.markUpdated();
+
+        int unpublishedCountAfter = restaurantService.getUnpublishedCount(restaurantId);
+
+        // Assert
+        assertEquals(0, unpublishedCountAfter, "After publishing, drafts minus dishes should be 0");
+        assertEquals("Updated Dish", existingDish.getName());
+        assertEquals("New Description", existingDish.getDescription());
+        assertEquals(new BigDecimal("12.50"), existingDish.getPrice());
     }
 }
-

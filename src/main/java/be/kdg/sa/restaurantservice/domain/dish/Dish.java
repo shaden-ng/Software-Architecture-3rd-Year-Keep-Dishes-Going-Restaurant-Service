@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.domain.dish;
 
+import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -26,4 +27,14 @@ public class Dish {
     @Setter
     private DishAvailability availability;
     private LocalDateTime publishedTime;
+
+    public void updateFromDraft(DishDraft draft) {
+        this.name = draft.getName();
+        this.description = draft.getDescription();
+        this.price = draft.getPrice();
+        this.preparationTime = draft.getPreparationTime();
+        this.category = draft.getCategory();
+        this.tag = draft.getTag();
+        this.publishedTime = LocalDateTime.now();
+    }
 }
