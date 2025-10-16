@@ -72,13 +72,11 @@ public class DishService {
 
         Dish dish;
         if (draft.getOriginalDishId() != null) {
-            // Update existing dish
             dish = dishRepository.getDishById(draft.getOriginalDishId())
                     .orElseThrow(() -> new NotFoundException("Original dish not found"));
             dish.updateFromDraft(draft);
             dishRepository.saveDish(dish);
         } else {
-            // Create new dish
             DishId id = new DishId(UUID.randomUUID());
             dish = new Dish(
                     id,

@@ -52,7 +52,6 @@ public class RestaurantController {
         return ResponseEntity.ok(RestaurantDto.fromDomain(restaurant));
     }
 
-    // Updated DTO to handle List of opening hours
     public record AddRestaurantDto(
             UUID ownerId,
             String name,
