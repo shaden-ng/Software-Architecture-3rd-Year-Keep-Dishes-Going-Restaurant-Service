@@ -32,7 +32,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "ownerId": "b1960f15-82e5-482c-beed-96656cc65f63",
+  "ownerId": "957d6cc8-3960-4162-8b18-bc9ae20ff14b",
   "name": "Mc Donalds",
   "street": "Kerkhoflei",
   "number": "27",
@@ -47,28 +47,6 @@ Accept: application/json
       "close": "17:00"
     }
   ],
-  "logo": "logo.png",
-  "type": "FAST_FOOD"
-}
-
-### ADD NEW RESTAURANT AGAIN (SHOULD FAIL)
-POST http://localhost:8080/api/restaurants
-Content-Type: application/json
-Accept: application/json
-
-{
-  "ownerId": "b62e9aa4-c394-47c9-882d-3a680566ccf1",
-  "name": "KFC",
-  "street": "Ruggeveldlaan",
-  "number": "27",
-  "postcode": "5484S",
-  "city": "Antwerp",
-  "country": "BELGIUM",
-  "contactEmail": "abir@pkdg.be",
-  "openingHours": {
-    "monday": "9:00-17:00",
-    "tuesday": "9:00-17:00"
-  },
   "logo": "logo.png",
   "type": "FAST_FOOD"
 }
