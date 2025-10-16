@@ -4,6 +4,7 @@ import be.kdg.sa.restaurantservice.domain.dish.Category;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
+import be.kdg.sa.restaurantservice.domain.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
 
@@ -14,24 +15,41 @@ import java.util.UUID;
 @Entity
 @Table(name = "dishesDraft")
 public class JpaDishDraftEntity {
+
     @Id
     private UUID id;
+
     private UUID restaurantId;
     private String name;
     private String description;
     private BigDecimal price;
     private Integer preparationTime;
+
     @Enumerated(EnumType.STRING)
     private Category category;
+
     @Enumerated(EnumType.STRING)
     private Tag tag;
+
     private LocalDateTime madeTime = LocalDateTime.now();
     private LocalDateTime lastUpdated;
+
+    private UUID originalDishId;
 
     protected JpaDishDraftEntity() {
     }
 
-    public JpaDishDraftEntity(UUID id, UUID restaurantId, String name, String description, BigDecimal price, int preparationTime, Category category, Tag tag, LocalDateTime madeTime, LocalDateTime lastUpdated) {
+    public JpaDishDraftEntity(UUID id,
+                              UUID restaurantId,
+                              String name,
+                              String description,
+                              BigDecimal price,
+                              Integer preparationTime,
+                              Category category,
+                              Tag tag,
+                              LocalDateTime madeTime,
+                              LocalDateTime lastUpdated,
+                              UUID originalDishId) {
         this.id = id;
         this.restaurantId = restaurantId;
         this.name = name;
@@ -42,10 +60,23 @@ public class JpaDishDraftEntity {
         this.tag = tag;
         this.madeTime = madeTime;
         this.lastUpdated = lastUpdated;
+        this.originalDishId = originalDishId;
     }
 
     public static JpaDishDraftEntity fromDomain(DishDraft dishDraft) {
-        return new JpaDishDraftEntity(dishDraft.getId().id(), dishDraft.getRestaurantId().id(), dishDraft.getName(), dishDraft.getDescription(), dishDraft.getPrice(), dishDraft.getPreparationTime(), dishDraft.getCategory(), dishDraft.getTag(), dishDraft.getMadeTime(), dishDraft.getLastUpdated());
+        return new JpaDishDraftEntity(
+                dishDraft.getId().id(),
+                dishDraft.getRestaurantId().id(),
+                dishDraft.getName(),
+                dishDraft.getDescription(),
+                dishDraft.getPrice(),
+                dishDraft.getPreparationTime(),
+                dishDraft.getCategory(),
+                dishDraft.getTag(),
+                dishDraft.getMadeTime(),
+                dishDraft.getLastUpdated(),
+                dishDraft.getOriginalDishId() != null ? dishDraft.getOriginalDishId().id() : null
+        );
     }
 
     public DishDraft toDomain() {
@@ -59,7 +90,8 @@ public class JpaDishDraftEntity {
                 category,
                 tag,
                 madeTime,
-                lastUpdated
+                lastUpdated,
+                originalDishId != null ? new DishId(originalDishId) : null
         );
     }
 }

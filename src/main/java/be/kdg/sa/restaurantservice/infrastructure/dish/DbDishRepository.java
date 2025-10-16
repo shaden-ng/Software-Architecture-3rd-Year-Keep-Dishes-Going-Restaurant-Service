@@ -22,13 +22,10 @@ public class DbDishRepository implements DishRepository {
     @Override
     public Dish AddDish(Dish dish) {
 
-        //Domain object Restaurant -> convert to database representation
         JpaDishEntity jpadishEntity = JpaDishEntity.fromDomain(dish);
 
-        //save to database
         this.jpaDishRepository.save(jpadishEntity);
 
-        //return restaurant
         return dish;
     }
 

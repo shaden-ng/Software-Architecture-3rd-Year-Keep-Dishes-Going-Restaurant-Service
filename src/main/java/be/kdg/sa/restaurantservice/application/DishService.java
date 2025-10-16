@@ -1,13 +1,11 @@
 package be.kdg.sa.restaurantservice.application;
 
 import be.kdg.sa.restaurantservice.domain.NotFoundException;
-import be.kdg.sa.restaurantservice.domain.restaurant.priceCategory.PriceCriteriaContext;
 import be.kdg.sa.restaurantservice.domain.dish.*;
-import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftRepository;
-import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
-import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
+import be.kdg.sa.restaurantservice.domain.dishDraft.*;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
+import be.kdg.sa.restaurantservice.domain.restaurant.priceCategory.PriceCriteriaContext;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,58 +22,82 @@ public class DishService {
     private final RestaurantService restaurantService;
     private final PriceCriteriaContext priceCriteriaContext;
 
-    public DishService(DishRepository dishRepository, DishDraftRepository dishDraftRepository, RestaurantService restaurantService, PriceCriteriaContext priceCriteriaContext) {
+    public DishService(DishRepository dishRepository,
+                       DishDraftRepository dishDraftRepository,
+                       RestaurantService restaurantService,
+                       PriceCriteriaContext priceCriteriaContext) {
         this.dishRepository = dishRepository;
         this.dishDraftRepository = dishDraftRepository;
         this.restaurantService = restaurantService;
         this.priceCriteriaContext = priceCriteriaContext;
     }
 
-    public DishDraft addDishDraft(UUID restaurantId, String name, String description, BigDecimal price,
-                                  Integer preparationTime, Category category, Tag tag) {
+    public DishDraft addDishDraft(UUID restaurantId,
+                                  String name,
+                                  String description,
+                                  BigDecimal price,
+                                  Integer preparationTime,
+                                  Category category,
+                                  Tag tag) {
         RestaurantId rId = new RestaurantId(restaurantId);
         DishDraftId id = new DishDraftId(UUID.randomUUID());
 
-        DishDraft draft = new DishDraft(id, rId, name, description, price, preparationTime, category, tag,
-                LocalDateTime.now(), LocalDateTime.now());
+        DishDraft draft = new DishDraft(
+                id,
+                rId,
+                name,
+                description,
+                price,
+                preparationTime,
+                category,
+                tag,
+                LocalDateTime.now(),
+                LocalDateTime.now(),
+                null
+        );
 
         return dishDraftRepository.AddDishDraft(draft);
     }
 
-
     public Dish publishDraft(DishDraftId draftId) {
         DishDraft draft = dishDraftRepository.GetDishDraft(draftId)
-                .orElseThrow(() -> new NotFoundException("Draft Not Found with id: " + draftId));
+                .orElseThrow(() -> new NotFoundException("Draft not found with id: " + draftId));
 
         Restaurant restaurant = restaurantService.getRestaurant(draft.getRestaurantId());
         List<Dish> currentDishes = restaurant.getDishes();
 
-        if (currentDishes != null && currentDishes.size() >= 10) {
+        if (currentDishes != null && currentDishes.size() >= 10 && draft.getOriginalDishId() == null) {
             throw new IllegalStateException("Cannot publish more than 10 dishes for this restaurant.");
         }
 
-        DishId id = new DishId(UUID.randomUUID());
-        Dish dish = new Dish(
-                id,
-                draft.getRestaurantId(),
-                draft.getName(),
-                draft.getDescription(),
-                draft.getPrice(),
-                draft.getPreparationTime(),
-                draft.getCategory(),
-                draft.getTag(),
-                DishAvailability.AVAILABLE,
-                LocalDateTime.now()
-        );
+        Dish dish;
+        if (draft.getOriginalDishId() != null) {
+            dish = dishRepository.getDishById(draft.getOriginalDishId())
+                    .orElseThrow(() -> new NotFoundException("Original dish not found"));
+            dish.updateFromDraft(draft);
+            dishRepository.saveDish(dish);
+        } else {
+            DishId id = new DishId(UUID.randomUUID());
+            dish = new Dish(
+                    id,
+                    draft.getRestaurantId(),
+                    draft.getName(),
+                    draft.getDescription(),
+                    draft.getPrice(),
+                    draft.getPreparationTime(),
+                    draft.getCategory(),
+                    draft.getTag(),
+                    DishAvailability.AVAILABLE,
+                    LocalDateTime.now()
+            );
+            dishRepository.AddDish(dish);
+        }
 
-        draft.setLastUpdated(LocalDateTime.now());
+        draft.markUpdated();
         dishDraftRepository.AddDishDraft(draft);
-        dishRepository.AddDish(dish);
-
         updatePriceCategory(dish.getRestaurantId());
         return dish;
     }
-
 
     public Restaurant updatePriceCategory(final RestaurantId restaurantId) {
         Restaurant restaurant = restaurantService.getRestaurant(restaurantId);
@@ -86,8 +108,8 @@ public class DishService {
     }
 
     public Dish updateAvailability(DishId dishId, DishAvailability dishAvailability) {
-
-        Dish dish = dishRepository.getDishById(dishId).orElseThrow(() -> new NotFoundException("Dish Not Found with id:" + dishId));
+        Dish dish = dishRepository.getDishById(dishId)
+                .orElseThrow(() -> new NotFoundException("Dish Not Found with id:" + dishId));
         dish.setAvailability(dishAvailability);
         return dishRepository.saveDish(dish);
     }

@@ -29,10 +29,8 @@ public class DbDishDraftRepository implements DishDraftRepository {
 
             JpaDishDraftEntity jpaDishDraftEntity = JpaDishDraftEntity.fromDomain(dishDraft);
 
-            //save to database
             this.jpaDishDraftRepository.save(jpaDishDraftEntity);
 
-            //return restaurant
             return dishDraft;
         }
 }
