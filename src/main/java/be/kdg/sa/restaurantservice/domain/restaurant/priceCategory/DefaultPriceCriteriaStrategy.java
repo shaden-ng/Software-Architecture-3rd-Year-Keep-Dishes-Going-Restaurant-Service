@@ -23,7 +23,7 @@ public class DefaultPriceCriteriaStrategy implements IPriceCriteriaStrategy {
 
         BigDecimal averagePrice = dishes.isEmpty()
                 ? BigDecimal.ZERO
-                : total.divide(BigDecimal.valueOf(dishes.size()), 2, RoundingMode.HALF_UP);
+                : total.divide(BigDecimal.valueOf(dishes.size()), 2, BigDecimal.HALF_UP);
 
         if (averagePrice.compareTo(BigDecimal.valueOf(10)) < 0) {
             return "€ (goedkoop)";

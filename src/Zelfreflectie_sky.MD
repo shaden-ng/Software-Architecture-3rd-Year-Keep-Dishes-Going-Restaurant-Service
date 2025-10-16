@@ -28,7 +28,7 @@ Er zijn op dit moment nog geen geplande acties voor kwaliteitsverbetering.
 ## Post-coaching
 
 ### Feedback
-
+> _Geen Setters in Service methoden en geen onnodige annotaties of jpa annotations in domainklassen, gebruik maken van juiste error handling_
 
 
 
