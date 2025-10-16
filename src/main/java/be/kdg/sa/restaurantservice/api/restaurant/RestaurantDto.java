@@ -16,7 +16,7 @@ public record RestaurantDto(
         String city,
         String country,
         String contactEmail,
-        List<OpeningHourDto> openingHours,
+        List<OpeningHourDto> openingHours, // updated type
         String logo,
         RestaurantType type,
         String priceCategory,

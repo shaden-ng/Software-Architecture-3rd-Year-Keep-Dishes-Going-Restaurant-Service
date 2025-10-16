@@ -40,10 +40,13 @@ Accept: application/json
   "city": "Antwerp",
   "country": "BELGIUM",
   "contactEmail": "abir@kdg.be",
-  "openingHours": {
-    "monday": "9:00-17:00",
-    "tuesday": "9:00-17:00"
-  },
+  "openingHours": [
+    {
+      "day": "MONDAY",
+      "open": "09:00",
+      "close": "17:00"
+    }
+  ],
   "logo": "logo.png",
   "type": "FAST_FOOD"
 }
