@@ -1,6 +1,5 @@
 package be.kdg.sa.restaurantservice.application;
 
-import be.kdg.sa.restaurantservice.api.dish.DishDto;
 import be.kdg.sa.restaurantservice.domain.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.dish.*;
 import be.kdg.sa.restaurantservice.domain.dishDraft.*;
