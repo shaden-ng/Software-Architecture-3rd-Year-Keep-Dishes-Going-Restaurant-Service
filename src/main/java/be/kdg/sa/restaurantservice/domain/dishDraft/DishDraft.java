@@ -30,8 +30,24 @@ public class DishDraft {
     @Setter
     private LocalDateTime lastUpdated;
     private DishId originalDishId;
+    private LocalDateTime scheduledPublishTime;
     public void markUpdated() {
         this.lastUpdated = LocalDateTime.now();
     }
-
+    public DishDraft withScheduledPublishTime(LocalDateTime publishTime) {
+        return new DishDraft(
+                this.id,
+                this.restaurantId,
+                this.name,
+                this.description,
+                this.price,
+                this.preparationTime,
+                this.category,
+                this.tag,
+                this.madeTime,
+                LocalDateTime.now(),
+                this.originalDishId,
+                publishTime
+        );
+}
 }

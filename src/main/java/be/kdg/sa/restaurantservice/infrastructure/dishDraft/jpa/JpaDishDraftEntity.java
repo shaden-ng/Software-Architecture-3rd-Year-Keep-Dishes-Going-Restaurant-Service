@@ -35,9 +35,9 @@ public class JpaDishDraftEntity {
     private LocalDateTime lastUpdated;
 
     private UUID originalDishId;
+    private LocalDateTime scheduledPublishTime;
 
-    protected JpaDishDraftEntity() {
-    }
+    protected JpaDishDraftEntity() {}
 
     public JpaDishDraftEntity(UUID id,
                               UUID restaurantId,
@@ -49,7 +49,8 @@ public class JpaDishDraftEntity {
                               Tag tag,
                               LocalDateTime madeTime,
                               LocalDateTime lastUpdated,
-                              UUID originalDishId) {
+                              UUID originalDishId,
+                              LocalDateTime scheduledPublishTime) {
         this.id = id;
         this.restaurantId = restaurantId;
         this.name = name;
@@ -61,6 +62,7 @@ public class JpaDishDraftEntity {
         this.madeTime = madeTime;
         this.lastUpdated = lastUpdated;
         this.originalDishId = originalDishId;
+        this.scheduledPublishTime = scheduledPublishTime;
     }
 
     public static JpaDishDraftEntity fromDomain(DishDraft dishDraft) {
@@ -75,7 +77,8 @@ public class JpaDishDraftEntity {
                 dishDraft.getTag(),
                 dishDraft.getMadeTime(),
                 dishDraft.getLastUpdated(),
-                dishDraft.getOriginalDishId() != null ? dishDraft.getOriginalDishId().id() : null
+                dishDraft.getOriginalDishId() != null ? dishDraft.getOriginalDishId().id() : null,
+                dishDraft.getScheduledPublishTime()
         );
     }
 
@@ -91,7 +94,8 @@ public class JpaDishDraftEntity {
                 tag,
                 madeTime,
                 lastUpdated,
-                originalDishId != null ? new DishId(originalDishId) : null
+                originalDishId != null ? new DishId(originalDishId) : null,
+                scheduledPublishTime
         );
     }
 }

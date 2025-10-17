@@ -7,6 +7,8 @@ import be.kdg.sa.restaurantservice.infrastructure.dishDraft.jpa.JpaDishDraftEnti
 import be.kdg.sa.restaurantservice.infrastructure.dishDraft.jpa.JpaDishDraftRepository;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -33,6 +35,14 @@ public class DbDishDraftRepository implements DishDraftRepository {
 
             return dishDraft;
         }
+
+    @Override
+    public List<DishDraft> findAllScheduledBefore(LocalDateTime time) {
+        return jpaDishDraftRepository.findByScheduledPublishTimeBefore(time)
+                .stream()
+                .map(JpaDishDraftEntity::toDomain)
+                .toList();
+    }
 }
 
 
