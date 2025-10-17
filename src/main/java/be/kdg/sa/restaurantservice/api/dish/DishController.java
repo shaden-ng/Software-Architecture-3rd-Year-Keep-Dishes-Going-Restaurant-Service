@@ -4,10 +4,12 @@ import be.kdg.sa.restaurantservice.application.DishService;
 import be.kdg.sa.restaurantservice.domain.dish.*;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
+import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -56,5 +58,15 @@ public class DishController {
         final DishId dishId = new DishId(id);
         Dish dish = dishService.updateAvailability(dishId, dto.availability());
         return DishDto.fromDomain(dish);
+    }
+
+    @GetMapping("/restaurant/{id}")
+    public ResponseEntity<List<DishDto>> getDishesByRestaurantId(@PathVariable UUID id){
+        final RestaurantId restaurantId = new RestaurantId(id);
+        List<DishDto> dishes = dishService.getDishesByRestaurantId(restaurantId)
+                .stream().map(DishDto::fromDomain)
+                .toList();
+
+        return ResponseEntity.ok(dishes);
     }
 }

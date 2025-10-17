@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.application;
 
+import be.kdg.sa.restaurantservice.api.dish.DishDto;
 import be.kdg.sa.restaurantservice.domain.NotFoundException;
 import be.kdg.sa.restaurantservice.domain.dish.*;
 import be.kdg.sa.restaurantservice.domain.dishDraft.*;
@@ -112,5 +113,9 @@ public class DishService {
                 .orElseThrow(() -> new NotFoundException("Dish Not Found with id:" + dishId));
         dish.setAvailability(dishAvailability);
         return dishRepository.saveDish(dish);
+    }
+
+    public List<Dish> getDishesByRestaurantId(final RestaurantId restaurantId) {
+        return dishRepository.getDishesByRestaurantId(restaurantId);
     }
 }
