@@ -3,13 +3,12 @@ package be.kdg.sa.restaurantservice;
 import be.kdg.sa.restaurantservice.application.DishService;
 import be.kdg.sa.restaurantservice.domain.dish.Category;
 import be.kdg.sa.restaurantservice.domain.dish.Dish;
-import be.kdg.sa.restaurantservice.domain.dish.DishRepository;
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-
+import static org.mockito.Mockito.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;

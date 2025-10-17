@@ -19,6 +19,7 @@ import java.util.UUID;
 @Transactional
 public class DishService {
     private final DishRepository dishRepository;
+
     private final DishDraftRepository dishDraftRepository;
     private final RestaurantService restaurantService;
     private final PriceCriteriaContext priceCriteriaContext;
@@ -61,6 +62,10 @@ public class DishService {
         return dishDraftRepository.AddDishDraft(draft);
     }
 
+    public List<Dish> getDishesByRestaurant(RestaurantId restaurantId) {
+        return dishRepository.getDishesByRestaurantId(restaurantId);
+    }
+
     public DishDraft scheduleDraftPublish(DishDraftId id, LocalDateTime publishTime) {
         DishDraft draft = dishDraftRepository.GetDishDraft(id)
                 .orElseThrow(() -> new NotFoundException("Draft not found: " + id));
@@ -74,7 +79,8 @@ public class DishService {
                 .orElseThrow(() -> new NotFoundException("Draft not found with id: " + draftId));
 
         Restaurant restaurant = restaurantService.getRestaurant(draft.getRestaurantId());
-        List<Dish> currentDishes = restaurant.getDishes();
+        List<Dish> currentDishes = dishRepository.getDishesByRestaurantId(restaurant.getId());
+
 
         if (currentDishes != null && currentDishes.size() >= 10 && draft.getOriginalDishId() == null) {
             throw new IllegalStateException("Cannot publish more than 10 dishes for this restaurant.");

@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice;
 
+import be.kdg.sa.restaurantservice.application.DishService;
 import be.kdg.sa.restaurantservice.application.OwnerService;
 import be.kdg.sa.restaurantservice.application.RestaurantService;
 import be.kdg.sa.restaurantservice.domain.dish.*;
@@ -50,7 +51,7 @@ public class RestaurantServiceCountUnpublishedDishesTest {
                         "Draft 1",
                         "Draft description 1",
                         new BigDecimal("9.99"),
-                        Integer.valueOf(15),         // <-- Integer
+                        Integer.valueOf(15),
                         Category.MAINDISH,
                         Tag.VEGAN,
                         LocalDateTime.now().minusDays(1),
