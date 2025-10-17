@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -59,6 +60,15 @@ public class DishController {
         Dish dish = dishService.updateAvailability(dishId, dto.availability());
         return DishDto.fromDomain(dish);
     }
+
+    @PatchMapping("/drafts/{id}/schedule")
+    public ResponseEntity<Void> scheduleDraft(@PathVariable UUID id, @RequestBody ScheduleDto dto) {
+        dishService.scheduleDraftPublish(new DishDraftId(id), dto.publishTime());
+        return ResponseEntity.ok().build();
+    }
+
+    public record ScheduleDto(LocalDateTime publishTime) {}
+
 
     @GetMapping("/restaurant/{id}")
     public ResponseEntity<List<DishDto>> getDishesByRestaurantId(@PathVariable UUID id){

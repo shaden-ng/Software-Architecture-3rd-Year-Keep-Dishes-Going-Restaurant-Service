@@ -69,12 +69,13 @@ class DishServiceUnitTest {
                 "Pasta Carbonara",
                 "Creamy pasta with bacon",
                 new BigDecimal("12.50"),
-                15,
+                Integer.valueOf(15),
                 Category.MAINDISH,
                 Tag.SPICY,
                 LocalDateTime.now(),
                 LocalDateTime.now(),
-                null
+                null,
+                LocalDateTime.now().plusMinutes(5)
         );
         when(dishDraftRepository.GetDishDraft(draftId)).thenReturn(Optional.of(draft));
 
@@ -98,7 +99,7 @@ class DishServiceUnitTest {
                 "Pasta Carbonara",
                 "Old description",
                 new BigDecimal("10.00"),
-                12,
+                Integer.valueOf(12),
                 Category.MAINDISH,
                 Tag.CLASSIC,
                 DishAvailability.AVAILABLE,
@@ -113,12 +114,13 @@ class DishServiceUnitTest {
                 "Pasta Carbonara",
                 "Creamy pasta with bacon",
                 new BigDecimal("12.50"),
-                15,
+                Integer.valueOf(15),
                 Category.MAINDISH,
                 Tag.SPICY,
                 LocalDateTime.now(),
                 LocalDateTime.now(),
-                existingDishId
+                existingDishId,
+                LocalDateTime.now().plusMinutes(5)
         );
         when(dishDraftRepository.GetDishDraft(draftId)).thenReturn(Optional.of(draft));
 
@@ -145,7 +147,7 @@ class DishServiceUnitTest {
                 "Burger",
                 "Juicy beef burger",
                 new BigDecimal("8.99"),
-                10,
+                Integer.valueOf(10),
                 Category.MAINDISH,
                 Tag.CLASSIC,
                 DishAvailability.AVAILABLE,
@@ -160,5 +162,35 @@ class DishServiceUnitTest {
         // Assert
         assertThat(updated.getAvailability()).isEqualTo(DishAvailability.OUT_OF_STOCK);
         verify(dishRepository, times(1)).saveDish(dish);
+    }
+
+    @Test
+    void givenDraft_thenSchedulePublishing() {
+        // Arrange
+        DishDraftId draftId = new DishDraftId(UUID.randomUUID());
+        DishDraft draft = new DishDraft(
+                draftId,
+                restaurantId,
+                "Caesar Salad",
+                "Fresh salad with chicken",
+                new BigDecimal("9.50"),
+                Integer.valueOf(10),
+                Category.APPETIZER,
+                Tag.CLASSIC,
+                LocalDateTime.now(),
+                LocalDateTime.now(),
+                null,
+                null
+        );
+        when(dishDraftRepository.GetDishDraft(draftId)).thenReturn(Optional.of(draft));
+        when(dishDraftRepository.AddDishDraft(any())).thenAnswer(invocation -> invocation.getArgument(0));
+
+        // Act
+        LocalDateTime scheduledTime = LocalDateTime.now().plusMinutes(5);
+        DishDraft scheduledDraft = dishService.scheduleDraftPublish(draftId, scheduledTime);
+
+        // Assert
+        assertThat(scheduledDraft.getScheduledPublishTime()).isEqualTo(scheduledTime);
+        verify(dishDraftRepository, times(1)).AddDishDraft(any());
     }
 }
