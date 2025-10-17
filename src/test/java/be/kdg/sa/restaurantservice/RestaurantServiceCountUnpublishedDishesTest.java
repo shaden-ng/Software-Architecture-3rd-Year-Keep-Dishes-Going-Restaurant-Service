@@ -20,7 +20,7 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class RestaurantServiceTest {
+public class RestaurantServiceCountUnpublishedDishesTest {
 
     private RestaurantRepository restaurantRepository;
     private OwnerService ownerService;
@@ -51,11 +51,12 @@ public class RestaurantServiceTest {
                         "Draft 1",
                         "Draft description 1",
                         new BigDecimal("9.99"),
-                        15,
+                        Integer.valueOf(15),         // <-- Integer
                         Category.MAINDISH,
                         Tag.VEGAN,
                         LocalDateTime.now().minusDays(1),
                         LocalDateTime.now(),
+                        null,
                         null
                 ),
                 new DishDraft(
@@ -64,11 +65,12 @@ public class RestaurantServiceTest {
                         "Draft 2",
                         "Draft description 2",
                         new BigDecimal("12.99"),
-                        20,
+                        Integer.valueOf(20),
                         Category.MAINDISH,
                         Tag.SPICY,
                         LocalDateTime.now().minusDays(2),
                         LocalDateTime.now(),
+                        null,
                         null
                 ),
                 new DishDraft(
@@ -77,16 +79,16 @@ public class RestaurantServiceTest {
                         "Draft 3",
                         "Draft description 3",
                         new BigDecimal("7.99"),
-                        10,
+                        Integer.valueOf(10),
                         Category.DESSERT,
                         Tag.CLASSIC,
                         LocalDateTime.now().minusHours(5),
                         LocalDateTime.now(),
+                        null,
                         null
                 )
         );
 
-        // Create dishes
         List<Dish> dishes = Arrays.asList(
                 new Dish(
                         new DishId(UUID.randomUUID()),
@@ -114,7 +116,6 @@ public class RestaurantServiceTest {
                 )
         );
 
-        // Create restaurant
         Restaurant restaurant = new Restaurant(
                 restaurantId,
                 "Test Restaurant",
@@ -178,7 +179,7 @@ public class RestaurantServiceTest {
         int unpublishedCount = restaurantService.getUnpublishedCount(restaurantId);
 
         // Assert
-        assertEquals(0, unpublishedCount, "Drafts minus dishes should equal 0 for empty lists");
+        assertEquals(0, unpublishedCount, "Drafts min dishes should equal 0 for empty lists");
     }
 
     @Test
@@ -228,13 +229,15 @@ public class RestaurantServiceTest {
                 "Updated Dish",
                 "New Description",
                 new BigDecimal("12.50"),
-                15,
+                Integer.valueOf(15),
                 Category.MAINDISH,
                 Tag.SPICY,
                 LocalDateTime.now(),
                 LocalDateTime.now(),
-                existingDishId // link to existing dish
+                existingDishId,
+                null
         );
+
 
         restaurant.getDrafts().add(draft);
 

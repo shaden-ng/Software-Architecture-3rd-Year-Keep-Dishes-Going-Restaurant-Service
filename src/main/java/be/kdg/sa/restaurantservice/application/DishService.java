@@ -6,6 +6,7 @@ import be.kdg.sa.restaurantservice.domain.dishDraft.*;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.priceCategory.PriceCriteriaContext;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -53,10 +54,19 @@ public class DishService {
                 tag,
                 LocalDateTime.now(),
                 LocalDateTime.now(),
+                null,
                 null
         );
 
         return dishDraftRepository.AddDishDraft(draft);
+    }
+
+    public DishDraft scheduleDraftPublish(DishDraftId id, LocalDateTime publishTime) {
+        DishDraft draft = dishDraftRepository.GetDishDraft(id)
+                .orElseThrow(() -> new NotFoundException("Draft not found: " + id));
+
+        DishDraft updated = draft.withScheduledPublishTime(publishTime);
+        return dishDraftRepository.AddDishDraft(updated);
     }
 
     public Dish publishDraft(DishDraftId draftId) {
@@ -97,6 +107,14 @@ public class DishService {
         dishDraftRepository.AddDishDraft(draft);
         updatePriceCategory(dish.getRestaurantId());
         return dish;
+    }
+
+    @Scheduled(fixedRate = 60000)
+    public void publishScheduledDrafts() {
+        List<DishDraft> draftsToPublish = dishDraftRepository.findAllScheduledBefore(LocalDateTime.now());
+        for (DishDraft draft : draftsToPublish) {
+            publishDraft(draft.getId());
+        }
     }
 
     public Restaurant updatePriceCategory(final RestaurantId restaurantId) {

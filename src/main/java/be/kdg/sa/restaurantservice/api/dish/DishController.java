@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @RestController
@@ -57,4 +58,13 @@ public class DishController {
         Dish dish = dishService.updateAvailability(dishId, dto.availability());
         return DishDto.fromDomain(dish);
     }
+
+    @PatchMapping("/drafts/{id}/schedule")
+    public ResponseEntity<Void> scheduleDraft(@PathVariable UUID id, @RequestBody ScheduleDto dto) {
+        dishService.scheduleDraftPublish(new DishDraftId(id), dto.publishTime());
+        return ResponseEntity.ok().build();
+    }
+
+    public record ScheduleDto(LocalDateTime publishTime) {}
+
 }
