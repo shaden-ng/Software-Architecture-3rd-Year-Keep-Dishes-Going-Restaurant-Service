@@ -43,7 +43,6 @@ public class RestaurantServiceCountUnpublishedDishesTest {
                 "john.doe@example.com"
         );
 
-        // Create drafts
         List<DishDraft> drafts = Arrays.asList(
                 new DishDraft(
                         new DishDraftId(UUID.randomUUID()),

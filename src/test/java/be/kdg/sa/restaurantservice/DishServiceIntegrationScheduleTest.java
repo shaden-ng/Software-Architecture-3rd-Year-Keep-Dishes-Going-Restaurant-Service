@@ -26,7 +26,7 @@ class DishServiceIntegrationScheduleTest {
 
     @Test
     void testScheduledDraftPublishing() {
-        UUID restaurantId = UUID.randomUUID();
+        UUID restaurantId = UUID.fromString("68ddf4c3-c972-45c9-8977-6ebb7e3b8164");
 
         DishDraft draft1 = dishService.addDishDraft(
                 restaurantId,
@@ -61,6 +61,8 @@ class DishServiceIntegrationScheduleTest {
         dishService.publishScheduledDrafts();
 
         Dish publishedDish = dishService.publishDraft(draft1.getId());
+        Dish publishedDish2 = dishService.publishDraft(draft2.getId());
         assertEquals("Spaghetti Bolognese", publishedDish.getName());
+        assertEquals("Caesar Salad", publishedDish2.getName());
     }
 }
