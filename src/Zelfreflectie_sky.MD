@@ -45,18 +45,22 @@ Er zijn op dit moment nog geen geplande acties voor kwaliteitsverbetering.
 #### Status
 > _Waar sta je globaal? Wat loopt er minder goed? Hoe verloopt de samenwerking? Wie heeft er globaal welke delen van de applicatie uitgewerkt? (details progress kunnen we bekijken op het issue board)_
 
+We hebben alle restaurant service issues afgewerkt. We moeten nog wel veel doen voor de order en delivery
+
 #### User Stories
 > _(Enkel voor user stories die speciale aandacht vergen)_
 
-Er zijn op dit moment nog geen user stories die speciale aandacht vergen.
+geen
 
 #### Quality
 > _Acties (refactoring,...) die nog gepland staan om de kwaliteit van je project te verhogen (maak hiervoor issue(s) aan!): [issue nummer]: toelichting_
 
-Er zijn op dit moment nog geen geplande acties voor kwaliteitsverbetering.
+Geen expliciete user story, maar messaging moet zeker ook geregeld worden. Dus er moet misschien een issue van gemaakt worden.
 
 #### Vragen
 > _Eventuele vragen voor je coach_
+
+In welke service moet dit document eigenlijk zitten?
 
 ## Post-coaching
 
