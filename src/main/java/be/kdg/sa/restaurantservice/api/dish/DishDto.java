@@ -4,7 +4,6 @@ import be.kdg.sa.restaurantservice.domain.dish.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 public record DishDto(
 //        UUID restaurantId,
