@@ -85,4 +85,6 @@ Er zijn op dit moment geen geplande acties voor kwaliteitsverbetering.
 #### Vragen
 > _Eventuele vragen voor je coach_
 
+order service backend 8085 redirect werkt niet maar wel op frontend 5173?
+resto id wordt meegegeven in dto om hierop te kunnen filteren, moet dit op een ander attribuut?
 mag @Setters op attributen? NEE

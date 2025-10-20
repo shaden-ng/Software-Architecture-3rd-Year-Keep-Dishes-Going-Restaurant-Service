@@ -7,26 +7,26 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public record DishDto(
-        UUID id,
+//        UUID restaurantId,
         String name,
         String description,
         BigDecimal price,
         int preparationTime,
-        Category category,
-        Tag tag,
-        DishAvailability availability,
+        String category,
+        String tag,
+        String availability,
         LocalDateTime publishedTime
 ) {
     public static DishDto fromDomain(final Dish dish) {
         return new DishDto(
-                dish.getId().id(),
+//                dish.getRestaurantId().id(),
                 dish.getName(),
                 dish.getDescription(),
                 dish.getPrice(),
                 dish.getPreparationTime(),
-                dish.getCategory(),
-                dish.getTag(),
-                dish.getAvailability(),
+                dish.getCategory().name(),
+                dish.getTag().name(),
+                dish.getAvailability().name(),
                 dish.getPublishedTime()
         );
     }

@@ -6,9 +6,11 @@ import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantType;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 public record RestaurantDto(
+        UUID id,
         String name,
         String street,
         String number,
@@ -35,6 +37,7 @@ public record RestaurantDto(
                 .collect(Collectors.toList());
 
         return new RestaurantDto(
+                restaurant.getId().id(),
                 restaurant.getName(),
                 restaurant.getStreet(),
                 restaurant.getNumber(),

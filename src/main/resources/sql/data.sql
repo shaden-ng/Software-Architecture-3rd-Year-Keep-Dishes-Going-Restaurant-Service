@@ -98,6 +98,21 @@ VALUES ('dd111111-0000-0000-0000-000000000001', 'Grilled Salmon', 'Fresh salmon 
         'MAINDISH', 'CLASSIC',
         CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000003');
 
+INSERT INTO dishes_draft
+(id, name, description, price, preparation_time, category, tag, made_time, last_updated, restaurant_id)
+VALUES
+-- New dishes
+('dd333333-0000-0000-0000-000000000003', 'Caesar Salad', 'Crisp romaine lettuce, croutons, and Caesar dressing', 8.50, 10, 'APPETIZER', 'SPICY', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, '68ddf4c3-c972-45c9-8977-6ebb7e3b8164'),
+('dd444444-0000-0000-0000-000000000004', 'Tomato Basil Soup', 'Creamy tomato soup garnished with fresh basil', 6.75, 12, 'APPETIZER', 'VEGETARIAN', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000002'),
+('dd555555-0000-0000-0000-000000000005', 'Beef Tenderloin', 'Grilled premium beef tenderloin with peppercorn sauce', 24.90, 25, 'MAINDISH', 'CLASSIC', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000002'),
+('dd666666-0000-0000-0000-000000000006', 'Chicken Teriyaki', 'Glazed chicken thigh served with steamed rice and vegetables', 14.25, 18, 'MAINDISH', 'SPICY', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000002'),
+('dd777777-0000-0000-0000-000000000007', 'Mushroom Risotto', 'Creamy arborio rice with porcini mushrooms and parmesan', 13.80, 22, 'MAINDISH', 'VEGETARIAN', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000003'),
+('dd888888-0000-0000-0000-000000000008', 'Chocolate Lava Cake', 'Warm chocolate cake with molten center and vanilla ice cream', 7.90, 12, 'DESSERT', 'CLASSIC', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000001'),
+('dd999999-0000-0000-0000-000000000009', 'Tiramisu', 'Classic Italian dessert with coffee-soaked ladyfingers and mascarpone', 8.25, 10, 'DESSERT', 'VEGAN', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000001'),
+('ddaaaaaa-0000-0000-0000-000000000010', 'Iced Matcha Latte', 'Smooth blend of matcha and milk served over ice', 5.50, 5, 'DRINK', 'SPICY', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000001'),
+('ddbbbbbb-0000-0000-0000-000000000011', 'Fresh Lemonade', 'Homemade lemonade with mint leaves', 4.75, 3, 'DRINK', 'VEGETARIAN', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000004'),
+('ddcccccc-0000-0000-0000-000000000012', 'Greek Yogurt Parfait', 'Layered yogurt, granola, and fresh berries', 6.25, 7, 'DESSERT', 'VEGAN', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'a1111111-0000-0000-0000-000000000005');
+
 /*
 Dishes
  */
@@ -109,3 +124,19 @@ VALUES ('D1111111-0000-0000-0000-000000000001', ' Chicken Adobo ',
        ('D2222222-0000-0000-0000-000000000002', 'Bbq Ribs', 'Pork ribs covered in unique bbq sauce', 30.99, 35,
         'MAINDISH', 'VEGAN',
         CURRENT_TIMESTAMP, 'NOT_AVAILABLE', 'a1111111-0000-0000-0000-000000000005');
+
+INSERT INTO dishes
+(id, name, description, price, preparation_time, category, tag, published_time, availability, restaurant_id)
+VALUES
+    ('D3333333-0000-0000-0000-000000000003', 'Grilled Salmon', 'Fresh salmon fillet with lemon butter sauce', 18.75, 20, 'MAINDISH', 'VEGAN', CURRENT_TIMESTAMP, 'AVAILABLE', 'a1111111-0000-0000-0000-000000000003'),
+    ('D4444444-0000-0000-0000-000000000004', 'Pasta Carbonara', 'White version of spaghetti bolognese', 12.50, 15, 'MAINDISH', 'VEGETARIAN', CURRENT_TIMESTAMP, 'NOT_AVAILABLE', 'a1111111-0000-0000-0000-000000000003'),
+    ('D5555555-0000-0000-0000-000000000005', 'Caesar Salad', 'Crisp romaine lettuce, croutons, and Caesar dressing', 8.50, 10, 'APPETIZER', 'SPICY', CURRENT_TIMESTAMP, 'NOT_AVAILABLE', '68ddf4c3-c972-45c9-8977-6ebb7e3b8164'),
+    ('D6666666-0000-0000-0000-000000000006', 'Tomato Basil Soup', 'Creamy tomato soup garnished with fresh basil', 6.75, 12, 'APPETIZER', 'VEGETARIAN', CURRENT_TIMESTAMP, 'AVAILABLE', 'a1111111-0000-0000-0000-000000000002'),
+    ('D7777777-0000-0000-0000-000000000007', 'Beef Tenderloin', 'Grilled premium beef tenderloin with peppercorn sauce', 24.90, 25, 'MAINDISH', 'CLASSIC', CURRENT_TIMESTAMP, 'OUT_OF_STOCK', 'a1111111-0000-0000-0000-000000000002'),
+    ('D8888888-0000-0000-0000-000000000008', 'Chicken Teriyaki', 'Glazed chicken thigh served with steamed rice and vegetables', 14.25, 18, 'MAINDISH', 'SPICY', CURRENT_TIMESTAMP, 'NOT_AVAILABLE', 'a1111111-0000-0000-0000-000000000002'),
+    ('D9999999-0000-0000-0000-000000000009', 'Mushroom Risotto', 'Creamy arborio rice with porcini mushrooms and parmesan', 13.80, 22, 'MAINDISH', 'VEGETARIAN', CURRENT_TIMESTAMP, 'AVAILABLE', 'a1111111-0000-0000-0000-000000000003'),
+    ('D1010101-0000-0000-0000-000000000010', 'Chocolate Lava Cake', 'Warm chocolate cake with molten center and vanilla ice cream', 7.90, 12, 'DESSERT', 'CLASSIC', CURRENT_TIMESTAMP, 'AVAILABLE', 'a1111111-0000-0000-0000-000000000001'),
+    ('D1111112-0000-0000-0000-000000000011', 'Tiramisu', 'Classic Italian dessert with coffee-soaked ladyfingers and mascarpone', 8.25, 10, 'DESSERT', 'VEGAN', CURRENT_TIMESTAMP, 'AVAILABLE', 'a1111111-0000-0000-0000-000000000001'),
+    ('D1212121-0000-0000-0000-000000000012', 'Iced Matcha Latte', 'Smooth blend of matcha and milk served over ice', 5.50, 5, 'DRINK', 'SPICY', CURRENT_TIMESTAMP, 'AVAILABLE', 'a1111111-0000-0000-0000-000000000001'),
+    ('D1313131-0000-0000-0000-000000000013', 'Fresh Lemonade', 'Homemade lemonade with mint leaves', 4.75, 3, 'DRINK', 'VEGETARIAN', CURRENT_TIMESTAMP, 'AVAILABLE', 'a1111111-0000-0000-0000-000000000004'),
+    ('D1414141-0000-0000-0000-000000000014', 'Greek Yogurt Parfait', 'Layered yogurt, granola, and fresh berries', 6.25, 7, 'DESSERT', 'VEGAN', CURRENT_TIMESTAMP, 'OUT_OF_STOCK', 'a1111111-0000-0000-0000-000000000005');
