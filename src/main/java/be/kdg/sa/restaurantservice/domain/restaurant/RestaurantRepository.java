@@ -8,7 +8,7 @@ import java.util.Optional;
 
 @Repository
 public interface RestaurantRepository {
-    Restaurant addRestaurant(Restaurant restaurant);
+    void addRestaurant(Restaurant restaurant);
     Collection<Restaurant> getAllRestaurantsWithOpeningHours();
     Optional<Restaurant> getRestaurant(RestaurantId id);
     Restaurant save(Restaurant restaurant);

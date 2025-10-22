@@ -30,18 +30,17 @@ public class RabbitMQTopology {
 //        return BindingBuilder.bind(somethingQueue()).to(demoExchange()).with("say.something.*");
 //    }
 
-    public static final String ORDER_PLACED_NAME = "exchange";
+    public static final String EXCHANGE_NAME = "exchange";
 
     @Bean
     TopicExchange Exchange() {
-        return new TopicExchange(ORDER_PLACED_NAME);
+        return new TopicExchange(EXCHANGE_NAME);
     }
 
     @Bean
     Queue orderPlacedQueue() {
-        return QueueBuilder.nonDurable(ORDER_PLACED_NAME).build();
+        return QueueBuilder.nonDurable(EXCHANGE_NAME).build();
     }
-
 
     @Bean
     Binding orderPlacedQueueToExchangeBinding() {

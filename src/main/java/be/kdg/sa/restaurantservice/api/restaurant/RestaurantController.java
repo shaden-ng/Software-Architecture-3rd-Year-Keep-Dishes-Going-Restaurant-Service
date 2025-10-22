@@ -61,7 +61,7 @@ public class RestaurantController {
             String city,
             String country,
             String contactEmail,
-            List<RestaurantDto.OpeningHourDto> openingHours,
+            List<OpeningHourDto> openingHours,
             String logo,
             RestaurantType type,
             List<DishDto> dishes,

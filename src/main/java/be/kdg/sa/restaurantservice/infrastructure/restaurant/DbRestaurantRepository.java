@@ -21,10 +21,9 @@ public class DbRestaurantRepository implements RestaurantRepository {
     }
 
     @Override
-    public Restaurant addRestaurant(Restaurant restaurant) {
+    public void addRestaurant(Restaurant restaurant) {
         JpaRestaurantEntity jpaRestaurantEntity = JpaRestaurantEntity.fromDomain(restaurant);
         jpaRestaurantRepository.save(jpaRestaurantEntity);
-        return restaurant;
     }
 
     @Override

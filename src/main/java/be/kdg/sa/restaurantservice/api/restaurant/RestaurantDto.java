@@ -18,7 +18,7 @@ public record RestaurantDto(
         String city,
         String country,
         String contactEmail,
-        List<OpeningHourDto> openingHours, // updated type
+        List<OpeningHourDto> openingHours,
         String logo,
         RestaurantType type,
         String priceCategory,
@@ -53,10 +53,4 @@ public record RestaurantDto(
                 restaurant.getDrafts().stream().map(DishDraftDto::fromDomain).collect(Collectors.toList())
         );
     }
-
-    public record OpeningHourDto(
-            String day,
-            String open,
-            String close
-    ) {}
 }

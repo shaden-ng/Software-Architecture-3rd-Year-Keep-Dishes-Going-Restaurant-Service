@@ -1,5 +1,6 @@
 package be.kdg.sa.restaurantservice.infrastructure.restaurant.jpa;
 
+import be.kdg.sa.restaurantservice.domain.restaurant.OpeningHour;
 import jakarta.persistence.*;
 import java.time.DayOfWeek;
 import java.time.LocalTime;
@@ -23,11 +24,11 @@ public class JpaOpeningHour {
     public LocalTime getOpen() { return open; }
     public LocalTime getClose() { return close; }
 
-    public static JpaOpeningHour fromDomain(be.kdg.sa.restaurantservice.domain.restaurant.OpeningHour domain) {
+    public static JpaOpeningHour fromDomain(OpeningHour domain) {
         return new JpaOpeningHour(domain.getDay(), domain.getOpen(), domain.getClose());
     }
 
     public be.kdg.sa.restaurantservice.domain.restaurant.OpeningHour toDomain() {
-        return new be.kdg.sa.restaurantservice.domain.restaurant.OpeningHour(day, open, close);
+        return new OpeningHour(day, open, close);
     }
 }
