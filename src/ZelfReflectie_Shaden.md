@@ -44,6 +44,9 @@ annotatie @Setters vermijden
 #### Status
 > _Waar sta je globaal? Wat loopt er minder goed? Hoe verloopt de samenwerking? Wie heeft er globaal welke delen van de applicatie uitgewerkt? (details progress kunnen we bekijken op het issue board)_
 
+Shaden: Ik vind dat we al vrijveel hebben verwerkt maar aan de issues te zien is het nog niet genoeg. Ik was vooral bezig met de fetchcalls tussen 2 services en messaging met rabbitmq.
+ik vind dat de samenwerking wel goed verloop en dat er geen conflicten zijn tegenover elkaar.
+
 #### User Stories
 > _(Enkel voor user stories die speciale aandacht vergen)_
 
@@ -56,6 +59,13 @@ Er zijn op dit moment nog geen geplande acties voor kwaliteitsverbetering.
 
 #### Vragen
 > _Eventuele vragen voor je coach_
+
+order service backend 8085 redirect werkt niet maar wel op frontend 5173?
+resto id wordt meegegeven in dto om hierop te kunnen filteren, moet dit op een ander attribuut?
+moet add bij controllershet de added object returnen of gwn void?
+
+mag @Setters op attributen? NEE
+
 
 ## Post-coaching
 
@@ -84,8 +94,3 @@ Er zijn op dit moment geen geplande acties voor kwaliteitsverbetering.
 
 #### Vragen
 > _Eventuele vragen voor je coach_
-
-order service backend 8085 redirect werkt niet maar wel op frontend 5173?
-resto id wordt meegegeven in dto om hierop te kunnen filteren, moet dit op een ander attribuut?
-moet add bij controllershet de added object returnen of gwn void?
-mag @Setters op attributen? NEE
