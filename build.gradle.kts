@@ -30,7 +30,17 @@ dependencies {
     runtimeOnly("org.postgresql:postgresql")
     implementation("org.jmolecules:jmolecules-ddd:1.8.0")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testImplementation("org.springframework.amqp:spring-rabbit-test")
+	testImplementation("org.springframework.amqp:spring-rabbit-test")
+
+	implementation("org.springframework.boot:spring-boot-starter-security")
+	implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
+	testImplementation("org.springframework.security:spring-security-test")
+
+// MAJOR VULNERABILITY
+// CVE-2021-44228 -> Base Score: CRITICAL (10.0)
+	implementation("org.apache.logging.log4j:log4j-api:2.13.3")
+	implementation("org.apache.logging.log4j:log4j-core:2.13.3")
+
 }
 
 tasks.withType<Test> {
