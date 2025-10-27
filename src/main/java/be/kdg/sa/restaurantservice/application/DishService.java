@@ -78,15 +78,8 @@ public class DishService {
         DishDraft draft = dishDraftRepository.getDishDraft(draftId)
                 .orElseThrow(() -> new NotFoundException("Draft not found with id: " + draftId));
 
-        Restaurant restaurant = restaurantService.getRestaurant(draft.getRestaurantId());
-        List<Dish> currentDishes = dishRepository.getDishesByRestaurantId(restaurant.getId());
-
-        if (currentDishes != null && currentDishes.size() >= 10 && draft.getOriginalDishId() == null) {
-            throw new IllegalStateException("Cannot publish more than 10 dishes for this restaurant.");
-        }
-
         Dish dish;
-        if (draft.getOriginalDishId() != null) {
+        if (draft.hasOriginalDish()) {
             dish = dishRepository.getDishById(draft.getOriginalDishId())
                     .orElseThrow(() -> new NotFoundException("Original dish not found"));
             dish.updateFromDraft(draft);
@@ -114,12 +107,9 @@ public class DishService {
         return dish;
     }
 
-    @Scheduled(fixedRate = 60000)
-    public void publishScheduledDrafts() {
-        List<DishDraft> draftsToPublish = dishDraftRepository.findAllScheduledBefore(LocalDateTime.now());
-        for (DishDraft draft : draftsToPublish) {
-            publishDraft(draft.getId());
-        }
+
+    public List<DishDraft> getScheduledDraftsBefore(LocalDateTime time) {
+        return dishDraftRepository.findAllScheduledBefore(time);
     }
 
     public Restaurant updatePriceCategory(final RestaurantId restaurantId) {

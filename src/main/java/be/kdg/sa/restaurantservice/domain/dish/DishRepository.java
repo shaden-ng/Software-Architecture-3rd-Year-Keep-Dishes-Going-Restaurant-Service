@@ -4,6 +4,7 @@ import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface DishRepository {
     Dish addDish(Dish dish);
@@ -13,4 +14,7 @@ public interface DishRepository {
     Optional<Dish> getDishById(DishId dishId);
 
     Dish saveDish(Dish dish);
+
+    List<Dish> getDishesByMenuId(UUID menuId);
 }
+

@@ -52,4 +52,9 @@ public class DishDraft {
                 publishTime
         );
 }
+
+    public boolean hasOriginalDish() {
+        return this.originalDishId != null;
+    }
+
 }
