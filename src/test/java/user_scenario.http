@@ -1,0 +1,46 @@
+
+
+### Get access token for owner user
+POST http://localhost:8180/realms/keepdishesgoing/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id=restaurantservice&client_secret=ShtlpQdqQ0e3mMI22fh1NbC60a6wWZwE&username=owner&password=owner&grant_type=password&scope=openid
+
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+
+
+### Access unsecured endpiont
+
+GET http://localhost:8080/unsecured HTTP/1.1
+Content-Type: application/json
+
+
+### Access secured endpiont
+
+GET http://localhost:8080/secured HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
+
+### Access secured endpoint via SecurityContextHolder
+
+GET http://localhost:8080/secured/principal HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
+### Access secured endpoint via Annoation
+
+GET http://localhost:8080/secured/annotation HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+### Access secured endpoint via user role
+
+GET http://localhost:8080/secured/owner HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

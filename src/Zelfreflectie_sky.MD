@@ -65,7 +65,11 @@ In welke service moet dit document eigenlijk zitten?
 ## Post-coaching
 
 ### Feedback
-
+Tags: Gebruik een dynamische lijst in plaats van een enum zodat nieuwe tags makkelijk toegevoegd kunnen worden.
+Menu: Voeg een domeinobject Menu toe dat de limiet van 10 gerechten bewaakt i.p.v. de service.
+Methodenamen: Gebruik kleine letters voor methodenamen, zoals addDish in plaats van AddDish.
+Validatie: Vervang @NotNull door domeinmethoden zoals hasOriginalDish() voor meer betekenisvolle logica.
+PDF en betaling: Werk een correcte en samenhangende beschrijving uit van het bestelproces en de betaalstroom in de PDF-documentatie.
 
 
 # V3
