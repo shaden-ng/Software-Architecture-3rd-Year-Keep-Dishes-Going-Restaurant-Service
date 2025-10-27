@@ -10,7 +10,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "dishes")
-public class JpaDishEntity {
+public class  JpaDishEntity {
     @Id
     private UUID id;
     private UUID restaurantId;

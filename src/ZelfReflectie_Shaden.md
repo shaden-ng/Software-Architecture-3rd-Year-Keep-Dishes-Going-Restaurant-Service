@@ -55,23 +55,20 @@ Er zijn op dit moment nog geen user stories die speciale aandacht vergen.
 #### Quality
 > _Acties (refactoring,...) die nog gepland staan om de kwaliteit van je project te verhogen (maak hiervoor issue(s) aan!): [issue nummer]: toelichting_
 
-Er zijn op dit moment nog geen geplande acties voor kwaliteitsverbetering.
+restaurant service @Setters wegwerken
 
 #### Vragen
 > _Eventuele vragen voor je coach_
 
-order service backend 8085 redirect werkt niet maar wel op frontend 5173?
-resto id wordt meegegeven in dto om hierop te kunnen filteren, moet dit op een ander attribuut?
-moet add bij controllershet de added object returnen of gwn void?
-
-mag @Setters op attributen? NEE
-
-
 ## Post-coaching
 
 ### Feedback
-
-
+mag 1 client, in keycloak
+restaurant repo die de call doet naar resto app en niet via service
+tag veranderen naar class en geen enum
+menu domain object, logica voor 10 dishes in menu
+domain manual open
+aparte package voor schedules (restaurantservice.schedules)
 
 # V3
 
