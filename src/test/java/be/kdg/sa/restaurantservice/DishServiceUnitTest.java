@@ -77,7 +77,7 @@ class DishServiceUnitTest {
                 null,
                 LocalDateTime.now().plusMinutes(5)
         );
-        when(dishDraftRepository.GetDishDraft(draftId)).thenReturn(Optional.of(draft));
+        when(dishDraftRepository.getDishDraft(draftId)).thenReturn(Optional.of(draft));
 
         // Act
         Dish published = dishService.publishDraft(draftId);
@@ -85,8 +85,8 @@ class DishServiceUnitTest {
         // Assert
         assertThat(published.getName()).isEqualTo("Pasta Carbonara");
         assertThat(published.getAvailability()).isEqualTo(DishAvailability.AVAILABLE);
-        verify(dishDraftRepository, times(1)).AddDishDraft(draft);
-        verify(dishRepository, times(1)).AddDish(published);
+        verify(dishDraftRepository, times(1)).addDishDraft(draft);
+        verify(dishRepository, times(1)).addDish(published);
     }
 
     @Test
@@ -122,7 +122,7 @@ class DishServiceUnitTest {
                 existingDishId,
                 LocalDateTime.now().plusMinutes(5)
         );
-        when(dishDraftRepository.GetDishDraft(draftId)).thenReturn(Optional.of(draft));
+        when(dishDraftRepository.getDishDraft(draftId)).thenReturn(Optional.of(draft));
 
         // Act
         Dish updatedDish = dishService.publishDraft(draftId);
@@ -133,7 +133,7 @@ class DishServiceUnitTest {
         assertThat(updatedDish.getPrice()).isEqualByComparingTo(new BigDecimal("12.50"));
         assertThat(updatedDish.getTag()).isEqualTo(Tag.SPICY);
 
-        verify(dishDraftRepository, times(1)).AddDishDraft(draft);
+        verify(dishDraftRepository, times(1)).addDishDraft(draft);
         verify(dishRepository, times(1)).saveDish(existingDish);
     }
 
@@ -182,8 +182,8 @@ class DishServiceUnitTest {
                 null,
                 null
         );
-        when(dishDraftRepository.GetDishDraft(draftId)).thenReturn(Optional.of(draft));
-        when(dishDraftRepository.AddDishDraft(any())).thenAnswer(invocation -> invocation.getArgument(0));
+        when(dishDraftRepository.getDishDraft(draftId)).thenReturn(Optional.of(draft));
+        when(dishDraftRepository.addDishDraft(any())).thenAnswer(invocation -> invocation.getArgument(0));
 
         // Act
         LocalDateTime scheduledTime = LocalDateTime.now().plusMinutes(5);
@@ -191,6 +191,6 @@ class DishServiceUnitTest {
 
         // Assert
         assertThat(scheduledDraft.getScheduledPublishTime()).isEqualTo(scheduledTime);
-        verify(dishDraftRepository, times(1)).AddDishDraft(any());
+        verify(dishDraftRepository, times(1)).addDishDraft(any());
     }
 }

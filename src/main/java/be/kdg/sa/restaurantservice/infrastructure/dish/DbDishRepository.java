@@ -20,7 +20,7 @@ public class DbDishRepository implements DishRepository {
     }
 
     @Override
-    public Dish AddDish(Dish dish) {
+    public Dish addDish(Dish dish) {
 
         JpaDishEntity jpadishEntity = JpaDishEntity.fromDomain(dish);
 

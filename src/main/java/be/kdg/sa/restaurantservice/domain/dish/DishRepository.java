@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface DishRepository {
-    Dish AddDish(Dish dish);
+    Dish addDish(Dish dish);
 
     List<Dish> getDishesByRestaurantId(RestaurantId restaurantId);
 

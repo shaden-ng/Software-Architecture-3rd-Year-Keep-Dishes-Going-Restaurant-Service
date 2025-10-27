@@ -21,13 +21,13 @@ public class DbDishDraftRepository implements DishDraftRepository {
         }
 
     @Override
-    public Optional<DishDraft> GetDishDraft(DishDraftId dishDraftId) {
+    public Optional<DishDraft> getDishDraft(DishDraftId dishDraftId) {
         return this.jpaDishDraftRepository.findById(dishDraftId.id())
                 .map(JpaDishDraftEntity::toDomain);
     }
 
         @Override
-        public DishDraft AddDishDraft(DishDraft dishDraft) {
+        public DishDraft addDishDraft(DishDraft dishDraft) {
 
             JpaDishDraftEntity jpaDishDraftEntity = JpaDishDraftEntity.fromDomain(dishDraft);
 
