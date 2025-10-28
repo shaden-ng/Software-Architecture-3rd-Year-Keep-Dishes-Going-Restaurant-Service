@@ -2,6 +2,7 @@ package be.kdg.sa.restaurantservice.infrastructure.dish.jpa;
 
 import be.kdg.sa.restaurantservice.domain.dish.*;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
+import be.kdg.sa.restaurantservice.infrastructure.tag.jpa.JpaTagEntity;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -24,7 +25,7 @@ public class JpaDishEntity {
     @Enumerated(EnumType.STRING)
     private Category category;
 
-    @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "dish_tags",
             joinColumns = @JoinColumn(name = "dish_id"),
@@ -32,13 +33,13 @@ public class JpaDishEntity {
     )
     private List<JpaTagEntity> tags = new ArrayList<>();
 
-    @Enumerated(value = EnumType.STRING)
+
+    @Enumerated(EnumType.STRING)
     private DishAvailability availability;
 
     private LocalDateTime publishedTime;
 
-    protected JpaDishEntity() {
-    }
+    protected JpaDishEntity() {}
 
     public JpaDishEntity(UUID id, UUID restaurantId, String name, String description, BigDecimal price,
                          Integer preparationTime, Category category, List<JpaTagEntity> tags,
@@ -55,8 +56,6 @@ public class JpaDishEntity {
         this.publishedTime = publishedTime;
     }
 
-
-
     public static JpaDishEntity fromDomain(Dish dish) {
         return new JpaDishEntity(
                 dish.getId().id(),
@@ -66,14 +65,11 @@ public class JpaDishEntity {
                 dish.getPrice(),
                 dish.getPreparationTime(),
                 dish.getCategory(),
-                dish.getTags().stream()
-                        .map(JpaTagEntity::fromDomain)
-                        .toList(),
+                dish.getTags().stream().map(JpaTagEntity::fromDomain).toList(),
                 dish.getAvailability(),
                 dish.getPublishedTime()
         );
     }
-
 
     public Dish toDomain() {
         return new Dish(
@@ -84,12 +80,13 @@ public class JpaDishEntity {
                 price,
                 preparationTime,
                 category,
-                tags.stream()
-                        .map(JpaTagEntity::toDomain)
-                        .toList(),
+                tags.stream().map(JpaTagEntity::toDomain).toList(),
                 availability,
                 publishedTime
         );
     }
 
+    public void setTags(List<JpaTagEntity> tags) {
+        this.tags = tags;
+    }
 }

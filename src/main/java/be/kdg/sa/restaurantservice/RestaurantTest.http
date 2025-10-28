@@ -72,32 +72,28 @@ Content-Type: application/json
 POST http://localhost:8080/api/dishes/drafts/a1111111-0000-0000-0000-000000000005
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJKMVBNWDR5TUd1NzJ3VTVWWFppaENaRk1LNGVORzJMbGtmQU96RXJhS0ZzIn0.eyJleHAiOjE3NjE2ODA2MjQsImlhdCI6MTc2MTY4MDMyNCwianRpIjoib25ydHJvOjQ1NTgwYmJmLWU4MjktYWExZS03NGNmLTIyYjEwMTk4NGQ1MCIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODE4MC9yZWFsbXMva2VlcGRpc2hlc2dvaW5nIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImM2N2M5Y2UyLTU2NWUtNDQzYi1iMDY3LTBiMTdmMzUyYTlmZiIsInR5cCI6IkJlYXJlciIsImF6cCI6InJlc3RhdXJhbnRzZXJ2aWNlIiwic2lkIjoiOWQ1NWJkYjAtMzU5Ni00ODQzLWFlMGUtMGRlNWFhMGUxNjlhIiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyJodHRwOi8vbG9jYWxob3N0OjgwODAiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm93bmVyIiwiZGVmYXVsdC1yb2xlcy1rZWVwZGlzaGVzZ29pbmciLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJvcGVuaWQgZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJuYW1lIjoib3duZXIgb3duZXIiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJvd25lciIsImdpdmVuX25hbWUiOiJvd25lciIsImZhbWlseV9uYW1lIjoib3duZXIiLCJlbWFpbCI6Im93bmVyQGV4YW1wbGUuY29tIn0.RshmTvheIlOjoPyjIdiu22mDJwKpw_BPv58ttGC3CQbjACP2BiugA0TmwspMCREQCA8SepRJbR4G_wJtwM7xP1zaiADZS7M0Z27c5rCgzC-sSUhAXC2cmu0c2jyd4V9Y3SJJvC_S7xEKU6pvaFiYpBsOd5IoLHv4luKcHHFUXozxEEfkX6R0WVNYjAax_VX91BdQwXD10Nr79rAsgMLs5rwNC1qwIpx7G-9wuHDVxTtUXZafe7OTqD5eZc2uj8oLRiSUo5G4a2JLqQybfDA95mYF1lcgKF21V3Cd2L6xd882k0nfRM2dLd7u4RKksNNBcDfM5Vq9FsHcE7cboZPyOQ
 
 {
-  "name": "Pasta Carbonara",
+  "name": "Pasta Carbo",
   "description": "Creamy pasta with bacon",
   "price": 12.50,
   "preparationTime": 15,
   "porties": 1,
   "category": "MAINDISH",
-  "tag": "SPICY"
+  "tags": [
+    {
+      "id": 1,
+      "name": "CLASSIC"
+    }
+  ]
 }
+
 
 ### PUBLISH DRAFT DISH
 POST http://localhost:8080/api/dishes/drafts/dd111111-0000-0000-0000-000000000001/publish
 Content-Type: application/json
 Accept: application/json
-
-{
-  "name": "Pasta Carbonara",
-  "description": "Creamy pasta with bacon",
-  "price": 12.50,
-  "preparationTime": 15,
-  "category": "MAINDISH",
-  "tag": "SPICY",
-  "availability": "AVAILABLE",
-  "publishedTime": "2025-09-29T14:35:12"
-}
 
 
 ### UPDATE DISH AVAILABILITY

@@ -1,12 +1,11 @@
 package be.kdg.sa.restaurantservice.infrastructure.dishDraft.jpa;
 
 import be.kdg.sa.restaurantservice.domain.dish.Category;
-import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
 import be.kdg.sa.restaurantservice.domain.dish.DishId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
-import be.kdg.sa.restaurantservice.infrastructure.dish.jpa.JpaTagEntity;
+import be.kdg.sa.restaurantservice.infrastructure.tag.jpa.JpaTagEntity;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -21,7 +20,6 @@ public class JpaDishDraftEntity {
 
     @Id
     private UUID id;
-
     private UUID restaurantId;
     private String name;
     private String description;
@@ -31,13 +29,14 @@ public class JpaDishDraftEntity {
     @Enumerated(EnumType.STRING)
     private Category category;
 
-    @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "dish_draft_tags",
             joinColumns = @JoinColumn(name = "dish_draft_id"),
             inverseJoinColumns = @JoinColumn(name = "tag_id")
     )
     private List<JpaTagEntity> tags = new ArrayList<>();
+
 
     private LocalDateTime madeTime = LocalDateTime.now();
     private LocalDateTime lastUpdated;
@@ -46,19 +45,20 @@ public class JpaDishDraftEntity {
     private LocalDateTime scheduledPublishTime;
 
     protected JpaDishDraftEntity() {}
-
-    public JpaDishDraftEntity(UUID id,
-                              UUID restaurantId,
-                              String name,
-                              String description,
-                              BigDecimal price,
-                              Integer preparationTime,
-                              Category category,
-                              List<JpaTagEntity> tags,
-                              LocalDateTime madeTime,
-                              LocalDateTime lastUpdated,
-                              UUID originalDishId,
-                              LocalDateTime scheduledPublishTime) {
+    public JpaDishDraftEntity(
+            UUID id,
+            UUID restaurantId,
+            String name,
+            String description,
+            BigDecimal price,
+            Integer preparationTime,
+            Category category,
+            List<JpaTagEntity> tags,
+            LocalDateTime madeTime,
+            LocalDateTime lastUpdated,
+            UUID originalDishId,
+            LocalDateTime scheduledPublishTime
+    ) {
         this.id = id;
         this.restaurantId = restaurantId;
         this.name = name;
@@ -73,22 +73,20 @@ public class JpaDishDraftEntity {
         this.scheduledPublishTime = scheduledPublishTime;
     }
 
-    public static JpaDishDraftEntity fromDomain(DishDraft dishDraft) {
+    public static JpaDishDraftEntity fromDomain(DishDraft draft) {
         return new JpaDishDraftEntity(
-                dishDraft.getId().id(),
-                dishDraft.getRestaurantId().id(),
-                dishDraft.getName(),
-                dishDraft.getDescription(),
-                dishDraft.getPrice(),
-                dishDraft.getPreparationTime(),
-                dishDraft.getCategory(),
-                dishDraft.getTags().stream()
-                        .map(JpaTagEntity::fromDomain)
-                        .toList(),
-                dishDraft.getMadeTime(),
-                dishDraft.getLastUpdated(),
-                dishDraft.getOriginalDishId() != null ? dishDraft.getOriginalDishId().id() : null,
-                dishDraft.getScheduledPublishTime()
+                draft.getId().id(),
+                draft.getRestaurantId().id(),
+                draft.getName(),
+                draft.getDescription(),
+                draft.getPrice(),
+                draft.getPreparationTime(),
+                draft.getCategory(),
+                draft.getTags().stream().map(JpaTagEntity::fromDomain).toList(),
+                draft.getMadeTime(),
+                draft.getLastUpdated(),
+                draft.getOriginalDishId() != null ? draft.getOriginalDishId().id() : null,
+                draft.getScheduledPublishTime()
         );
     }
 
@@ -101,13 +99,15 @@ public class JpaDishDraftEntity {
                 price,
                 preparationTime,
                 category,
-                tags.stream()
-                        .map(JpaTagEntity::toDomain)
-                        .toList(),
+                tags.stream().map(JpaTagEntity::toDomain).toList(),
                 madeTime,
                 lastUpdated,
                 originalDishId != null ? new DishId(originalDishId) : null,
                 scheduledPublishTime
         );
+    }
+
+    public void setTags(List<JpaTagEntity> tags) {
+        this.tags = tags;
     }
 }

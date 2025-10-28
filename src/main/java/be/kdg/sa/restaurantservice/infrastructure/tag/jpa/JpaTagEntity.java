@@ -1,5 +1,4 @@
-package be.kdg.sa.restaurantservice.infrastructure.dish.jpa;
-
+package be.kdg.sa.restaurantservice.infrastructure.tag.jpa;
 
 import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import jakarta.persistence.*;
@@ -27,5 +26,12 @@ public class JpaTagEntity {
     public Tag toDomain() {
         return new Tag(id, name);
     }
-}
 
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+}

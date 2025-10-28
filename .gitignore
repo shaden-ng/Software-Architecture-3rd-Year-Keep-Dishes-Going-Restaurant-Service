@@ -39,3 +39,4 @@ out/
 /infrastructure/idp_mysql_data/
 /infrastructure/postgresql/
 /infrastructure/rabbitmq/
+/src/main/java/be/kdg/sa/restaurantservice/http-client.private.env.json
