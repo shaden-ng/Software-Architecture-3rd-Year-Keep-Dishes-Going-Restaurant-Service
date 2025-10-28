@@ -6,26 +6,28 @@ import be.kdg.sa.restaurantservice.domain.dish.DishRepository;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.infrastructure.dish.jpa.JpaDishEntity;
 import be.kdg.sa.restaurantservice.infrastructure.dish.jpa.JpaDishRepository;
+import be.kdg.sa.restaurantservice.infrastructure.menu.jpa.JpaMenuRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class DbDishRepository implements DishRepository {
     private final JpaDishRepository jpaDishRepository;
+    private final JpaMenuRepository jpaMenuRepository;
 
-    public DbDishRepository(JpaDishRepository jpadishRepository) {
-        this.jpaDishRepository = jpadishRepository;
+    public DbDishRepository(JpaDishRepository jpaDishRepository,
+                            JpaMenuRepository jpaMenuRepository) {
+        this.jpaDishRepository = jpaDishRepository;
+        this.jpaMenuRepository = jpaMenuRepository;
     }
 
     @Override
-    public Dish AddDish(Dish dish) {
-
-        JpaDishEntity jpadishEntity = JpaDishEntity.fromDomain(dish);
-
-        this.jpaDishRepository.save(jpadishEntity);
-
+    public Dish addDish(Dish dish) {
+        JpaDishEntity jpaDishEntity = JpaDishEntity.fromDomain(dish);
+        this.jpaDishRepository.save(jpaDishEntity);
         return dish;
     }
 
@@ -47,7 +49,25 @@ public class DbDishRepository implements DishRepository {
     public Dish saveDish(Dish dish) {
         return jpaDishRepository.save(JpaDishEntity.fromDomain(dish)).toDomain();
     }
+
+    @Override
+    public List<Dish> getDishesByMenuId(UUID menuId) {
+        return jpaMenuRepository.findById(menuId)
+                .map(menu -> menu.getDishIds()) // returns List<UUID>
+                .map(dishIds -> dishIds.stream()
+                        .map(dishId -> jpaDishRepository.findById(dishId)
+                                .map(JpaDishEntity::toDomain)
+                                .orElseThrow(() -> new IllegalStateException(
+                                        "Dish not found for id: " + dishId))
+                        )
+                        .toList()
+                )
+                .orElseThrow(() -> new IllegalStateException("Menu not found with id: " + menuId));
+    }
+
+
 }
+
 
 
 

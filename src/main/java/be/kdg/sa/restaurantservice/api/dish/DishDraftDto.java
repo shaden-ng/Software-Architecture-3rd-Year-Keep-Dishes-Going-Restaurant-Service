@@ -5,6 +5,7 @@ import be.kdg.sa.restaurantservice.domain.dish.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public record DishDraftDto(
         String name,
@@ -12,7 +13,7 @@ public record DishDraftDto(
         BigDecimal price,
         Integer preparationTime,
         Category category,
-        Tag tag
+        List<Tag> tags
 ) {
 
     public static DishDraftDto fromDomain(DishDraft dishDraft) {
@@ -22,7 +23,7 @@ public record DishDraftDto(
                 dishDraft.getPrice(),
                 dishDraft.getPreparationTime(),
                 dishDraft.getCategory(),
-                dishDraft.getTag()
+                dishDraft.getTags()
         );
     }
 }

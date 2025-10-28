@@ -12,6 +12,8 @@ import org.jmolecules.ddd.annotation.Entity;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -25,7 +27,7 @@ public class DishDraft {
     private BigDecimal price;
     private Integer preparationTime;
     private Category category;
-    private Tag tag;
+    private List<Tag> tags = new ArrayList<>();
     private LocalDateTime madeTime;
     @Setter
     private LocalDateTime lastUpdated;
@@ -43,11 +45,16 @@ public class DishDraft {
                 this.price,
                 this.preparationTime,
                 this.category,
-                this.tag,
+                new ArrayList<>(this.tags),
                 this.madeTime,
                 LocalDateTime.now(),
                 this.originalDishId,
                 publishTime
         );
 }
+
+    public boolean hasOriginalDish() {
+        return this.originalDishId != null;
+    }
+
 }
