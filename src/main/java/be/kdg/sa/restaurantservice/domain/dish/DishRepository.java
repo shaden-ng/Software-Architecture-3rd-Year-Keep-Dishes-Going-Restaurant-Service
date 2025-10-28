@@ -16,5 +16,6 @@ public interface DishRepository {
     Dish saveDish(Dish dish);
 
     List<Dish> getDishesByMenuId(UUID menuId);
-}
 
+    Optional<Dish> getDishByRestaurantIdAndName(RestaurantId restaurantId, String dishName);
+}

@@ -80,4 +80,11 @@ public class DishController {
 
         return ResponseEntity.ok(dishes);
     }
+
+    @GetMapping("/restaurant/{id}/dish/{dishName}")
+    public ResponseEntity<DishDto> getDishByRestaurantIdAndName(@PathVariable UUID id, @PathVariable String dishName){
+        final RestaurantId restaurantId = new RestaurantId(id);
+        DishDto dish = DishDto.fromDomain(dishService.getDishByRestaurantIdAndName(restaurantId, dishName));
+        return ResponseEntity.ok(dish);
+    }
 }

@@ -87,9 +87,9 @@ public class RestaurantController {
     }
 
     @PatchMapping("/{id}")
-    public RestaurantDto updateOpenStatusNow(@PathVariable UUID id, @RequestBody UpdateStatusDto updateStatusDto) {
+    public RestaurantDto updateOpenStatusNow(@PathVariable UUID id) {
         RestaurantId restaurantId = new RestaurantId(id);
-        Restaurant restaurant = restaurantService.updateOpenStatusNow(restaurantId, updateStatusDto.status());
+        Restaurant restaurant = restaurantService.updateOpenStatusNow(restaurantId);
         return RestaurantDto.fromDomain(restaurant);
     }
 }

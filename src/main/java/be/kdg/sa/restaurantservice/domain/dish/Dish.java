@@ -5,7 +5,6 @@ import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
 import org.jmolecules.ddd.annotation.Entity;
 
 import java.math.BigDecimal;
@@ -26,7 +25,6 @@ public class Dish {
     private int preparationTime;
     private Category category;
     private List<Tag> tags = new ArrayList<>();
-    @Setter
     private DishAvailability availability;
     private LocalDateTime publishedTime;
 
@@ -38,5 +36,9 @@ public class Dish {
         this.category = draft.getCategory();
         this.tags.addAll(draft.getTags());
         this.publishedTime = LocalDateTime.now();
+    }
+
+    public void updateDishAvailability(DishAvailability availability){
+        this.availability = availability;
     }
 }

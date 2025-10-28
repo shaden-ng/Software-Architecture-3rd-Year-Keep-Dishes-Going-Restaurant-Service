@@ -82,4 +82,9 @@ public class DbDishRepository implements DishRepository {
                 )
                 .orElseThrow(() -> new IllegalStateException("Menu not found with id: " + menuId));
     }
+
+    @Override
+    public Optional<Dish> getDishByRestaurantIdAndName(RestaurantId restaurantId, String dishName) {
+        return jpaDishRepository.findByRestaurantIdAndName(restaurantId.id(), dishName);
+    }
 }

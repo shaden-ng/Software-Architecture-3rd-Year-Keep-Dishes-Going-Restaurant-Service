@@ -7,9 +7,6 @@ import be.kdg.sa.restaurantservice.domain.owner.OwnerId;
 import be.kdg.sa.restaurantservice.domain.restaurant.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.DayOfWeek;
-import java.time.LocalTime;
 import java.util.*;
 
 @Service
@@ -84,10 +81,10 @@ public class RestaurantService {
         return dbRestaurantRepository.getRestaurant(id).orElseThrow(() -> new NotFoundException("Restaurant Not Found with id:" + id));
     }
 
-    public Restaurant updateOpenStatusNow(final RestaurantId restaurantId, boolean status) {
-        Restaurant oldRestaurant = getRestaurant(restaurantId);
-        oldRestaurant.setStatus(status);
-        return dbRestaurantRepository.save(oldRestaurant);
+    public Restaurant updateOpenStatusNow(final RestaurantId restaurantId) {
+        Restaurant restaurant = getRestaurant(restaurantId);
+        restaurant.openRestaurant();
+        return dbRestaurantRepository.save(restaurant);
     }
 
     public Restaurant save(Restaurant restaurant) {

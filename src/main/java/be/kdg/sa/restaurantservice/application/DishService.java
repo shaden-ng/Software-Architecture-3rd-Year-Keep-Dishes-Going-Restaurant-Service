@@ -67,7 +67,7 @@ public class DishService {
 
     public DishDraft scheduleDraftPublish(DishDraftId id, LocalDateTime publishTime) {
         DishDraft draft = dishDraftRepository.getDishDraft(id)
-                .orElseThrow(() -> new NotFoundException("Draft not found: " + id));
+                .orElseThrow(() -> new NotFoundException("Draft not found with id: " + id));
 
         DishDraft updated = draft.withScheduledPublishTime(publishTime);
         return dishDraftRepository.addDishDraft(updated);
@@ -111,22 +111,26 @@ public class DishService {
         return dishDraftRepository.findAllScheduledBefore(time);
     }
 
-    public Restaurant updatePriceCategory(final RestaurantId restaurantId) {
+    public void updatePriceCategory(final RestaurantId restaurantId) {
         Restaurant restaurant = restaurantService.getRestaurant(restaurantId);
         List<Dish> dishes = dishRepository.getDishesByRestaurantId(restaurantId);
         String category = priceCriteriaContext.calculatePriceCategory(dishes);
-        restaurant.setPriceCategory(category);
-        return restaurantService.save(restaurant);
+        restaurant.updatePriceCategory(category);
+        restaurantService.save(restaurant);
     }
 
     public Dish updateAvailability(DishId dishId, DishAvailability dishAvailability) {
         Dish dish = dishRepository.getDishById(dishId)
                 .orElseThrow(() -> new NotFoundException("Dish Not Found with id:" + dishId));
-        dish.setAvailability(dishAvailability);
+        dish.updateDishAvailability(dishAvailability);
         return dishRepository.saveDish(dish);
     }
 
     public List<Dish> getDishesByRestaurantId(final RestaurantId restaurantId) {
         return dishRepository.getDishesByRestaurantId(restaurantId);
+    }
+
+    public Dish getDishByRestaurantIdAndName(RestaurantId restaurantId, String dishName) {
+        return dishRepository.getDishByRestaurantIdAndName(restaurantId, dishName).orElseThrow(() -> new NotFoundException("Dish not found with Name: " + dishName));
     }
 }

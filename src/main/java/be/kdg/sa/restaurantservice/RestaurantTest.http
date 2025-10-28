@@ -1,38 +1,41 @@
+### GET ACCESS TOKEN
+POST http://localhost:8180/realms/keepdishesgoing/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id=restaurantservice&client_secret={{MY_CLIENT_SECRET}}&username=owner&password=owner&grant_type=password&scope=openid
+
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
 ### ADD NEW OWNER
 POST http://localhost:8080/api/owners
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "name": "Abir Belhadj",
   "email": "abir@kdg.be"
 }
 
-### GET 1 OWNER
-GET http://localhost:8080/api/owners/11111111-1111-1111-1111-111111111111
-Accept: application/json
+> {%
+    client.global.set("owner_id", response.body.id);
+%}
 
-#"dishes": [
-#    {
-#      "id": "11111111-2222-3333-4444-555555555555",
-#      "name": "Big Mac",
-#      "description": "Classic burger with double beef patty, lettuce, cheese, pickles, and special sauce.",
-#      "price": 8.99,
-#      "preparationTime": 10,
-#      "category": "MAINDISH",
-#      "tag": "CLASSIC",
-#      "availability": "AVAILABLE",
-#      "publishedTime": "2025-10-06T12:00:00"
-#    }
-#  ]
+### GET 1 OWNER
+GET http://localhost:8080/api/owners/{{owner_id}}
+Accept: application/json
+Authorization: Bearer {{access_token}}
 
 ### ADD NEW RESTAURANT
 POST http://localhost:8080/api/restaurants
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer {{access_token}}
 
 {
-  "ownerId": "957d6cc8-3960-4162-8b18-bc9ae20ff14b",
+  "ownerId": "{{owner_id}}",
   "name": "Mc Donalds",
   "street": "Kerkhoflei",
   "number": "27",
@@ -51,55 +54,64 @@ Accept: application/json
   "type": "FAST_FOOD"
 }
 
+> {%
+    client.global.set("restaurant_id", response.body.id);
+%}
+
 ### GET ALL RESTAURANTS
 GET http://localhost:8080/api/restaurants
 Accept: application/json
+Authorization: Bearer {{access_token}}
 
 ### GET 1 RESTAURANT
-GET http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000005
+GET http://localhost:8080/api/restaurants/{{restaurant_id}}
 Accept: application/json
+Authorization: Bearer {{access_token}}
 
 ### UPDATE RESTAURANT STATUS
-PATCH http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000001
+PATCH http://localhost:8080/api/restaurants/{{restaurant_id}}
 Content-Type: application/json
-
-{
-  "status": false
-}
-
+Authorization: Bearer {{access_token}}
 
 ### ADD DRAFT DISH
 POST http://localhost:8080/api/dishes/drafts/a1111111-0000-0000-0000-000000000005
 Content-Type: application/json
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJKMVBNWDR5TUd1NzJ3VTVWWFppaENaRk1LNGVORzJMbGtmQU96RXJhS0ZzIn0.eyJleHAiOjE3NjE2ODA2MjQsImlhdCI6MTc2MTY4MDMyNCwianRpIjoib25ydHJvOjQ1NTgwYmJmLWU4MjktYWExZS03NGNmLTIyYjEwMTk4NGQ1MCIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODE4MC9yZWFsbXMva2VlcGRpc2hlc2dvaW5nIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImM2N2M5Y2UyLTU2NWUtNDQzYi1iMDY3LTBiMTdmMzUyYTlmZiIsInR5cCI6IkJlYXJlciIsImF6cCI6InJlc3RhdXJhbnRzZXJ2aWNlIiwic2lkIjoiOWQ1NWJkYjAtMzU5Ni00ODQzLWFlMGUtMGRlNWFhMGUxNjlhIiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyJodHRwOi8vbG9jYWxob3N0OjgwODAiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm93bmVyIiwiZGVmYXVsdC1yb2xlcy1rZWVwZGlzaGVzZ29pbmciLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJvcGVuaWQgZW1haWwgcHJvZmlsZSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJuYW1lIjoib3duZXIgb3duZXIiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJvd25lciIsImdpdmVuX25hbWUiOiJvd25lciIsImZhbWlseV9uYW1lIjoib3duZXIiLCJlbWFpbCI6Im93bmVyQGV4YW1wbGUuY29tIn0.RshmTvheIlOjoPyjIdiu22mDJwKpw_BPv58ttGC3CQbjACP2BiugA0TmwspMCREQCA8SepRJbR4G_wJtwM7xP1zaiADZS7M0Z27c5rCgzC-sSUhAXC2cmu0c2jyd4V9Y3SJJvC_S7xEKU6pvaFiYpBsOd5IoLHv4luKcHHFUXozxEEfkX6R0WVNYjAax_VX91BdQwXD10Nr79rAsgMLs5rwNC1qwIpx7G-9wuHDVxTtUXZafe7OTqD5eZc2uj8oLRiSUo5G4a2JLqQybfDA95mYF1lcgKF21V3Cd2L6xd882k0nfRM2dLd7u4RKksNNBcDfM5Vq9FsHcE7cboZPyOQ
+Authorization: Bearer {{access_token}}
 
 {
-  "name": "Pasta Carbo",
+  "name": "Pasta Carbonara",
   "description": "Creamy pasta with bacon",
   "price": 12.50,
   "preparationTime": 15,
   "porties": 1,
   "category": "MAINDISH",
-  "tags": [
-    {
-      "id": 1,
-      "name": "CLASSIC"
-    }
-  ]
+  "tag": "SPICY"
 }
-
 
 ### PUBLISH DRAFT DISH
 POST http://localhost:8080/api/dishes/drafts/dd111111-0000-0000-0000-000000000001/publish
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "Pasta Carbonara",
+  "description": "Creamy pasta with bacon",
+  "price": 12.50,
+  "preparationTime": 15,
+  "category": "MAINDISH",
+  "tag": "SPICY",
+  "availability": "AVAILABLE",
+  "publishedTime": "2025-09-29T14:35:12"
+}
 
 
 ### UPDATE DISH AVAILABILITY
 PATCH http://localhost:8080/api/dishes/D1111111-0000-0000-0000-000000000001
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
-  "availability": "OUT_OF_STOCK"
+  "availability": "AVAILABLE"
 }

@@ -7,7 +7,6 @@ import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
 import org.jmolecules.ddd.annotation.Entity;
 
 import java.math.BigDecimal;
@@ -29,7 +28,6 @@ public class DishDraft {
     private Category category;
     private List<Tag> tags = new ArrayList<>();
     private LocalDateTime madeTime;
-    @Setter
     private LocalDateTime lastUpdated;
     private DishId originalDishId;
     private LocalDateTime scheduledPublishTime;

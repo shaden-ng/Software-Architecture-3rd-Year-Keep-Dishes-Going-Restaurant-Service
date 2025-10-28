@@ -1,6 +1,5 @@
 package be.kdg.sa.restaurantservice.config;
 
-import ch.qos.logback.classic.pattern.MessageConverter;
 import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;

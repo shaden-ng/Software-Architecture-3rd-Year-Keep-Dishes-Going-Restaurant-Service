@@ -4,7 +4,7 @@
 POST http://localhost:8180/realms/keepdishesgoing/protocol/openid-connect/token
 Content-Type: application/x-www-form-urlencoded
 
-client_id=restaurantservice&client_secret=ShtlpQdqQ0e3mMI22fh1NbC60a6wWZwE&username=owner&password=owner&grant_type=password&scope=openid
+client_id=restaurantservice&client_secret=fw9caruzHcAAoSM0jn8A4E61N3woodL0&username=owner&password=owner&grant_type=password&scope=openid
 
 > {%
     client.global.set("access_token", response.body.access_token);

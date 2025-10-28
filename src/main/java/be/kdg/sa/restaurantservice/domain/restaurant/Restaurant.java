@@ -26,20 +26,12 @@ public class Restaurant {
     @ElementCollection
     private List<OpeningHour> openingHours;
     private String logo;
-    @Setter
     private boolean status;
     private boolean approved;
-
-    @Setter
     private Owner owner;
-
     private RestaurantType type;
-
-    @Setter
     private String priceCategory;
-
     private List<Dish> dishes;
-
     private List<DishDraft> drafts;
 
     // Only for adding a restaurant!
@@ -61,5 +53,13 @@ public class Restaurant {
         this.drafts = new ArrayList<>();
         this.dishes = new ArrayList<>();
         this.priceCategory = "Unknown";
+    }
+
+    public void openRestaurant(){
+        this.status = !status;
+    }
+
+    public void updatePriceCategory(String priceCategory){
+        this.priceCategory = priceCategory;
     }
 }
