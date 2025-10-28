@@ -5,7 +5,6 @@ import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
 import org.jmolecules.ddd.annotation.Entity;
 
 import java.math.BigDecimal;
