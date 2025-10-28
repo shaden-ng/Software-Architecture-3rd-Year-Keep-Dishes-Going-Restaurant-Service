@@ -36,6 +36,7 @@ VALUES
 /*
  Restaurant Opening Hours
 */
+
 INSERT INTO restaurant_opening_hours (restaurant_id, day, open, close)
 VALUES
 -- Jollibee
