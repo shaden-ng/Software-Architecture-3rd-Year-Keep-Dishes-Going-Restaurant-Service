@@ -17,19 +17,19 @@ import java.util.UUID;
 public class DbDishRepository implements DishRepository {
 
     private final JpaDishRepository jpaDishRepository;
-    private final DbTagRepository tagRepository;
+    private final DbTagRepository dbTagRepository;
     private final JpaMenuRepository jpaMenuRepository;
 
-    public DbDishRepository(JpaDishRepository jpaDishRepository, DbTagRepository tagRepository, JpaMenuRepository jpaMenuRepository) {
+    public DbDishRepository(JpaDishRepository jpaDishRepository, DbTagRepository dbTagRepository, JpaMenuRepository jpaMenuRepository) {
         this.jpaDishRepository = jpaDishRepository;
-        this.tagRepository = tagRepository;
+        this.dbTagRepository = dbTagRepository;
         this.jpaMenuRepository = jpaMenuRepository;
     }
 
     @Override
     public Dish addDish(Dish dish) {
         List<JpaTagEntity> resolvedTags = dish.getTags().stream()
-                .map(tagRepository::resolveTag)
+                .map(dbTagRepository::resolveTag)
                 .distinct()
                 .toList();
 
@@ -58,7 +58,7 @@ public class DbDishRepository implements DishRepository {
     @Override
     public Dish saveDish(Dish dish) {
         List<JpaTagEntity> resolvedTags = dish.getTags().stream()
-                .map(tagRepository::resolveTag)
+                .map(dbTagRepository::resolveTag)
                 .distinct()
                 .toList();
 
