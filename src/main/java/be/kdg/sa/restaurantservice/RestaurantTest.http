@@ -19,24 +19,14 @@ Authorization: Bearer {{access_token}}
   "email": "abir@kdg.be"
 }
 
+> {%
+    client.global.set("owner_id", response.body.id);
+%}
+
 ### GET 1 OWNER
-GET http://localhost:8080/api/owners/11111111-1111-1111-1111-111111111111
+GET http://localhost:8080/api/owners/{{owner_id}}
 Accept: application/json
 Authorization: Bearer {{access_token}}
-
-#"dishes": [
-#    {
-#      "id": "11111111-2222-3333-4444-555555555555",
-#      "name": "Big Mac",
-#      "description": "Classic burger with double beef patty, lettuce, cheese, pickles, and special sauce.",
-#      "price": 8.99,
-#      "preparationTime": 10,
-#      "category": "MAINDISH",
-#      "tag": "CLASSIC",
-#      "availability": "AVAILABLE",
-#      "publishedTime": "2025-10-06T12:00:00"
-#    }
-#  ]
 
 ### ADD NEW RESTAURANT
 POST http://localhost:8080/api/restaurants
@@ -45,7 +35,7 @@ Accept: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "ownerId": "86a98c0e-7979-4a7b-9add-0a44c19891d3",
+  "ownerId": "{{owner_id}}",
   "name": "Mc Donalds",
   "street": "Kerkhoflei",
   "number": "27",
@@ -64,19 +54,22 @@ Authorization: Bearer {{access_token}}
   "type": "FAST_FOOD"
 }
 
+> {%
+    client.global.set("restaurant_id", response.body.id);
+%}
+
 ### GET ALL RESTAURANTS
 GET http://localhost:8080/api/restaurants
 Accept: application/json
 Authorization: Bearer {{access_token}}
 
-
 ### GET 1 RESTAURANT
-GET http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000005
+GET http://localhost:8080/api/restaurants/{{restaurant_id}}
 Accept: application/json
 Authorization: Bearer {{access_token}}
 
 ### UPDATE RESTAURANT STATUS
-PATCH http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000001
+PATCH http://localhost:8080/api/restaurants/{{restaurant_id}}
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
