@@ -24,7 +24,6 @@ public class Dish {
     private int preparationTime;
     private Category category;
     private Tag tag;
-    @Setter
     private DishAvailability availability;
     private LocalDateTime publishedTime;
 
@@ -36,5 +35,9 @@ public class Dish {
         this.category = draft.getCategory();
         this.tag = draft.getTag();
         this.publishedTime = LocalDateTime.now();
+    }
+
+    public void updateDishAvailability(DishAvailability availability){
+        this.availability = availability;
     }
 }

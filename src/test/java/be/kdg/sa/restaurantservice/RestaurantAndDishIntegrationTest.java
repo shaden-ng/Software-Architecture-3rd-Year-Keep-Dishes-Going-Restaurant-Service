@@ -104,7 +104,7 @@ class RestaurantAndDishIntegrationTest {
         Restaurant restaurant = restaurantService.getRestaurant(new RestaurantId(restaurantId));
         assertTrue(restaurant.isStatus());
 
-        restaurantService.updateOpenStatusNow(new RestaurantId(restaurantId), false);
+        restaurantService.updateOpenStatusNow(new RestaurantId(restaurantId)); //TODO refactored, should check if correct
 
         Restaurant updated = restaurantService.getRestaurant(new RestaurantId(restaurantId));
         assertFalse(updated.isStatus());

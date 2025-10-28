@@ -27,7 +27,6 @@ public class DishDraft {
     private Category category;
     private Tag tag;
     private LocalDateTime madeTime;
-    @Setter
     private LocalDateTime lastUpdated;
     private DishId originalDishId;
     private LocalDateTime scheduledPublishTime;

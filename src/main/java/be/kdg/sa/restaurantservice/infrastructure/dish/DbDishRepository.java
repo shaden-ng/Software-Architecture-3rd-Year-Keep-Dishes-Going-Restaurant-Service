@@ -47,6 +47,11 @@ public class DbDishRepository implements DishRepository {
     public Dish saveDish(Dish dish) {
         return jpaDishRepository.save(JpaDishEntity.fromDomain(dish)).toDomain();
     }
+
+    @Override
+    public Optional<Dish> getDishByRestaurantIdAndName(RestaurantId restaurantId, String dishName) {
+        return jpaDishRepository.findByRestaurantIdAndName(restaurantId.id(), dishName);
+    }
 }
 
 

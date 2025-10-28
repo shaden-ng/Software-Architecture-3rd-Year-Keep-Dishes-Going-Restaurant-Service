@@ -1,7 +1,18 @@
+### GET ACCESS TOKEN
+POST http://localhost:8180/realms/keepdishesgoing/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id=restaurantservice&client_secret=fw9caruzHcAAoSM0jn8A4E61N3woodL0&username=owner&password=owner&grant_type=password&scope=openid
+
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
 ### ADD NEW OWNER
 POST http://localhost:8080/api/owners
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "name": "Abir Belhadj",
@@ -11,6 +22,7 @@ Accept: application/json
 ### GET 1 OWNER
 GET http://localhost:8080/api/owners/11111111-1111-1111-1111-111111111111
 Accept: application/json
+Authorization: Bearer {{access_token}}
 
 #"dishes": [
 #    {
@@ -30,9 +42,10 @@ Accept: application/json
 POST http://localhost:8080/api/restaurants
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer {{access_token}}
 
 {
-  "ownerId": "957d6cc8-3960-4162-8b18-bc9ae20ff14b",
+  "ownerId": "86a98c0e-7979-4a7b-9add-0a44c19891d3",
   "name": "Mc Donalds",
   "street": "Kerkhoflei",
   "number": "27",
@@ -54,24 +67,24 @@ Accept: application/json
 ### GET ALL RESTAURANTS
 GET http://localhost:8080/api/restaurants
 Accept: application/json
+Authorization: Bearer {{access_token}}
+
 
 ### GET 1 RESTAURANT
 GET http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000005
 Accept: application/json
+Authorization: Bearer {{access_token}}
 
 ### UPDATE RESTAURANT STATUS
 PATCH http://localhost:8080/api/restaurants/a1111111-0000-0000-0000-000000000001
 Content-Type: application/json
-
-{
-  "status": false
-}
-
+Authorization: Bearer {{access_token}}
 
 ### ADD DRAFT DISH
 POST http://localhost:8080/api/dishes/drafts/a1111111-0000-0000-0000-000000000005
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "name": "Pasta Carbonara",
@@ -87,6 +100,7 @@ Accept: application/json
 POST http://localhost:8080/api/dishes/drafts/dd111111-0000-0000-0000-000000000001/publish
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "name": "Pasta Carbonara",
@@ -103,7 +117,8 @@ Accept: application/json
 ### UPDATE DISH AVAILABILITY
 PATCH http://localhost:8080/api/dishes/D1111111-0000-0000-0000-000000000001
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
-  "availability": "OUT_OF_STOCK"
+  "availability": "AVAILABLE"
 }
