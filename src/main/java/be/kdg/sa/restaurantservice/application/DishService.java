@@ -6,7 +6,6 @@ import be.kdg.sa.restaurantservice.domain.dishDraft.*;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.priceCategory.PriceCriteriaContext;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,7 +39,7 @@ public class DishService {
                                   BigDecimal price,
                                   Integer preparationTime,
                                   Category category,
-                                  Tag tag) {
+                                  List<Tag> tags) {
         RestaurantId rId = new RestaurantId(restaurantId);
         DishDraftId id = new DishDraftId(UUID.randomUUID());
 
@@ -52,14 +51,14 @@ public class DishService {
                 price,
                 preparationTime,
                 category,
-                tag,
+                tags,
                 LocalDateTime.now(),
                 LocalDateTime.now(),
                 null,
                 null
         );
 
-        return dishDraftRepository.AddDishDraft(draft);
+        return dishDraftRepository.addDishDraft(draft);
     }
 
     public List<Dish> getDishesByRestaurant(RestaurantId restaurantId) {
@@ -67,26 +66,19 @@ public class DishService {
     }
 
     public DishDraft scheduleDraftPublish(DishDraftId id, LocalDateTime publishTime) {
-        DishDraft draft = dishDraftRepository.GetDishDraft(id)
+        DishDraft draft = dishDraftRepository.getDishDraft(id)
                 .orElseThrow(() -> new NotFoundException("Draft not found with id: " + id));
 
         DishDraft updated = draft.withScheduledPublishTime(publishTime);
-        return dishDraftRepository.AddDishDraft(updated);
+        return dishDraftRepository.addDishDraft(updated);
     }
 
     public Dish publishDraft(DishDraftId draftId) {
-        DishDraft draft = dishDraftRepository.GetDishDraft(draftId)
+        DishDraft draft = dishDraftRepository.getDishDraft(draftId)
                 .orElseThrow(() -> new NotFoundException("Draft not found with id: " + draftId));
 
-        Restaurant restaurant = restaurantService.getRestaurant(draft.getRestaurantId());
-        List<Dish> currentDishes = dishRepository.getDishesByRestaurantId(restaurant.getId());
-
-        if (currentDishes != null && currentDishes.size() >= 10 && draft.getOriginalDishId() == null) {
-            throw new IllegalStateException("Cannot publish more than 10 dishes for this restaurant.");
-        }
-
         Dish dish;
-        if (draft.getOriginalDishId() != null) {
+        if (draft.hasOriginalDish()) {
             dish = dishRepository.getDishById(draft.getOriginalDishId())
                     .orElseThrow(() -> new NotFoundException("Original dish not found"));
             dish.updateFromDraft(draft);
@@ -101,25 +93,22 @@ public class DishService {
                     draft.getPrice(),
                     draft.getPreparationTime(),
                     draft.getCategory(),
-                    draft.getTag(),
+                    draft.getTags(),
                     DishAvailability.AVAILABLE,
                     LocalDateTime.now()
             );
-            dishRepository.AddDish(dish);
+            dishRepository.addDish(dish);
         }
 
         draft.markUpdated();
-        dishDraftRepository.AddDishDraft(draft);
+        dishDraftRepository.addDishDraft(draft);
         updatePriceCategory(dish.getRestaurantId());
         return dish;
     }
 
-    @Scheduled(fixedRate = 60000)
-    public void publishScheduledDrafts() {
-        List<DishDraft> draftsToPublish = dishDraftRepository.findAllScheduledBefore(LocalDateTime.now());
-        for (DishDraft draft : draftsToPublish) {
-            publishDraft(draft.getId());
-        }
+
+    public List<DishDraft> getScheduledDraftsBefore(LocalDateTime time) {
+        return dishDraftRepository.findAllScheduledBefore(time);
     }
 
     public void updatePriceCategory(final RestaurantId restaurantId) {

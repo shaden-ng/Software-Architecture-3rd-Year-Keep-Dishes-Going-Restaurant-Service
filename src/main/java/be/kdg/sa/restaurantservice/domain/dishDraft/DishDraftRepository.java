@@ -8,8 +8,8 @@ import java.util.Optional;
 
 @Repository
 public interface DishDraftRepository {
-    Optional<DishDraft> GetDishDraft(DishDraftId id);
+    Optional<DishDraft> getDishDraft(DishDraftId id);
 
-    DishDraft AddDishDraft(DishDraft dishDraft);
+    DishDraft addDishDraft(DishDraft dishDraft);
     List<DishDraft> findAllScheduledBefore(LocalDateTime dateTime);
 }

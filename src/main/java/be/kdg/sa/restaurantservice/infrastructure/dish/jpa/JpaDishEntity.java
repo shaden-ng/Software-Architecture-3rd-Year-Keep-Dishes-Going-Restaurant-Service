@@ -6,6 +6,8 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -22,8 +24,13 @@ public class  JpaDishEntity {
     @Enumerated(EnumType.STRING)
     private Category category;
 
-    @Enumerated(EnumType.STRING)
-    private Tag tag;
+    @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "dish_tags",
+            joinColumns = @JoinColumn(name = "dish_id"),
+            inverseJoinColumns = @JoinColumn(name = "tag_id")
+    )
+    private List<JpaTagEntity> tags = new ArrayList<>();
 
     @Enumerated(value = EnumType.STRING)
     private DishAvailability availability;
@@ -33,8 +40,9 @@ public class  JpaDishEntity {
     protected JpaDishEntity() {
     }
 
-    public JpaDishEntity(UUID id, UUID restaurantId, String name, String description, BigDecimal price, Integer preparationTime,
-                         Category category, Tag tag, DishAvailability availability, LocalDateTime publishedTime) {
+    public JpaDishEntity(UUID id, UUID restaurantId, String name, String description, BigDecimal price,
+                         Integer preparationTime, Category category, List<JpaTagEntity> tags,
+                         DishAvailability availability, LocalDateTime publishedTime) {
         this.id = id;
         this.restaurantId = restaurantId;
         this.name = name;
@@ -42,10 +50,11 @@ public class  JpaDishEntity {
         this.price = price;
         this.preparationTime = preparationTime;
         this.category = category;
-        this.tag = tag;
+        this.tags = tags;
         this.availability = availability;
         this.publishedTime = publishedTime;
     }
+
 
 
     public static JpaDishEntity fromDomain(Dish dish) {
@@ -57,9 +66,12 @@ public class  JpaDishEntity {
                 dish.getPrice(),
                 dish.getPreparationTime(),
                 dish.getCategory(),
-                dish.getTag(),
+                dish.getTags().stream()
+                        .map(JpaTagEntity::fromDomain)
+                        .toList(),
                 dish.getAvailability(),
-                dish.getPublishedTime());
+                dish.getPublishedTime()
+        );
     }
 
 
@@ -72,8 +84,12 @@ public class  JpaDishEntity {
                 price,
                 preparationTime,
                 category,
-                tag,
+                tags.stream()
+                        .map(JpaTagEntity::toDomain)
+                        .toList(),
                 availability,
-                publishedTime);
+                publishedTime
+        );
     }
+
 }
