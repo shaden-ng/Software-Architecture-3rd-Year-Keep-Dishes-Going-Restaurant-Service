@@ -55,15 +55,6 @@ public class JpaRestaurantEntity {
     @Enumerated(value = EnumType.STRING)
     private RestaurantType type;
     private String priceCategory;
-
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "restaurantId")
-    private List<JpaDishEntity> dishes;
-
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "restaurantId")
-    private List<JpaDishDraftEntity> drafts;
-
     protected JpaRestaurantEntity() {
     }
 
@@ -82,9 +73,7 @@ public class JpaRestaurantEntity {
             boolean approved,
             JpaOwnerEntity owner,
             RestaurantType type,
-            String priceCategory,
-            List<JpaDishEntity> dishes,
-            List<JpaDishDraftEntity> drafts
+            String priceCategory
     ) {
         this.id = id;
         this.name = name;
@@ -100,20 +89,11 @@ public class JpaRestaurantEntity {
         this.approved = approved;
         this.owner = owner;
         this.type = type;
-        this.dishes = dishes != null ? dishes : new ArrayList<>();
-        this.drafts = drafts != null ? drafts : new ArrayList<>();
         this.priceCategory = priceCategory;
     }
 
 
     public static JpaRestaurantEntity fromDomain(Restaurant restaurant) {
-        List<JpaDishEntity> dishEntities = restaurant.getDishes() != null
-                ? restaurant.getDishes().stream().map(JpaDishEntity::fromDomain).toList()
-                : new ArrayList<>();
-
-        List<JpaDishDraftEntity> draftEntities = restaurant.getDrafts() != null
-                ? restaurant.getDrafts().stream().map(JpaDishDraftEntity::fromDomain).toList()
-                : new ArrayList<>();
 
         List<JpaOpeningHour> jpaOpeningHours = restaurant.getOpeningHours() != null
                 ? restaurant.getOpeningHours().stream()
@@ -136,20 +116,11 @@ public class JpaRestaurantEntity {
                 restaurant.isApproved(),
                 JpaOwnerEntity.fromDomain(restaurant.getOwner()),
                 restaurant.getType(),
-                restaurant.getPriceCategory(),
-                dishEntities,
-                draftEntities
+                restaurant.getPriceCategory()
         );
     }
 
     public Restaurant toDomain() {
-        List<Dish> domainDishes = dishes != null
-                ? dishes.stream().map(JpaDishEntity::toDomain).toList()
-                : new ArrayList<>();
-
-        List<DishDraft> domainDrafts = drafts != null
-                ? drafts.stream().map(JpaDishDraftEntity::toDomain).toList()
-                : new ArrayList<>();
 
         List<be.kdg.sa.restaurantservice.domain.restaurant.OpeningHour> domainOpeningHours = openingHours != null
                 ? openingHours.stream().map(JpaOpeningHour::toDomain).toList()
@@ -170,9 +141,7 @@ public class JpaRestaurantEntity {
                 approved,
                 owner.toDomain(),
                 type,
-                priceCategory,
-                domainDishes,
-                domainDrafts
+                priceCategory
         );
     }
 }

@@ -31,8 +31,7 @@ public class Restaurant {
     private Owner owner;
     private RestaurantType type;
     private String priceCategory;
-    private List<Dish> dishes;
-    private List<DishDraft> drafts;
+
 
     // Only for adding a restaurant!
     public Restaurant(RestaurantId id, String name, String street, String number, String postcode, String city, String country, String contactEmail, List<OpeningHour> openingHours, String logo, boolean status, boolean approved, Owner owner, RestaurantType type) {
@@ -50,8 +49,6 @@ public class Restaurant {
         this.approved = approved;
         this.owner = owner;
         this.type = type;
-        this.drafts = new ArrayList<>();
-        this.dishes = new ArrayList<>();
         this.priceCategory = "Unknown";
     }
 

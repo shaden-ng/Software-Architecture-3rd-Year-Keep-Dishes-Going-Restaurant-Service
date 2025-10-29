@@ -21,9 +21,7 @@ public record RestaurantDto(
         List<OpeningHourDto> openingHours,
         String logo,
         RestaurantType type,
-        String priceCategory,
-        List<DishDto> dishes,
-        List<DishDraftDto> drafts
+        String priceCategory
 ) {
 
     public static RestaurantDto fromDomain(final Restaurant restaurant) {
@@ -48,9 +46,7 @@ public record RestaurantDto(
                 openingHourDtos,
                 restaurant.getLogo(),
                 restaurant.getType(),
-                restaurant.getPriceCategory(),
-                restaurant.getDishes().stream().map(DishDto::fromDomain).collect(Collectors.toList()),
-                restaurant.getDrafts().stream().map(DishDraftDto::fromDomain).collect(Collectors.toList())
+                restaurant.getPriceCategory()
         );
     }
 }
