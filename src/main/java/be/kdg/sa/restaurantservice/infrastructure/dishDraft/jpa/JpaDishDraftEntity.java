@@ -41,7 +41,6 @@ public class JpaDishDraftEntity {
     private LocalDateTime madeTime = LocalDateTime.now();
     private LocalDateTime lastUpdated;
 
-    private UUID originalDishId;
     private LocalDateTime scheduledPublishTime;
 
     protected JpaDishDraftEntity() {}
@@ -56,7 +55,6 @@ public class JpaDishDraftEntity {
             List<JpaTagEntity> tags,
             LocalDateTime madeTime,
             LocalDateTime lastUpdated,
-            UUID originalDishId,
             LocalDateTime scheduledPublishTime
     ) {
         this.id = id;
@@ -69,7 +67,6 @@ public class JpaDishDraftEntity {
         this.tags = tags;
         this.madeTime = madeTime;
         this.lastUpdated = lastUpdated;
-        this.originalDishId = originalDishId;
         this.scheduledPublishTime = scheduledPublishTime;
     }
 
@@ -85,7 +82,6 @@ public class JpaDishDraftEntity {
                 draft.getTags().stream().map(JpaTagEntity::fromDomain).toList(),
                 draft.getMadeTime(),
                 draft.getLastUpdated(),
-                draft.getOriginalDishId() != null ? draft.getOriginalDishId().id() : null,
                 draft.getScheduledPublishTime()
         );
     }
@@ -102,7 +98,6 @@ public class JpaDishDraftEntity {
                 tags.stream().map(JpaTagEntity::toDomain).toList(),
                 madeTime,
                 lastUpdated,
-                originalDishId != null ? new DishId(originalDishId) : null,
                 scheduledPublishTime
         );
     }

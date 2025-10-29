@@ -26,10 +26,9 @@ public class DishDraft {
     private BigDecimal price;
     private Integer preparationTime;
     private Category category;
-    private List<Tag> tags = new ArrayList<>();
+    private List<Tag> tags;
     private LocalDateTime madeTime;
     private LocalDateTime lastUpdated;
-    private DishId originalDishId;
     private LocalDateTime scheduledPublishTime;
     public void markUpdated() {
         this.lastUpdated = LocalDateTime.now();
@@ -46,13 +45,8 @@ public class DishDraft {
                 new ArrayList<>(this.tags),
                 this.madeTime,
                 LocalDateTime.now(),
-                this.originalDishId,
                 publishTime
         );
 }
-
-    public boolean hasOriginalDish() {
-        return this.originalDishId != null;
-    }
 
 }

@@ -54,7 +54,6 @@ public class DishService {
                 tags,
                 LocalDateTime.now(),
                 LocalDateTime.now(),
-                null,
                 null
         );
 
@@ -77,34 +76,26 @@ public class DishService {
         DishDraft draft = dishDraftRepository.getDishDraft(draftId)
                 .orElseThrow(() -> new NotFoundException("Draft not found with id: " + draftId));
 
-        Dish dish;
-        if (draft.hasOriginalDish()) {
-            dish = dishRepository.getDishById(draft.getOriginalDishId())
-                    .orElseThrow(() -> new NotFoundException("Original dish not found"));
-            dish.updateFromDraft(draft);
-            dishRepository.saveDish(dish);
-        } else {
-            DishId id = new DishId(UUID.randomUUID());
-            dish = new Dish(
-                    id,
-                    draft.getRestaurantId(),
-                    draft.getName(),
-                    draft.getDescription(),
-                    draft.getPrice(),
-                    draft.getPreparationTime(),
-                    draft.getCategory(),
-                    draft.getTags(),
-                    DishAvailability.AVAILABLE,
-                    LocalDateTime.now()
-            );
-            dishRepository.addDish(dish);
-        }
-
+        Dish dish = new Dish(
+                new DishId(UUID.randomUUID()),
+                draft.getRestaurantId(),
+                draft.getName(),
+                draft.getDescription(),
+                draft.getPrice(),
+                draft.getPreparationTime(),
+                draft.getCategory(),
+                draft.getTags(),
+                DishAvailability.AVAILABLE,
+                LocalDateTime.now()
+        );
+        dishRepository.addDish(dish);
         draft.markUpdated();
         dishDraftRepository.addDishDraft(draft);
+
         updatePriceCategory(dish.getRestaurantId());
         return dish;
     }
+
 
 
     public List<DishDraft> getScheduledDraftsBefore(LocalDateTime time) {
