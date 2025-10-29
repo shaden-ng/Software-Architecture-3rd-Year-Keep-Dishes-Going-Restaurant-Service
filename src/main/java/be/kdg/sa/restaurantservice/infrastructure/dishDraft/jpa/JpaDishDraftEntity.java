@@ -3,8 +3,7 @@ package be.kdg.sa.restaurantservice.infrastructure.dishDraft.jpa;
 import be.kdg.sa.restaurantservice.domain.dish.Category;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
-import be.kdg.sa.restaurantservice.domain.dish.DishId;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
+import be.kdg.sa.restaurantservice.domain.menu.MenuId;
 import be.kdg.sa.restaurantservice.infrastructure.tag.jpa.JpaTagEntity;
 import jakarta.persistence.*;
 
@@ -20,7 +19,8 @@ public class JpaDishDraftEntity {
 
     @Id
     private UUID id;
-    private UUID restaurantId;
+    @Column(nullable = false)
+    private UUID menuId;
     private String name;
     private String description;
     private BigDecimal price;
@@ -46,7 +46,7 @@ public class JpaDishDraftEntity {
     protected JpaDishDraftEntity() {}
     public JpaDishDraftEntity(
             UUID id,
-            UUID restaurantId,
+            UUID menuId,
             String name,
             String description,
             BigDecimal price,
@@ -58,7 +58,7 @@ public class JpaDishDraftEntity {
             LocalDateTime scheduledPublishTime
     ) {
         this.id = id;
-        this.restaurantId = restaurantId;
+        this.menuId = menuId;
         this.name = name;
         this.description = description;
         this.price = price;
@@ -73,7 +73,7 @@ public class JpaDishDraftEntity {
     public static JpaDishDraftEntity fromDomain(DishDraft draft) {
         return new JpaDishDraftEntity(
                 draft.getId().id(),
-                draft.getRestaurantId().id(),
+                draft.getMenuId().id(),
                 draft.getName(),
                 draft.getDescription(),
                 draft.getPrice(),
@@ -89,7 +89,7 @@ public class JpaDishDraftEntity {
     public DishDraft toDomain() {
         return new DishDraft(
                 new DishDraftId(id),
-                new RestaurantId(restaurantId),
+                new MenuId(menuId),
                 name,
                 description,
                 price,

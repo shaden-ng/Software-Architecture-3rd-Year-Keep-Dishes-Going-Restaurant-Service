@@ -1,7 +1,6 @@
 package be.kdg.sa.restaurantservice.infrastructure.dish.jpa;
 
 import be.kdg.sa.restaurantservice.domain.dish.*;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.infrastructure.tag.jpa.JpaTagEntity;
 import jakarta.persistence.*;
 
@@ -16,7 +15,6 @@ import java.util.UUID;
 public class  JpaDishEntity {
     @Id
     private UUID id;
-    private UUID restaurantId;
     private String name;
     private String description;
     private BigDecimal price;
@@ -41,11 +39,10 @@ public class  JpaDishEntity {
 
     protected JpaDishEntity() {}
 
-    public JpaDishEntity(UUID id, UUID restaurantId, String name, String description, BigDecimal price,
+    public JpaDishEntity(UUID id, String name, String description, BigDecimal price,
                          Integer preparationTime, Category category, List<JpaTagEntity> tags,
                          DishAvailability availability, LocalDateTime publishedTime) {
         this.id = id;
-        this.restaurantId = restaurantId;
         this.name = name;
         this.description = description;
         this.price = price;
@@ -59,7 +56,6 @@ public class  JpaDishEntity {
     public static JpaDishEntity fromDomain(Dish dish) {
         return new JpaDishEntity(
                 dish.getId().id(),
-                dish.getRestaurantId().id(),
                 dish.getName(),
                 dish.getDescription(),
                 dish.getPrice(),
@@ -74,7 +70,6 @@ public class  JpaDishEntity {
     public Dish toDomain() {
         return new Dish(
                 new DishId(id),
-                new RestaurantId(restaurantId),
                 name,
                 description,
                 price,

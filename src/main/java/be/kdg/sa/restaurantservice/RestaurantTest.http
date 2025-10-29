@@ -74,7 +74,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ### ADD DRAFT DISH
-POST http://localhost:8080/api/dishes/drafts/a1111111-0000-0000-0000-000000000005
+POST http://localhost:8080/api/dishes/drafts/550e8400-e29b-41d4-a716-446655445001
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
@@ -93,8 +93,9 @@ Authorization: Bearer {{access_token}}
   ]
 }
 
+
 ### PUBLISH DRAFT DISH
-POST http://localhost:8080/api/dishes/drafts/dd555555-0000-0000-0000-000000000005/publish
+POST http://localhost:8080/api/dishes/drafts/ddcccccc-0000-0000-0000-000000000012/publish
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
@@ -105,11 +106,13 @@ Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
 
+
 ### UPDATE DISH AVAILABILITY
-PATCH http://localhost:8080/api/dishes/D1111111-0000-0000-0000-000000000001
+PATCH http://localhost:8080/api/dishes/d2222222-0000-0000-0000-000000000002
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
   "availability": "AVAILABLE"
 }
+
