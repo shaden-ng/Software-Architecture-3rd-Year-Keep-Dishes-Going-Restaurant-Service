@@ -20,15 +20,6 @@ public class RestaurantService {
         this.dbRestaurantRepository = dbRestaurantRepository;
     }
 
-    public int getUnpublishedCount(RestaurantId restaurantId) {
-        Restaurant restaurant = getRestaurant(restaurantId);
-
-        int draftsCount = restaurant.getDrafts() != null ? restaurant.getDrafts().size() : 0;
-        int dishesCount = restaurant.getDishes() != null ? restaurant.getDishes().size() : 0;
-
-        return draftsCount - dishesCount;
-    }
-
     public Restaurant addRestaurant(
             UUID id,
             String name,
