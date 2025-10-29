@@ -84,7 +84,6 @@ Authorization: Bearer {{access_token}}
   "description": "Creamy pasta with bacon",
   "price": 12.50,
   "preparationTime": 15,
-  "porties": 1,
   "category": "MAINDISH",
   "tags": [
     {
@@ -100,7 +99,11 @@ Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
 
-
+### GET DISH
+GET http://localhost:8080/api/dishes/drafts/a1111111-0000-0000-0000-000000000002/Beef%20Tenderloin
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{access_token}}
 
 ### UPDATE DISH AVAILABILITY
 PATCH http://localhost:8080/api/dishes/D1111111-0000-0000-0000-000000000001
