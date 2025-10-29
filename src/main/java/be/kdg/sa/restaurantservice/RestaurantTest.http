@@ -86,25 +86,20 @@ Authorization: Bearer {{access_token}}
   "preparationTime": 15,
   "porties": 1,
   "category": "MAINDISH",
-  "tag": "SPICY"
+  "tags": [
+    {
+      "id": 1,
+      "name": "CLASSIC"
+    }
+  ]
 }
 
 ### PUBLISH DRAFT DISH
-POST http://localhost:8080/api/dishes/drafts/dd111111-0000-0000-0000-000000000001/publish
+POST http://localhost:8080/api/dishes/drafts/dd555555-0000-0000-0000-000000000005/publish
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
 
-{
-  "name": "Pasta Carbonara",
-  "description": "Creamy pasta with bacon",
-  "price": 12.50,
-  "preparationTime": 15,
-  "category": "MAINDISH",
-  "tag": "SPICY",
-  "availability": "AVAILABLE",
-  "publishedTime": "2025-09-29T14:35:12"
-}
 
 
 ### UPDATE DISH AVAILABILITY
