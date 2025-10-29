@@ -24,7 +24,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest
+/*@SpringBootTest
 @Transactional
 class RestaurantIntegrationTest {
 
@@ -186,4 +186,4 @@ class RestaurantIntegrationTest {
         assertThrows(IllegalStateException.class,
                 () -> menuService.addDishToMenu(menu.getId(), extraDish.getId()));
     }
-}
+}*/

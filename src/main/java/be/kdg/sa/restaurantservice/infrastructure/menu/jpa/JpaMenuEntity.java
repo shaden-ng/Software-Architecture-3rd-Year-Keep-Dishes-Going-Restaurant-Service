@@ -37,7 +37,7 @@ public class JpaMenuEntity {
         this.id = id;
         this.restaurantId = restaurantId;
         this.name = name;
-        this.dishIds = dishIds;
+        this.dishIds = new ArrayList<>(dishIds);
         this.createdAt = createdAt != null ? createdAt : LocalDateTime.now();
         this.lastUpdated = lastUpdated != null ? lastUpdated : LocalDateTime.now();
         this.active = active;
@@ -48,7 +48,9 @@ public class JpaMenuEntity {
     }
 
     public static JpaMenuEntity fromDomain(Menu menu) {
-        List<UUID> dishUUIDs = menu.getDishes().stream().map(DishId::id).toList();
+        List<UUID> dishUUIDs = new ArrayList<>(
+                menu.getDishes().stream().map(DishId::id).toList()
+        );
         return new JpaMenuEntity(
                 menu.getId().id(),
                 menu.getRestaurantId().id(),
@@ -60,8 +62,11 @@ public class JpaMenuEntity {
         );
     }
 
+
     public Menu toDomain() {
-        List<DishId> dishes = dishIds.stream().map(DishId::new).toList();
+        List<DishId> dishes = new ArrayList<>(
+                dishIds.stream().map(DishId::new).toList()
+        );
         return new Menu(
                 new MenuId(id),
                 new RestaurantId(restaurantId),

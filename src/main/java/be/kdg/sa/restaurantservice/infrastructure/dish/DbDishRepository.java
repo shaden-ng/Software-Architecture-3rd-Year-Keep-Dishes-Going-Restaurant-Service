@@ -47,13 +47,6 @@ public class DbDishRepository implements DishRepository {
                 .map(JpaDishEntity::toDomain);
     }
 
-    @Override
-    public List<Dish> getDishesByRestaurantId(RestaurantId restaurantId) {
-        return jpaDishRepository.getAllByRestaurantId(restaurantId.id())
-                .stream()
-                .map(JpaDishEntity::toDomain)
-                .toList();
-    }
 
     @Override
     public Dish saveDish(Dish dish) {
@@ -83,8 +76,6 @@ public class DbDishRepository implements DishRepository {
                 .orElseThrow(() -> new IllegalStateException("Menu not found with id: " + menuId));
     }
 
-    @Override
-    public Optional<Dish> getDishByRestaurantIdAndName(RestaurantId restaurantId, String dishName) {
-        return jpaDishRepository.findByRestaurantIdAndName(restaurantId.id(), dishName);
-    }
+
+
 }

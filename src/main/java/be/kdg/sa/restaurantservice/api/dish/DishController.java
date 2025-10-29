@@ -4,7 +4,7 @@ import be.kdg.sa.restaurantservice.application.DishService;
 import be.kdg.sa.restaurantservice.domain.dish.*;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
+import be.kdg.sa.restaurantservice.domain.menu.MenuId;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,11 +23,14 @@ public class DishController {
         this.dishService = dishService;
     }
 
-    @PostMapping("/drafts/{restaurantId}")
-    public ResponseEntity<DishDraftDto> createDraft(@PathVariable UUID restaurantId,
-                                                    @RequestBody AddDishDraftDto dto) {
+
+    @PostMapping("/drafts/{menuId}")
+    public ResponseEntity<DishDraftDto> createDraft(
+            @PathVariable UUID menuId,
+            @RequestBody AddDishDraftDto dto
+    ) {
         DishDraft draft = dishService.addDishDraft(
-                restaurantId,
+                menuId,
                 dto.name(),
                 dto.description(),
                 dto.price(),
@@ -40,7 +43,6 @@ public class DishController {
     }
 
     public record AddDishDraftDto(
-            UUID restaurantId,
             String name,
             String description,
             BigDecimal price,
@@ -48,43 +50,74 @@ public class DishController {
             Category category,
             List<Tag> tags
     ) {}
-    @PostMapping("/drafts/{id}/publish")
-    public ResponseEntity<Dish> publishDraft(@PathVariable UUID id) {
-        final DishDraftId dishDraftId = new DishDraftId(id);
-        Dish publishedDish = dishService.publishDraft(dishDraftId);
+
+
+    @PostMapping("/drafts/{draftId}/publish")
+    public ResponseEntity<Dish> publishDraft(
+            @PathVariable UUID draftId
+    ) {
+        Dish publishedDish = dishService.publishDraft(
+                new DishDraftId(draftId)
+        );
         return ResponseEntity.ok(publishedDish);
     }
 
-    @PatchMapping("/{id}")
-    public DishDto updateOpenStatusNow(@PathVariable UUID id, @RequestBody UpdateAvailabilityDto dto) {
-        final DishId dishId = new DishId(id);
-        Dish dish = dishService.updateAvailability(dishId, dto.availability());
-        return DishDto.fromDomain(dish);
+
+
+    @PatchMapping("/{dishId}")
+    public ResponseEntity<DishDto> updateAvailability(
+            @PathVariable UUID dishId,
+            @RequestBody UpdateAvailabilityDto dto
+    ) {
+        Dish updated = dishService.updateAvailability(
+                new DishId(dishId),
+                dto.availability()
+        );
+        return ResponseEntity.ok(DishDto.fromDomain(updated));
     }
 
-    @PatchMapping("/drafts/{id}/schedule")
-    public ResponseEntity<Void> scheduleDraft(@PathVariable UUID id, @RequestBody ScheduleDto dto) {
-        dishService.scheduleDraftPublish(new DishDraftId(id), dto.publishTime());
+    public record UpdateAvailabilityDto(DishAvailability availability) {}
+
+
+    @PatchMapping("/drafts/{draftId}/schedule")
+    public ResponseEntity<Void> scheduleDraft(
+            @PathVariable UUID draftId,
+            @RequestBody ScheduleDto dto
+    ) {
+        dishService.scheduleDraftPublish(
+                new DishDraftId(draftId),
+                dto.publishTime()
+        );
         return ResponseEntity.ok().build();
     }
 
     public record ScheduleDto(LocalDateTime publishTime) {}
 
 
-    @GetMapping("/restaurant/{id}")
-    public ResponseEntity<List<DishDto>> getDishesByRestaurantId(@PathVariable UUID id){
-        final RestaurantId restaurantId = new RestaurantId(id);
-        List<DishDto> dishes = dishService.getDishesByRestaurantId(restaurantId)
-                .stream().map(DishDto::fromDomain)
+    @GetMapping("/menu/{menuId}")
+    public ResponseEntity<List<DishDto>> getDishesByMenu(@PathVariable UUID menuId) {
+        List<DishDto> dishes = dishService.getDishesByMenu(new MenuId(menuId))
+                .stream()
+                .map(DishDto::fromDomain)
                 .toList();
 
         return ResponseEntity.ok(dishes);
     }
 
-    @GetMapping("/restaurant/{id}/dish/{dishName}")
-    public ResponseEntity<DishDto> getDishByRestaurantIdAndName(@PathVariable UUID id, @PathVariable String dishName){
-        final RestaurantId restaurantId = new RestaurantId(id);
-        DishDto dish = DishDto.fromDomain(dishService.getDishByRestaurantIdAndName(restaurantId, dishName));
-        return ResponseEntity.ok(dish);
+
+    @GetMapping("/menu/{menuId}/dish/{dishName}")
+    public ResponseEntity<DishDto> getDishByMenuAndName(
+            @PathVariable UUID menuId,
+            @PathVariable String dishName
+    ) {
+        List<Dish> dishes = dishService.getDishesByMenu(new MenuId(menuId));
+        Dish dish = dishes.stream()
+                .filter(d -> d.getName().equalsIgnoreCase(dishName))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Dish not found with name: " + dishName));
+
+        return ResponseEntity.ok(DishDto.fromDomain(dish));
     }
+
+
 }

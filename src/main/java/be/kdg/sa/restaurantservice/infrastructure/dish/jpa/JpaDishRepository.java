@@ -8,9 +8,5 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface JpaDishRepository extends JpaRepository<JpaDishEntity, UUID> {
-    List<JpaDishEntity> getAllByRestaurantId(UUID restaurantId);
 
-    Dish getByRestaurantIdAndName(UUID restaurantId, String name);
-
-    Optional<Dish> findByRestaurantIdAndName(UUID restaurantId, String name);
 }

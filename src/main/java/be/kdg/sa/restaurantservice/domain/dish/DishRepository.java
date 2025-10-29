@@ -9,7 +9,6 @@ import java.util.UUID;
 public interface DishRepository {
     Dish addDish(Dish dish);
 
-    List<Dish> getDishesByRestaurantId(RestaurantId restaurantId);
 
     Optional<Dish> getDishById(DishId dishId);
 
@@ -17,5 +16,4 @@ public interface DishRepository {
 
     List<Dish> getDishesByMenuId(UUID menuId);
 
-    Optional<Dish> getDishByRestaurantIdAndName(RestaurantId restaurantId, String dishName);
 }
