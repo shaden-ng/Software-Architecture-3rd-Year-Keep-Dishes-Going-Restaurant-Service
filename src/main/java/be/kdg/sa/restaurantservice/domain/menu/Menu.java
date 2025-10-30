@@ -24,15 +24,6 @@ public class Menu {
 
     protected Menu() {}
 
-
-    public MenuId getId() {
-        return id;
-    }
-
-    public RestaurantId getRestaurantId() {
-        return restaurantId;
-    }
-
     public void addDish(DishId dishId) {
         dishes.add(dishId);
         this.lastUpdated = LocalDateTime.now();
@@ -43,16 +34,8 @@ public class Menu {
         this.lastUpdated = LocalDateTime.now();
     }
 
-    public boolean isActive() {
-        return active;
-    }
-
     public void setActive(boolean active) {
         this.active = active;
         this.lastUpdated = LocalDateTime.now();
-    }
-
-    public List<DishId> getDishes() {
-        return dishes;
     }
 }

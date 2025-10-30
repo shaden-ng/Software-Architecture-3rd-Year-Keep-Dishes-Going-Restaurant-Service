@@ -1,7 +1,6 @@
 package be.kdg.sa.restaurantservice.domain.dish;
 
-import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
+import be.kdg.sa.restaurantservice.domain.tag.Tag;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,7 +8,6 @@ import org.jmolecules.ddd.annotation.Entity;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -29,5 +27,15 @@ public class Dish {
 
     public void updateDishAvailability(DishAvailability availability){
         this.availability = availability;
+    }
+
+    public void addTag(Tag tag) {
+        if (!tags.contains(tag)) {
+            tags.add(tag);
+        }
+    }
+
+    public void removeTag(Tag tag) {
+        tags.remove(tag);
     }
 }

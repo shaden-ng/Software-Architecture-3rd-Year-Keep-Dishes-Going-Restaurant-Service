@@ -1,7 +1,7 @@
 package be.kdg.sa.restaurantservice.api.dish;
 
 import be.kdg.sa.restaurantservice.domain.dish.Category;
-import be.kdg.sa.restaurantservice.domain.dish.Tag;
+import be.kdg.sa.restaurantservice.domain.tag.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 
 import java.math.BigDecimal;
@@ -13,7 +13,7 @@ public record DishDraftDto(
         BigDecimal price,
         Integer preparationTime,
         Category category,
-        List<Tag> tags
+        List<TagDto> tags
 ) {
 
     public static DishDraftDto fromDomain(DishDraft dishDraft) {
@@ -23,7 +23,7 @@ public record DishDraftDto(
                 dishDraft.getPrice(),
                 dishDraft.getPreparationTime(),
                 dishDraft.getCategory(),
-                dishDraft.getTags()
+                dishDraft.getTags().stream().map(TagDto::fromDomain).toList()
         );
     }
 }

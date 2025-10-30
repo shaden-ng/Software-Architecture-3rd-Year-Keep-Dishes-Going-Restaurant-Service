@@ -44,8 +44,8 @@ public class MenuController {
     }
 
     @GetMapping("/restaurant/{restaurantId}")
-    public ResponseEntity<List<Menu>> getMenus(@PathVariable UUID restaurantId) {
-        return ResponseEntity.ok(menuService.getActiveMenusForRestaurant(new RestaurantId(restaurantId)));
+    public ResponseEntity<List<MenuDto>> getMenus(@PathVariable UUID restaurantId) {
+        return ResponseEntity.ok(menuService.getMenusByRestaurant(restaurantId));
     }
 
     public record CreateMenuDto(String name) {}

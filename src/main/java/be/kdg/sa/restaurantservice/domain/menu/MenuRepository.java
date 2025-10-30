@@ -13,5 +13,5 @@ public interface MenuRepository {
 
     Optional<Menu> findById(MenuId menuId);
 
-    List<Menu> findByRestaurantIdAndActiveTrue(RestaurantId restaurantId);
+    List<Menu> findByRestaurantId(RestaurantId restaurantId);
 }

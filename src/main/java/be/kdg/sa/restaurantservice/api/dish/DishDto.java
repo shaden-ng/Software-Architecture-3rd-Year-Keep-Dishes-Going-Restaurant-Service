@@ -1,6 +1,7 @@
 package be.kdg.sa.restaurantservice.api.dish;
 
 import be.kdg.sa.restaurantservice.domain.dish.*;
+import be.kdg.sa.restaurantservice.domain.tag.Tag;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

@@ -5,6 +5,7 @@ import be.kdg.sa.restaurantservice.domain.menu.Menu;
 import be.kdg.sa.restaurantservice.domain.menu.MenuId;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
+import lombok.Getter;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -17,11 +18,11 @@ public class JpaMenuEntity {
 
     @Id
     private UUID id;
-
     private UUID restaurantId;
     private String name;
 
-    @ElementCollection
+    @Getter
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "menu_dishes", joinColumns = @JoinColumn(name = "menu_id"))
     @Column(name = "dish_id")
     private List<UUID> dishIds = new ArrayList<>();
@@ -41,10 +42,6 @@ public class JpaMenuEntity {
         this.createdAt = createdAt != null ? createdAt : LocalDateTime.now();
         this.lastUpdated = lastUpdated != null ? lastUpdated : LocalDateTime.now();
         this.active = active;
-    }
-
-    public List<UUID> getDishIds() {
-        return dishIds;
     }
 
     public static JpaMenuEntity fromDomain(Menu menu) {

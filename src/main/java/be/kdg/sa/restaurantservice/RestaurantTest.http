@@ -87,7 +87,6 @@ Authorization: Bearer {{access_token}}
   "category": "MAINDISH",
   "tags": [
     {
-      "id": 1,
       "name": "CLASSIC"
     }
   ]
@@ -100,12 +99,11 @@ Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
 
-### GET DISH
-GET http://localhost:8080/api/dishes/drafts/a1111111-0000-0000-0000-000000000002/Beef%20Tenderloin
+### GET MENUS
+GET http://localhost:8080/api/menus/restaurant/a1111111-0000-0000-0000-000000000002
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
-
 
 ### UPDATE DISH AVAILABILITY
 PATCH http://localhost:8080/api/dishes/d2222222-0000-0000-0000-000000000002

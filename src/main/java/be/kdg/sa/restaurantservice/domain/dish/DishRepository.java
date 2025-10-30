@@ -16,4 +16,5 @@ public interface DishRepository {
 
     List<Dish> getDishesByMenuId(UUID menuId);
 
+    Optional<List<Dish>> findAllByIds(List<DishId> dishes);
 }

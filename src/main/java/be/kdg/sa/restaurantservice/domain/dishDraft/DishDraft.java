@@ -1,10 +1,8 @@
 package be.kdg.sa.restaurantservice.domain.dishDraft;
 
 import be.kdg.sa.restaurantservice.domain.dish.Category;
-import be.kdg.sa.restaurantservice.domain.dish.DishId;
-import be.kdg.sa.restaurantservice.domain.dish.Tag;
+import be.kdg.sa.restaurantservice.domain.tag.Tag;
 import be.kdg.sa.restaurantservice.domain.menu.MenuId;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

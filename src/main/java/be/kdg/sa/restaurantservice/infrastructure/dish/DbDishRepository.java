@@ -4,6 +4,7 @@ import be.kdg.sa.restaurantservice.domain.dish.*;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.infrastructure.dish.jpa.JpaDishEntity;
 import be.kdg.sa.restaurantservice.infrastructure.dish.jpa.JpaDishRepository;
+import be.kdg.sa.restaurantservice.infrastructure.menu.jpa.JpaMenuEntity;
 import be.kdg.sa.restaurantservice.infrastructure.menu.jpa.JpaMenuRepository;
 import be.kdg.sa.restaurantservice.infrastructure.tag.DbTagRepository;
 import be.kdg.sa.restaurantservice.infrastructure.tag.jpa.JpaTagEntity;
@@ -15,26 +16,25 @@ import java.util.UUID;
 
 @Repository
 public class DbDishRepository implements DishRepository {
-
     private final JpaDishRepository jpaDishRepository;
-    private final DbTagRepository dbTagRepository;
+//    private final DbTagRepository dbTagRepository;
     private final JpaMenuRepository jpaMenuRepository;
 
     public DbDishRepository(JpaDishRepository jpaDishRepository, DbTagRepository dbTagRepository, JpaMenuRepository jpaMenuRepository) {
         this.jpaDishRepository = jpaDishRepository;
-        this.dbTagRepository = dbTagRepository;
+//        this.dbTagRepository = dbTagRepository;
         this.jpaMenuRepository = jpaMenuRepository;
     }
 
     @Override
     public Dish addDish(Dish dish) {
-        List<JpaTagEntity> resolvedTags = dish.getTags().stream()
-                .map(dbTagRepository::resolveTag)
-                .distinct()
-                .toList();
+//        List<JpaTagEntity> resolvedTags = dish.getTags().stream()
+//                .map(dbTagRepository::resolveTag)
+//                .distinct()
+//                .toList();
 
         JpaDishEntity entity = JpaDishEntity.fromDomain(dish);
-        entity.setTags(resolvedTags);
+//        entity.setTags(resolvedTags);
 
         jpaDishRepository.save(entity);
 
@@ -50,13 +50,13 @@ public class DbDishRepository implements DishRepository {
 
     @Override
     public Dish saveDish(Dish dish) {
-        List<JpaTagEntity> resolvedTags = dish.getTags().stream()
-                .map(dbTagRepository::resolveTag)
-                .distinct()
-                .toList();
+//        List<JpaTagEntity> resolvedTags = dish.getTags().stream()
+//                .map(dbTagRepository::resolveTag)
+//                .distinct()
+//                .toList();
 
         JpaDishEntity entity = JpaDishEntity.fromDomain(dish);
-        entity.setTags(resolvedTags);
+//        entity.setTags(resolvedTags);
 
         return jpaDishRepository.save(entity).toDomain();
     }
@@ -64,7 +64,7 @@ public class DbDishRepository implements DishRepository {
     @Override
     public List<Dish> getDishesByMenuId(UUID menuId) {
         return jpaMenuRepository.findById(menuId)
-                .map(menu -> menu.getDishIds())
+                .map(JpaMenuEntity::getDishIds)
                 .map(dishIds -> dishIds.stream()
                         .map(dishId -> jpaDishRepository.findById(dishId)
                                 .map(JpaDishEntity::toDomain)
@@ -76,6 +76,17 @@ public class DbDishRepository implements DishRepository {
                 .orElseThrow(() -> new IllegalStateException("Menu not found with id: " + menuId));
     }
 
+    @Override
+    public Optional<List<Dish>> findAllByIds(List<DishId> dishIds) {
+        List<UUID> ids = dishIds.stream().map(DishId::id).toList();
+        List<JpaDishEntity> entities = jpaDishRepository.findAllById(ids);
+
+        List<Dish> dishes = entities.stream()
+                .map(JpaDishEntity::toDomain)
+                .toList();
+
+        return Optional.of(dishes);
+    }
 
 
 }

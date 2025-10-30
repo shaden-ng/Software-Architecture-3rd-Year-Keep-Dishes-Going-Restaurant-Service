@@ -1,10 +1,13 @@
 package be.kdg.sa.restaurantservice.api.dish;
 
 import be.kdg.sa.restaurantservice.application.DishService;
+import be.kdg.sa.restaurantservice.application.TagService;
 import be.kdg.sa.restaurantservice.domain.dish.*;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraftId;
 import be.kdg.sa.restaurantservice.domain.menu.MenuId;
+import be.kdg.sa.restaurantservice.domain.tag.Tag;
+import be.kdg.sa.restaurantservice.domain.tag.TagId;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,19 +19,21 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/dishes")
 public class DishController {
-
     private final DishService dishService;
+    private final TagService tagService;
 
-    public DishController(DishService dishService) {
+    public DishController(DishService dishService, TagService tagService) {
         this.dishService = dishService;
+        this.tagService = tagService;
     }
-
 
     @PostMapping("/drafts/{menuId}")
     public ResponseEntity<DishDraftDto> createDraft(
             @PathVariable UUID menuId,
             @RequestBody AddDishDraftDto dto
     ) {
+        List<Tag> tags = dto.tags().stream().map(t -> tagService.getTag(t.name())).toList();
+
         DishDraft draft = dishService.addDishDraft(
                 menuId,
                 dto.name(),
@@ -36,7 +41,7 @@ public class DishController {
                 dto.price(),
                 dto.preparationTime(),
                 dto.category(),
-                dto.tags()
+                tags
         );
 
         return ResponseEntity.ok(DishDraftDto.fromDomain(draft));
@@ -48,7 +53,7 @@ public class DishController {
             BigDecimal price,
             Integer preparationTime,
             Category category,
-            List<Tag> tags
+            List<TagDto> tags
     ) {}
 
 

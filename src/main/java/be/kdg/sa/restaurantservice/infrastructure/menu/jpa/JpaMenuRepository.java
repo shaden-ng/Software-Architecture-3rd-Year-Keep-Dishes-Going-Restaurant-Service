@@ -6,6 +6,6 @@ import java.util.List;
 import java.util.UUID;
 
 public interface JpaMenuRepository extends JpaRepository<JpaMenuEntity, UUID> {
-    List<JpaMenuEntity> findByRestaurantIdAndActiveTrue(UUID restaurantId);
+    List<JpaMenuEntity> findByRestaurantId(UUID restaurantId);
 }
 

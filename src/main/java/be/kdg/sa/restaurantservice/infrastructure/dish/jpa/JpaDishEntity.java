@@ -3,6 +3,7 @@ package be.kdg.sa.restaurantservice.infrastructure.dish.jpa;
 import be.kdg.sa.restaurantservice.domain.dish.*;
 import be.kdg.sa.restaurantservice.infrastructure.tag.jpa.JpaTagEntity;
 import jakarta.persistence.*;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -81,7 +82,4 @@ public class  JpaDishEntity {
         );
     }
 
-    public void setTags(List<JpaTagEntity> tags) {
-        this.tags = tags;
-    }
 }

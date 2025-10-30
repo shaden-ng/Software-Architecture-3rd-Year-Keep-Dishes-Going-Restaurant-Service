@@ -33,8 +33,8 @@ public class DbMenuRepository implements MenuRepository {
     }
 
     @Override
-    public List<Menu> findByRestaurantIdAndActiveTrue(RestaurantId restaurantId) {
-        return jpaMenuRepository.findByRestaurantIdAndActiveTrue(restaurantId.id())
+    public List<Menu> findByRestaurantId(RestaurantId restaurantId) {
+        return jpaMenuRepository.findByRestaurantId(restaurantId.id())
                 .stream().map(JpaMenuEntity::toDomain).toList();
     }
 }

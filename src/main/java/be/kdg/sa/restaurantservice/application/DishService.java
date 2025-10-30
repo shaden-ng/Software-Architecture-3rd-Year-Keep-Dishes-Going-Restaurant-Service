@@ -9,6 +9,7 @@ import be.kdg.sa.restaurantservice.domain.menu.MenuRepository;
 import be.kdg.sa.restaurantservice.domain.restaurant.Restaurant;
 import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.domain.restaurant.priceCategory.PriceCriteriaContext;
+import be.kdg.sa.restaurantservice.domain.tag.Tag;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -122,7 +123,7 @@ public class DishService {
     }
 
     public void updatePriceCategory(final RestaurantId restaurantId) {
-        List<Menu> menus = menuRepository.findByRestaurantIdAndActiveTrue(restaurantId);
+        List<Menu> menus = menuRepository.findByRestaurantId(restaurantId);
 
         List<Dish> allDishes = new ArrayList<>();
         for (Menu menu : menus) {
