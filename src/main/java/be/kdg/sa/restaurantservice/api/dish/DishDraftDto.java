@@ -1,7 +1,6 @@
 package be.kdg.sa.restaurantservice.api.dish;
 
 import be.kdg.sa.restaurantservice.domain.dish.Category;
-import be.kdg.sa.restaurantservice.domain.tag.Tag;
 import be.kdg.sa.restaurantservice.domain.dishDraft.DishDraft;
 
 import java.math.BigDecimal;

@@ -1,7 +1,5 @@
 package be.kdg.sa.restaurantservice.domain.dish;
 
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;

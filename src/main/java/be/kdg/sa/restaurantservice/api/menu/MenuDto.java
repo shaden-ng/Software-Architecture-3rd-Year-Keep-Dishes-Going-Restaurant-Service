@@ -1,7 +1,6 @@
 package be.kdg.sa.restaurantservice.api.menu;
 
 import be.kdg.sa.restaurantservice.api.dish.DishDto;
-import be.kdg.sa.restaurantservice.domain.menu.Menu;
 import org.jmolecules.ddd.annotation.ValueObject;
 
 import java.util.List;

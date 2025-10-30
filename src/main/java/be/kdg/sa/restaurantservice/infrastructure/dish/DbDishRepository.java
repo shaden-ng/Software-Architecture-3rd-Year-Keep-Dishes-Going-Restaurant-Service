@@ -1,13 +1,11 @@
 package be.kdg.sa.restaurantservice.infrastructure.dish;
 
 import be.kdg.sa.restaurantservice.domain.dish.*;
-import be.kdg.sa.restaurantservice.domain.restaurant.RestaurantId;
 import be.kdg.sa.restaurantservice.infrastructure.dish.jpa.JpaDishEntity;
 import be.kdg.sa.restaurantservice.infrastructure.dish.jpa.JpaDishRepository;
 import be.kdg.sa.restaurantservice.infrastructure.menu.jpa.JpaMenuEntity;
 import be.kdg.sa.restaurantservice.infrastructure.menu.jpa.JpaMenuRepository;
 import be.kdg.sa.restaurantservice.infrastructure.tag.DbTagRepository;
-import be.kdg.sa.restaurantservice.infrastructure.tag.jpa.JpaTagEntity;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
