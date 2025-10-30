@@ -14,6 +14,8 @@ import java.util.UUID;
 
 @Repository
 public class DbDishRepository implements DishRepository {
+    //TODO why tag repository here (is it really needed and what does it do)
+    // @sky pls check if uncommented code is necessary
     private final JpaDishRepository jpaDishRepository;
 //    private final DbTagRepository dbTagRepository;
     private final JpaMenuRepository jpaMenuRepository;
