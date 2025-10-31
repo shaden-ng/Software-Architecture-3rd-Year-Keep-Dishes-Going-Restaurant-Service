@@ -22,21 +22,21 @@ public class MenuController {
         this.menuService = menuService;
     }
 
-    @PostMapping("/{restaurantId}")
+    @PostMapping("/secured/{restaurantId}")
     public ResponseEntity<Menu> createMenu(@PathVariable UUID restaurantId,
                                            @RequestBody CreateMenuDto dto) {
         Menu menu = menuService.createMenu(new RestaurantId(restaurantId), dto.name());
         return ResponseEntity.ok(menu);
     }
 
-    @PostMapping("/{menuId}/addDish/{dishId}")
+    @PostMapping("/secured/{menuId}/addDish/{dishId}")
     public ResponseEntity<Menu> addDishToMenu(@PathVariable UUID menuId,
                                               @PathVariable UUID dishId) {
         Menu menu = menuService.addDishToMenu(new MenuId(menuId), new DishId(dishId));
         return ResponseEntity.ok(menu);
     }
 
-    @PostMapping("/{menuId}/removeDish/{dishId}")
+    @PostMapping("/secured/{menuId}/removeDish/{dishId}")
     public ResponseEntity<Menu> removeDishFromMenu(@PathVariable UUID menuId,
                                                    @PathVariable UUID dishId) {
         Menu menu = menuService.removeDishFromMenu(new MenuId(menuId), new DishId(dishId));

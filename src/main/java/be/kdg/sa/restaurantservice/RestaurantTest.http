@@ -12,7 +12,6 @@ client_id=restaurantservice&client_secret={{MY_CLIENT_SECRET}}&username=owner&pa
 POST http://localhost:8080/api/owners
 Content-Type: application/json
 Accept: application/json
-Authorization: Bearer {{access_token}}
 
 {
   "name": "Abir Belhadj",
@@ -26,10 +25,9 @@ Authorization: Bearer {{access_token}}
 ### GET 1 OWNER
 GET http://localhost:8080/api/owners/{{owner_id}}
 Accept: application/json
-Authorization: Bearer {{access_token}}
 
 ### ADD NEW RESTAURANT
-POST http://localhost:8080/api/restaurants
+POST http://localhost:8080/api/restaurants/secured
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
@@ -61,20 +59,18 @@ Authorization: Bearer {{access_token}}
 ### GET ALL RESTAURANTS
 GET http://localhost:8080/api/restaurants
 Accept: application/json
-Authorization: Bearer {{access_token}}
 
 ### GET 1 RESTAURANT
 GET http://localhost:8080/api/restaurants/{{restaurant_id}}
 Accept: application/json
-Authorization: Bearer {{access_token}}
 
 ### UPDATE RESTAURANT STATUS
-PATCH http://localhost:8080/api/restaurants/{{restaurant_id}}
+PATCH http://localhost:8080/api/restaurants/secured/{{restaurant_id}}
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ### ADD DRAFT DISH
-POST http://localhost:8080/api/dishes/drafts/550e8400-e29b-41d4-a716-446655445001
+POST http://localhost:8080/api/dishes/secured/drafts/550e8400-e29b-41d4-a716-446655445001
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
@@ -82,7 +78,7 @@ Authorization: Bearer {{access_token}}
 {
   "name": "Pasta Carbonara",
   "description": "Creamy pasta with bacon",
-  "price": 12.50,
+  "price":  12.50,
   "preparationTime": 15,
   "category": "MAINDISH",
   "tags": [
@@ -94,7 +90,7 @@ Authorization: Bearer {{access_token}}
 
 
 ### PUBLISH DRAFT DISH
-POST http://localhost:8080/api/dishes/drafts/ddcccccc-0000-0000-0000-000000000012/publish
+POST http://localhost:8080/api/dishes/secured/drafts/ddcccccc-0000-0000-0000-000000000012/publish
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
@@ -103,10 +99,9 @@ Authorization: Bearer {{access_token}}
 GET http://localhost:8080/api/menus/restaurant/a1111111-0000-0000-0000-000000000002
 Content-Type: application/json
 Accept: application/json
-Authorization: Bearer {{access_token}}
 
 ### UPDATE DISH AVAILABILITY
-PATCH http://localhost:8080/api/dishes/d2222222-0000-0000-0000-000000000002
+PATCH http://localhost:8080/api/dishes/secured/d2222222-0000-0000-0000-000000000002
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

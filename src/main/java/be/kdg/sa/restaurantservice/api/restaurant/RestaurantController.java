@@ -25,7 +25,7 @@ public class RestaurantController {
         this.restaurantService = restaurantService;
     }
 
-    @PostMapping()
+    @PostMapping("/secured")
     public ResponseEntity<RestaurantDto> addRestaurant(@RequestBody AddRestaurantDto dto) {
         List<OpeningHour> openingHours = dto.openingHours().stream()
                 .map(h -> new OpeningHour(
@@ -86,7 +86,7 @@ public class RestaurantController {
         );
     }
 
-    @PatchMapping("/{id}")
+    @PatchMapping("/secured/{id}")
     public RestaurantDto updateOpenStatusNow(@PathVariable UUID id) {
         RestaurantId restaurantId = new RestaurantId(id);
         Restaurant restaurant = restaurantService.updateOpenStatusNow(restaurantId);

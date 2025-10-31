@@ -26,7 +26,7 @@ public class DishController {
         this.tagService = tagService;
     }
 
-    @PostMapping("/drafts/{menuId}")
+    @PostMapping("/secured/drafts/{menuId}")
     public ResponseEntity<DishDraftDto> createDraft(
             @PathVariable UUID menuId,
             @RequestBody AddDishDraftDto dto
@@ -56,7 +56,7 @@ public class DishController {
     ) {}
 
 
-    @PostMapping("/drafts/{draftId}/publish")
+    @PostMapping("/secured/drafts/{draftId}/publish")
     public ResponseEntity<Dish> publishDraft(
             @PathVariable UUID draftId
     ) {
@@ -68,7 +68,7 @@ public class DishController {
 
 
 
-    @PatchMapping("/{dishId}")
+    @PatchMapping("/secured/{dishId}")
     public ResponseEntity<DishDto> updateAvailability(
             @PathVariable UUID dishId,
             @RequestBody UpdateAvailabilityDto dto
@@ -83,7 +83,7 @@ public class DishController {
     public record UpdateAvailabilityDto(DishAvailability availability) {}
 
 
-    @PatchMapping("/drafts/{draftId}/schedule")
+    @PatchMapping("/secured/drafts/{draftId}/schedule")
     public ResponseEntity<Void> scheduleDraft(
             @PathVariable UUID draftId,
             @RequestBody ScheduleDto dto
