@@ -32,16 +32,4 @@ public class DbTagRepository implements TagRepository {
         JpaTagEntity entity = new JpaTagEntity(null, tag.getName());
         return jpaTagRepository.save(entity).toDomain();
     }
-
-//    public JpaTagEntity resolveTag(Tag tag) {
-//        if (tag.getId() != null) {
-//            return jpaTagRepository.findById(tag.getId())
-//                    .orElseThrow(() -> new IllegalStateException("Tag not found: " + tag.getId()));
-//        } else {
-//            return jpaTagRepository.findAll().stream()
-//                    .filter(t -> t.getName().equalsIgnoreCase(tag.getName()))
-//                    .findFirst()
-//                    .orElseGet(() -> jpaTagRepository.save(new JpaTagEntity(null, tag.getName())));
-//        }
-//    }
 }

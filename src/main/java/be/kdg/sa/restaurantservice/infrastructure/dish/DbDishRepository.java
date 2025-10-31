@@ -14,27 +14,19 @@ import java.util.UUID;
 
 @Repository
 public class DbDishRepository implements DishRepository {
-    //TODO why tag repository here (is it really needed and what does it do)
-    // @sky pls check if uncommented code is necessary
+
     private final JpaDishRepository jpaDishRepository;
-//    private final DbTagRepository dbTagRepository;
     private final JpaMenuRepository jpaMenuRepository;
 
-    public DbDishRepository(JpaDishRepository jpaDishRepository, DbTagRepository dbTagRepository, JpaMenuRepository jpaMenuRepository) {
+    public DbDishRepository(JpaDishRepository jpaDishRepository, JpaMenuRepository jpaMenuRepository) {
         this.jpaDishRepository = jpaDishRepository;
-//        this.dbTagRepository = dbTagRepository;
         this.jpaMenuRepository = jpaMenuRepository;
     }
 
     @Override
     public Dish addDish(Dish dish) {
-//        List<JpaTagEntity> resolvedTags = dish.getTags().stream()
-//                .map(dbTagRepository::resolveTag)
-//                .distinct()
-//                .toList();
 
         JpaDishEntity entity = JpaDishEntity.fromDomain(dish);
-//        entity.setTags(resolvedTags);
 
         jpaDishRepository.save(entity);
 
@@ -50,13 +42,9 @@ public class DbDishRepository implements DishRepository {
 
     @Override
     public Dish saveDish(Dish dish) {
-//        List<JpaTagEntity> resolvedTags = dish.getTags().stream()
-//                .map(dbTagRepository::resolveTag)
-//                .distinct()
-//                .toList();
+
 
         JpaDishEntity entity = JpaDishEntity.fromDomain(dish);
-//        entity.setTags(resolvedTags);
 
         return jpaDishRepository.save(entity).toDomain();
     }
