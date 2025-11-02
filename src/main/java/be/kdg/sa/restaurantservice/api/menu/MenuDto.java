@@ -7,10 +7,4 @@ import java.util.List;
 
 @ValueObject
 public record MenuDto(String name, List<DishDto> dishes) {
-//    public static MenuDto fromDomain(final Menu menu) {
-//        return new MenuDto(
-//                menu.getName(),
-//                menu.getDishes()
-//        );
-//    }
 }

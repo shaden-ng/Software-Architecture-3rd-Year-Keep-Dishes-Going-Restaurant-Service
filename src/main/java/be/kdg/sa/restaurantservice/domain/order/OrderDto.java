@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.UUID;
 
 public record OrderDto(
-        UUID restaurantId, //UUID restaurantId;
+        UUID restaurantId,
         String currency,
         BigDecimal amount,
         List<OrderedDishDto> items

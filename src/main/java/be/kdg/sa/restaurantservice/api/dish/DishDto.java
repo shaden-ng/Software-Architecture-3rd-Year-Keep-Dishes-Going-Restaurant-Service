@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public record DishDto(
-        // UUID restaurantId,
         String name,
         String description,
         BigDecimal price,
@@ -21,7 +20,6 @@ public record DishDto(
 ) {
     public static DishDto fromDomain(final Dish dish) {
         return new DishDto(
-                // dish.getRestaurantId().id(),
                 dish.getName(),
                 dish.getDescription(),
                 dish.getPrice(),
