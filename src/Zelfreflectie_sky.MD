@@ -79,7 +79,7 @@ PDF en betaling: Werk een correcte en samenhangende beschrijving uit van het bes
 ### Geschatte progressie: 85%
 
 #### Status
-> _Ik heb veel issues van delivery service af kunnen krijgen en vooral ook gefocust op de integratie tests voor zowel delivery als restaurant service. Niet alle user stories zijn af._
+> _Alle feedback werd opgenomen en ook verwerkt in het project. Ik heb veel issues van delivery service af kunnen krijgen en vooral ook gefocust op de integratie tests voor zowel delivery als restaurant service. Niet alle user stories zijn af._
 
 #### User Stories
 > _(Enkel voor user stories die speciale aandacht vergen)_
