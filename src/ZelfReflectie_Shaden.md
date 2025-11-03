@@ -79,6 +79,8 @@ aparte package voor schedules (restaurantservice.schedules)
 #### Status
 > _Waar sta je globaal? Wat loopt er minder goed? Hoe verloopt de samenwerking? Wie heeft er globaal welke delen van de applicatie uitgewerkt? (details progress kunnen we bekijken op het issue board)_
 
+ongeveer 80%, we hadden niet genoeg tijd om alle user stories te voltooien. vanwege de groote van de opdracht en andere projecten van andere vakken.
+
 #### User Stories
 > _(Enkel voor user stories die speciale aandacht vergen)_
 
@@ -91,3 +93,5 @@ Er zijn op dit moment geen geplande acties voor kwaliteitsverbetering.
 
 #### Vragen
 > _Eventuele vragen voor je coach_
+
+geen
