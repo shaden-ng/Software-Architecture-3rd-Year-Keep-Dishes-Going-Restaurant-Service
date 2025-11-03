@@ -79,7 +79,7 @@ PDF en betaling: Werk een correcte en samenhangende beschrijving uit van het bes
 ### Geschatte progressie: 85%
 
 #### Status
-> _Waar sta je globaal? Wat loopt er minder goed? Hoe verloopt de samenwerking? Wie heeft er globaal welke delen van de applicatie uitgewerkt? (details progress kunnen we bekijken op het issue board)_
+> _Ik heb veel issues van delivery service af kunnen krijgen en vooral ook gefocust op de integratie tests voor zowel delivery als restaurant service. Niet alle user stories zijn af._
 
 #### User Stories
 > _(Enkel voor user stories die speciale aandacht vergen)_
@@ -89,7 +89,8 @@ Er zijn op dit geen user stories die speciale aandacht vergen.
 #### Quality
 > _Acties (refactoring,...) die nog gepland staan om de kwaliteit van je project te verhogen (maak hiervoor issue(s) aan!): [issue nummer]: toelichting_
 
-Er zijn op dit moment geen geplande acties voor kwaliteitsverbetering.
+qua filestructuur van de bij delivery en alle andere services zijn in orde. Het is makkelijk navigeerbaar en volgen goed de richtlijnen bv. single responsibility principle.
 
 #### Vragen
 > _Eventuele vragen voor je coach_
+geen vragen
