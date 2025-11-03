@@ -8,7 +8,7 @@ public record OrderedDish(
         int quantity
 ) {
     @Override
-    public String toString() {
+    public String toString() { // TODO DELETE
         return "OrderedDishDto{" +
                 "dishId='" + dishName + '\'' +
                 ", quantity=" + quantity +
