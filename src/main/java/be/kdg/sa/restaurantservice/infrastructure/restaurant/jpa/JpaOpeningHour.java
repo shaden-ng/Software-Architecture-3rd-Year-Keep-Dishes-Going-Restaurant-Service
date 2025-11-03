@@ -20,10 +20,6 @@ public class JpaOpeningHour {
         this.close = close;
     }
 
-    public DayOfWeek getDay() { return day; }
-    public LocalTime getOpen() { return open; }
-    public LocalTime getClose() { return close; }
-
     public static JpaOpeningHour fromDomain(OpeningHour domain) {
         return new JpaOpeningHour(domain.getDay(), domain.getOpen(), domain.getClose());
     }

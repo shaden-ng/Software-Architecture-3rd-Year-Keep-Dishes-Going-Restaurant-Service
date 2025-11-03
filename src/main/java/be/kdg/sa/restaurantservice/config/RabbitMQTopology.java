@@ -44,7 +44,7 @@ public class RabbitMQTopology {
 
     @Bean
     Binding orderPlacedQueueToExchangeBinding() {
-        return BindingBuilder.bind(orderPlacedQueue()).to(Exchange()).with("order.placed.*");
+        return BindingBuilder.bind(orderPlacedQueue()).to(Exchange()).with("order.placed");
     }
 
 }

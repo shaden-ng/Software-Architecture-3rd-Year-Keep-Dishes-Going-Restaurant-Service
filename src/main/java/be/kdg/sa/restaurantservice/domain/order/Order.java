@@ -4,11 +4,11 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
-public record OrderDto(
+public record Order(
         UUID restaurantId,
         String currency,
         BigDecimal amount,
-        List<OrderedDishDto> items
+        List<OrderedDish> orderedDishes
 ) {
 
     //TODO delete this
@@ -18,7 +18,7 @@ public record OrderDto(
                 "restaurantId=" + restaurantId +
                 ", currency='" + currency + '\'' +
                 ", amount=" + amount +
-                ", items=" + items +
+                ", items=" + orderedDishes +
                 '}';
     }
 }
