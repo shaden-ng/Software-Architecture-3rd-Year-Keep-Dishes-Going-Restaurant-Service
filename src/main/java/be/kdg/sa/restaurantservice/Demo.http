@@ -1,0 +1,180 @@
+### GET ACCESS TOKEN
+POST http://localhost:8180/realms/keepdishesgoing/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id = restaurantservice &
+client_secret = {{MY_CLIENT_SECRET}} &
+username = owner &
+password = owner &
+grant_type = password &
+scope = openid
+
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+### ADD NEW OWNER
+POST http://localhost:8080/api/owners
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Sky Leong",
+  "email": "sky.leong@student.kdg.be"
+}
+
+> {%
+    client.global.set("owner_id", response.body.id);
+%}
+
+### ADD NEW RESTAURANT
+POST http://localhost:8080/api/restaurants/secured
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "ownerId": "{{owner_id}}",
+  "name": "Mc Donalds",
+  "street": "Kerkhoflei",
+  "number": "27",
+  "postcode": "5484S",
+  "city": "Antwerp",
+  "country": "BELGIUM",
+  "contactEmail": "sky.leong@student.kdg.be",
+  "openingHours": [
+    {
+      "day": "MONDAY",
+      "open": "12:00",
+      "close": "17:00"
+    },
+    {
+      "day": "TUESDAY",
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "WEDNESDAY",
+      "open": "12:00",
+      "close": "17:00"
+    },
+    {
+      "day": "THURSDAY",
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "FRIDAY",
+      "open": "08:00",
+      "close": "17:00"
+    }
+  ],
+  "logo": "logo.png",
+  "type": "FAST_FOOD"
+}
+
+> {%
+    client.global.set("restaurant_id", response.body.id);
+%}
+
+### ADD NEW MENU
+POST http://localhost:8080/api/menus/secured/{{restaurant_id}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "Mc Donalds Menu"
+}
+
+> {%
+    client.global.set("menu_id", response.body.id.id);
+%}
+
+
+### ADD DRAFT DISH 1
+POST http://localhost:8080/api/dishes/secured/drafts/{{menu_id}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "Mc Fish",
+  "description": "Vegetarisch burger gevuld met vis en",
+  "price": 5.90,
+  "preparationTime": 10,
+  "category": "MAINDISH",
+  "tags": [
+    { "name": "VEGETARIAN" }
+  ]
+}
+
+### ADD DRAFT DISH 2
+POST http://localhost:8080/api/dishes/secured/drafts/{{menu_id}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "World Famous Fries",
+  "description": "Basic Mc Donalds frietjes",
+  "price": 3.90,
+  "preparationTime": 5,
+  "category": "SIDEDISH",
+  "tags": [
+    {
+      "name": "CLASSIC"
+    }
+  ]
+}
+
+### ADD DRAFT DISH 3
+POST http://localhost:8080/api/dishes/secured/drafts/{{menu_id}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "Big Mac",
+  "description": "Classic McDonald's burger featuring two 100% beef patties, Big Mac sauce, American cheese, crisp shredded lettuce, onions, and pickles, all nestled between a three-slice sesame seed bun.",
+  "price": 10.50,
+  "preparationTime": 15,
+  "category": "MAINDISH",
+  "tags": [
+    {
+      "name": "CLASSIC"
+    }
+  ]
+}
+
+
+### PUBLISH DRAFT DISH 1
+POST http://localhost:8080/api/dishes/secured/drafts/6887602a-0cfe-477a-8d32-d1009588b6dc/publish
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+> {%
+    client.global.set("dish_id", response.body.id.id);
+%}
+
+### PUBLISH DRAFT DISH 2
+POST http://localhost:8080/api/dishes/secured/drafts/8e1071aa-420a-4739-9a46-56ead3f5b67a/publish
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+### PUBLISH DRAFT DISH 3
+POST http://localhost:8080/api/dishes/secured/drafts/9fe8d7f7-ec04-4bf2-af3a-e80968853d1f/publish
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+### UPDATE DISH AVAILABILITY
+PATCH http://localhost:8080/api/dishes/secured/{{dish_id}}
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "availability": "AVAILABLE"
+}
